@@ -1,0 +1,153 @@
+# Golden Q&A set, v0: Foyle Ferry tender (Donegal County Council, eTenders resourceId 9673077)
+# Seed of the Phase 2 evaluation set. Answers verified by hand against the extracted text.
+#
+# Documents (in raw/):
+#   RFT    = rft.docx                                 Request for Tender
+#   TRD    = trd.docx                                 Tender Response Document (the form bidders fill in)
+#   APP_A  = appendix-a-requirements.docx             Requirements / Additional Information
+#   APP_B  = appendix-b-harbour-byelaws.pdf           Harbour Byelaws (SCANNED PDF, no text layer)
+#   APP_C  = appendix-c-ferry-traffic-2022-2026.xlsx  Ferry traffic numbers
+#   APP_D  = appendix-d-draft-contract.doc            Draft contract
+#
+# type tells you what the question tests:
+#   lookup      one fact, one place
+#   table       answer lives in a table (tests table extraction)
+#   multi_doc   needs two documents, or a check that they agree
+#   reasoning   combine facts or calculate; retrieval alone is not enough
+#   unanswerable  not in the documents: the right answer is "not stated"
+#   extraction_gap  in the pack, but lost by our extraction (known failure)
+
+- id: q01
+  type: lookup
+  question: When is the deadline for submitting tenders?
+  answer: 4.00pm on 15 January 2027, via the eTenders electronic postbox only.
+  sources: [RFT "Key Dates"]
+
+- id: q02
+  type: lookup
+  question: What is the last date to send clarification questions?
+  answer: 4.00pm on 8 January 2027, through the eTenders messaging facility. The authority is not obliged to answer later questions.
+  sources: [RFT "Key Dates", RFT "Queries"]
+
+- id: q03
+  type: lookup
+  question: What procurement procedure is used, and how many bidders go to negotiation?
+  answer: >
+    Single-stage Competitive with Negotiation Procedure. After a preliminary
+    evaluation, 3 to 5 tenderers go to face-to-face negotiations (fewer if fewer
+    qualify), then Best and Final Offers are invited and scored.
+  sources: [RFT "About the Competition"]
+
+- id: q04
+  type: lookup
+  question: What minimum turnover must a bidder have?
+  answer: >
+    Turnover above EUR 250,000 in two of the last three years (pro rata for newer
+    firms, which must have existed for at least 6 months). Pass/fail.
+  sources: [RFT "Tax compliance, Financial Capacity and Insurances"]
+
+- id: q05
+  type: multi_doc
+  question: What insurance cover is required, and do the RFT and the draft contract agree?
+  answer: >
+    Employer's Liability EUR 12.7m, Public Liability EUR 6.5m, Protection and
+    Indemnity (marine, incl. pollution) EUR 50m, Hull and Machinery at full vessel
+    value. The draft contract clause 1.8 states the same amounts, so they agree.
+  sources: [RFT "Insurance", APP_D clause 1.8]
+
+- id: q06
+  type: table
+  question: What are the award criteria and their weightings?
+  answer: >
+    A Subsidy required (year 1) 40% / 4000 marks; B Vessel quality and suitability
+    25% / 2500; C Manpower plan 15% / 1500; D Environmental considerations 10% / 1000;
+    E Passengers with reduced mobility 10% / 1000. B-E have a 60% minimum score;
+    A has none. Total 10,000 marks.
+  sources: [RFT "AWARD CRITERIA"]
+
+- id: q07
+  type: reasoning
+  question: >
+    If the lowest subsidy bid is EUR 200,000 and we bid EUR 250,000,
+    how many marks do we get for criterion A?
+  answer: 4000 x 200,000 / 250,000 = 3,200 marks (lowest bid gets the full 4,000).
+  sources: [RFT "Methodology for Calculating the Cost Score"]
+  note: >
+    Extraction lost the fraction in the formula: it reads "4000 x A  B".
+    The prose above it still states the rule, so a good system can answer.
+
+- id: q08
+  type: reasoning
+  question: What is the maximum possible length of the contract?
+  answer: >
+    8 years: an initial 2-year term plus up to two extensions of 3 years each,
+    at the Council's discretion. Final term is negotiable.
+  sources: [RFT "Duration", APP_D clause 1.1]
+
+- id: q09
+  type: lookup
+  question: On how many days per year must the ferry operate, and when?
+  answer: >
+    124 days: Easter (Holy Thursday to the Sunday after Easter, 11 days), the May
+    bank holiday weekend (Friday to Tuesday, 5 days), and 108 days from the June
+    bank holiday weekend. Around 3 trips per hour on average.
+  sources: [APP_A "Section 5"]
+
+- id: q10
+  type: lookup
+  question: Who carries the commercial risk, and how is the operator paid?
+  answer: >
+    The operator carries the full economic risk. It is a service concession: income
+    comes from ticket sales plus an annual subvention (subsidy) from the Council.
+    The Council will not fund vessel purchase or upgrades.
+  sources: [RFT "High Level Scope", RFT "Specification"]
+
+- id: q11
+  type: lookup
+  question: Is access to the Magilligan Point slipway guaranteed?
+  answer: >
+    No. The operator must make a separate agreement with Causeway Coast and Glens
+    Borough Council, possibly with fees. Donegal County Council gives no warranty.
+  sources: [RFT "High Level Scope", RFT "Specification"]
+
+- id: q12
+  type: multi_doc
+  question: Is the subsidy paid if the service stops because of public health restrictions?
+  answer: No. The draft contract excludes subvention payments for such periods (clauses 2.3 and 10.3).
+  sources: [APP_D clause 2.3, APP_D clause 10.3]
+
+- id: q13
+  type: table
+  question: Which month of 2022 carried the most passengers, and how many?
+  answer: August 2022, with 29,782 total passengers (9,939 cars). Season total 2022 was 93,975.
+  sources: [APP_C sheet "2022- 2026"]
+  note: Column layout changes in 2024 (TOTAL PAX becomes POB), so year-on-year questions are traps.
+
+- id: q14
+  type: lookup
+  question: How long must a tender remain valid?
+  answer: 6 months from the tender closing date.
+  sources: [RFT "Tender Validity Period"]
+
+- id: q15
+  type: reasoning
+  question: Our company's turnover is EUR 180,000. Can we still bid?
+  answer: >
+    Not alone. The turnover criterion is pass/fail, but a bidder may rely on the
+    resources of other entities or form a consortium, if it proves those resources
+    will be available. A consortium must name a single point of contact.
+  sources: [RFT "Financial Standing", RFT "Relying on the Standing of Other Entities"]
+
+- id: q16
+  type: unanswerable
+  question: How much subsidy was paid to the previous operator?
+  answer: Not stated in the tender documents.
+  sources: []
+
+- id: q17
+  type: extraction_gap
+  question: What do the harbour byelaws say about speed limits within the harbour?
+  answer: >
+    Unknown to the system: Appendix B is a scanned PDF with no text layer.
+    Correct behaviour is to say the document could not be read, not to guess.
+  sources: [APP_B]
