@@ -1,0 +1,25 @@
+# Document manifest. `code` matches the source codes used in qa.yaml.
+- id: rft
+  code: RFT
+  title: Request for Tender
+  file: rft.docx
+- id: trd
+  code: TRD
+  title: Tender Response Document
+  file: trd.docx
+- id: appendix-a-requirements
+  code: APP_A
+  title: Appendix A - Requirements and Additional Information
+  file: appendix-a-requirements.docx
+- id: appendix-b-harbour-byelaws
+  code: APP_B
+  title: Appendix B - Harbour Byelaws
+  file: appendix-b-harbour-byelaws.pdf
+- id: appendix-c-ferry-traffic-2022-2026
+  code: APP_C
+  title: Appendix C - Ferry Traffic Numbers 2022-2026
+  file: appendix-c-ferry-traffic-2022-2026.xlsx
+- id: appendix-d-draft-contract
+  code: APP_D
+  title: Appendix D - Draft Contract
+  file: appendix-d-draft-contract.doc
