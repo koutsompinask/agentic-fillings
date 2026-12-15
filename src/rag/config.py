@@ -25,14 +25,14 @@ class Settings(BaseSettings):
     )
 
     dataset_dir: Path = REPO_DIR / "data/tenders/foyle-ferry-2026"
-    es_url: str = Field("http://localhost:9200", pattern=r"^https?://")
-    es_index: str = Field("tender-chunks", min_length=1)
-    top_k: int = Field(5, ge=1, le=50)
+    es_url: str = Field(default="http://localhost:9200", pattern=r"^https?://")
+    es_index: str = Field(default="tender-chunks", min_length=1)
+    top_k: int = Field(default=5, ge=1, le=50)
 
     openai_api_key: SecretStr | None = None  # needed only for generation
     openai_model: str = "gpt-6-luna"
-    openai_price_input: float | None = Field(None, ge=0)  # USD per 1M input tokens
-    openai_price_output: float | None = Field(None, ge=0)  # USD per 1M output tokens
+    openai_price_input: float | None = Field(default=None, ge=0)  # USD per 1M input tokens
+    openai_price_output: float | None = Field(default=None, ge=0)  # USD per 1M output tokens
 
     @field_validator("dataset_dir")
     @classmethod
