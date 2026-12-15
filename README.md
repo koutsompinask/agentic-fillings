@@ -178,6 +178,67 @@ Weaknesses this run shows:
 Next week, with vector search: retrieval above 8/15 at top 5, and q01, q08, q14, q15
 answered.
 
+## Results: retriever x chunk size (2026-12-15)
+
+BM25, vector and hybrid (reciprocal rank fusion, below).
+
+Same 15 retrievable questions, top 5. Chunk level = every evidence string of the question
+is inside the 5 retrieved chunks. 120-word runs use overlap 20 and minimum 40. No evidence
+string is split by the smaller chunks (checked).
+
+| | 250-word chunks (154) | 120-word chunks (297) |
+|---|---|---|
+| **BM25** | 8/15, MRR 0.43 | 9/15, MRR 0.57 |
+| **Vector** (`text-embedding-3-small`) | 11/15, MRR 0.61 | **11/15, MRR 0.77** |
+| **Hybrid** (BM25 + vector, RRF) | 11/15, MRR 0.59 | 11/15, MRR 0.69 |
+
+Generation, same runs (`gpt-6-luna`, 16 questions):
+
+| | Questions answered (not refused) | Input tokens | Cost |
+|---|---|---|---|
+| BM25, 250 | 10 | 21,758 | $0.0032 |
+| Vector, 250 | 11 | 21,467 | $0.0029 |
+| BM25, 120 | 11 | 12,283 | $0.0020 |
+| Vector, 120 | **15** | 12,564 | $0.0022 |
+| Hybrid, 250 | 13 | 21,668 | $0.0030 |
+| Hybrid, 120 | **15** | 12,412 | $0.0021 |
+
+What the numbers say:
+
+- **Vector beats BM25 on meaning questions:** 11 vs 8-9 of 15. All three reasoning questions
+  and both table questions are found at 250 words. Document-level hit is 15/15.
+- **Smaller chunks rank the right passage higher** (vector MRR 0.61 to 0.77) and cost about
+  40% less per answer (fewer tokens in the prompt). They do not find more questions: the
+  four vector-250 misses became four different misses (q10, q05, q06, q15). Multi-part
+  questions need several evidence strings in 5 chunks, and small chunks spread them out.
+- **Vector at 250 lost three questions BM25 had** (q02, q04, q10): exact-term lookups
+  ("clarification", "turnover"). Vector at 120 recovered q02 and q04. Hybrid search is
+  still the candidate fix for the rest.
+- **Hybrid did not beat vector alone on this set.** Same hits (11/15), lower MRR
+  (0.59 vs 0.61, 0.69 vs 0.77). Where each retriever places the chunk that completes the
+  evidence (250 words, rank in top 50; "1" is best):
+
+  | question | BM25 | vector | hybrid |
+  |---|---|---|---|
+  | q13 (table lookup) | 11 | 1 | 2 |
+  | q10 (commercial risk) | 8 | 39 | 13 |
+  | q04 (turnover) | 4 | 6 | 2 |
+  | q02 (clarifications) | 4 | 33 | 9 |
+
+  Fusion with equal weights is a hedge. It rescues questions one retriever fails (q02:
+  vector 33 to hybrid 9, q10: 39 to 13) and it beats both on q04. But when one retriever
+  is right at rank 1 and the other is not (q13, q01 at 120 words: vector 1, BM25 19, hybrid
+  14), the weaker retriever drags the result down. Vector is stronger on most of these
+  questions, so the hedge costs more than it saves. Hybrid's value is robustness against
+  a retriever failing outright, which a 15-question set cannot show well.
+- **Not tuned.** RRF weights, `k=60` and 20 candidates are defaults. Tuning on 15 questions
+  would overfit; a larger golden set (planned, 20-30) comes first.
+- **Caveats:** 15 questions, so one question is 6.7 points; 8 vs 9 is noise, 8 vs 11 is
+  suggestive, and the MRR gap is the stronger signal. Top 5 of 120-word chunks gives the
+  model half the text of top 5 of 250-word chunks, so "smaller chunks" and "less context"
+  are confounded. Answers were counted as answered or refused, not graded for correctness
+  by hand; q06 (Vector, 120) omits criteria A and E.
+
 ## Known limits
 
 - Heading detection is a heuristic (short, title-cased, no URL, no final punctuation).
