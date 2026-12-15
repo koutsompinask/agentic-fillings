@@ -131,6 +131,43 @@ What the earlier experiments taught:
 - **Structure-aware chunking fixed the citation labels** (34 of 52 Request-for-Tender
   chunks had a wrong or incomplete section before), not the ranking.
 
+## Results: generation (baseline, 2026-12-15)
+
+`gpt-6-luna`, top 5 chunks, all 17 questions: 23,765 input + 2,299 output tokens,
+**$0.0035** per run. Answers graded by hand against `qa.yaml`:
+
+| Outcome | Questions |
+|---|---|
+| Correct and grounded | q02, q04, q05, q07, q09, q11, q12 |
+| Correct for the question asked (golden answer asked for more) | q06 |
+| Correct refusal of an unanswerable question | q16 |
+| Said the scanned document could not be read | q17 |
+| Partial | q03 (procedure right, number of bidders missing), q10 (said risk is not stated; it is) |
+| No useful answer | q01, q08, q13, q14, q15 |
+
+**10 good, 2 partial, 5 no answer.** Retrieval and generation separate cleanly:
+
+- Every question where retrieval found the evidence (8 of 8) was answered correctly.
+- All 7 retrieval misses gave a refusal, a hedge or a partial answer. None gave an
+  invented fact: the model said "not stated" (the exact sentence in the prompt) or
+  hedged. q01 answered "stated on the title page, but that date is not provided here".
+- So the bottleneck is search, not the prompt or the model. The 5 refusals q08, q13,
+  q14, q15 (and q16, which is correct) are detectable by the exact refusal sentence.
+
+Weaknesses this run exposed:
+
+- **A valid citation does not prove support.** q17 cited passages [1][3][4][5] for
+  "Appendix B could not be read"; none discusses it. `parse_citations` only checks that
+  the numbers exist. Checking that a passage supports a claim needs a judge model
+  (Zoomcamp module 04).
+- **Citation spraying.** q11 cites four passages for one fact.
+- **Golden answers can ask for more than the question.** q06 asks for weightings; the
+  expected answer also lists marks and minimum scores. Keep expected answers to what the
+  question needs.
+
+Next week, with vector search: retrieval above 8/15 at top 5, and q01, q08, q14, q15
+answered.
+
 ## Known limits
 
 - Heading detection is a heuristic (short, title-cased, no URL, no final punctuation).
