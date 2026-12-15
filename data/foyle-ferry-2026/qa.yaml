@@ -16,18 +16,26 @@
 #   reasoning   combine facts or calculate; retrieval alone is not enough
 #   unanswerable  not in the documents: the right answer is "not stated"
 #   extraction_gap  in the pack, but lost by our extraction (known failure)
+#
+# evidence: short exact strings from the documents (case and spacing ignored). A question
+#   is answerable from retrieval only if every string appears in some retrieved chunk.
+#   Unanswerable and extraction_gap questions have none. Checked by tests/test_golden_set.py.
 
 - id: q01
   type: lookup
   question: When is the deadline for submitting tenders?
   answer: 4.00pm on 15 January 2027, via the eTenders electronic postbox only.
   sources: [RFT "Key Dates"]
+  evidence:
+    - "15th January 2027"
 
 - id: q02
   type: lookup
   question: What is the last date to send clarification questions?
   answer: 4.00pm on 8 January 2027, through the eTenders messaging facility. The authority is not obliged to answer later questions.
   sources: [RFT "Key Dates", RFT "Queries"]
+  evidence:
+    - "8th January 2027"
 
 - id: q03
   type: lookup
@@ -37,6 +45,8 @@
     evaluation, 3 to 5 tenderers go to face-to-face negotiations (fewer if fewer
     qualify), then Best and Final Offers are invited and scored.
   sources: [RFT "About the Competition"]
+  evidence:
+    - "minimum of 3 and maximum of 5 tenderers"
 
 - id: q04
   type: lookup
@@ -45,6 +55,8 @@
     Turnover above EUR 250,000 in two of the last three years (pro rata for newer
     firms, which must have existed for at least 6 months). Pass/fail.
   sources: [RFT "Tax compliance, Financial Capacity and Insurances"]
+  evidence:
+    - "exceeded €250,000"
 
 - id: q05
   type: multi_doc
@@ -54,6 +66,9 @@
     Indemnity (marine, incl. pollution) EUR 50m, Hull and Machinery at full vessel
     value. The draft contract clause 1.8 states the same amounts, so they agree.
   sources: [RFT "Insurance", APP_D clause 1.8]
+  evidence:
+    - "€12.7 million"
+    - "€12,700,000"
 
 - id: q06
   type: table
@@ -64,6 +79,9 @@
     E Passengers with reduced mobility 10% / 1000. B-E have a 60% minimum score;
     A has none. Total 10,000 marks.
   sources: [RFT "AWARD CRITERIA"]
+  evidence:
+    - "Criterion A | 40% | 4000"
+    - "Criterion E | 10% | 1000"
 
 - id: q07
   type: reasoning
@@ -72,6 +90,8 @@
     how many marks do we get for criterion A?
   answer: 4000 x 200,000 / 250,000 = 3,200 marks (lowest bid gets the full 4,000).
   sources: [RFT "Methodology for Calculating the Cost Score"]
+  evidence:
+    - "dividing the Total Subsidy of the lowest tender"
   note: >
     Extraction lost the fraction in the formula: it reads "4000 x A  B".
     The prose above it still states the rule, so a good system can answer.
@@ -83,6 +103,8 @@
     8 years: an initial 2-year term plus up to two extensions of 3 years each,
     at the Council's discretion. Final term is negotiable.
   sources: [RFT "Duration", APP_D clause 1.1]
+  evidence:
+    - "maximum potential term of the contract will be a period of Eight (8) years"
 
 - id: q09
   type: lookup
@@ -92,6 +114,8 @@
     bank holiday weekend (Friday to Tuesday, 5 days), and 108 days from the June
     bank holiday weekend. Around 3 trips per hour on average.
   sources: [APP_A "Section 5"]
+  evidence:
+    - "operating period is a total of 124 Days"
 
 - id: q10
   type: lookup
@@ -101,6 +125,9 @@
     comes from ticket sales plus an annual subvention (subsidy) from the Council.
     The Council will not fund vessel purchase or upgrades.
   sources: [RFT "High Level Scope", RFT "Specification"]
+  evidence:
+    - "economic risk inherent to the delivery"
+    - "through ticket sales"
 
 - id: q11
   type: lookup
@@ -109,18 +136,24 @@
     No. The operator must make a separate agreement with Causeway Coast and Glens
     Borough Council, possibly with fees. Donegal County Council gives no warranty.
   sources: [RFT "High Level Scope", RFT "Specification"]
+  evidence:
+    - "does not warrant that the Causeway Coast and Glens Borough Council"
 
 - id: q12
   type: multi_doc
   question: Is the subsidy paid if the service stops because of public health restrictions?
   answer: No. The draft contract excludes subvention payments for such periods (clauses 2.3 and 10.3).
   sources: [APP_D clause 2.3, APP_D clause 10.3]
+  evidence:
+    - "public health restrictions"
 
 - id: q13
   type: table
   question: Which month of 2022 carried the most passengers, and how many?
   answer: August 2022, with 29,782 total passengers (9,939 cars). Season total 2022 was 93,975.
   sources: [APP_C sheet "2022- 2026"]
+  evidence:
+    - "29782"
   note: Column layout changes in 2024 (TOTAL PAX becomes POB), so year-on-year questions are traps.
 
 - id: q14
@@ -128,6 +161,8 @@
   question: How long must a tender remain valid?
   answer: 6 months from the tender closing date.
   sources: [RFT "Tender Validity Period"]
+  evidence:
+    - "Tender Validity period of six months"
 
 - id: q15
   type: reasoning
@@ -137,6 +172,9 @@
     resources of other entities or form a consortium, if it proves those resources
     will be available. A consortium must name a single point of contact.
   sources: [RFT "Financial Standing", RFT "Relying on the Standing of Other Entities"]
+  evidence:
+    - "rely on the resources of other entities"
+    - "exceeded €250,000"
 
 - id: q16
   type: unanswerable
