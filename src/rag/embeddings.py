@@ -26,8 +26,9 @@ class OpenAIEmbedder:
     """
 
     # The API accepts up to 2048 inputs and 300k tokens per request. A 250-word chunk is
-    # about 350 tokens, so 100 per request stays far below both limits while turning 154
-    # chunks into 2 requests instead of 154. A smaller batch also loses less work to a retry.
+    # about 350 tokens, so 100 per request stays far below both limits. The indexer embeds
+    # one document at a time (5-63 chunks), so a document usually takes one request instead
+    # of one per chunk; a smaller batch also loses less work to a failed request.
     BATCH_SIZE = 100
 
     def __init__(self, client: OpenAI, model: str, dimensions: int) -> None:
