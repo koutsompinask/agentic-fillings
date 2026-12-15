@@ -25,9 +25,8 @@ def cmd_index(settings: Settings, args: argparse.Namespace) -> int:
     total = 0
     for doc in chunking.load_documents(settings.dataset_dir):
         chunks = chunking.chunk_document(doc)
-        total += store.index_chunks(es, settings.es_index, chunks) if chunks else 0
-        note = "" if chunks else "   (no text: unreadable)"
-        print(f"{doc.id:<38} {len(chunks):>3} chunks{note}")
+        total += store.index_chunks(es, settings.es_index, chunks)
+        print(f"{doc.id:<38} {len(chunks):>3} chunks")
     print(f"Indexed {total} chunks into '{settings.es_index}'")
     return 0
 
@@ -42,12 +41,9 @@ def cmd_search(settings: Settings, args: argparse.Namespace) -> int:
 
 def cmd_ask(settings: Settings, args: argparse.Namespace) -> int:
     es = store.connect(settings.es_url)
-    unreadable = chunking.unreadable_titles(chunking.load_documents(settings.dataset_dir))
     hits = store.search(es, settings.es_index, args.question, settings.top_k)
     try:
-        ans = generate.answer(
-            generate.make_client(settings), settings, args.question, hits, unreadable
-        )
+        ans = generate.answer(generate.make_client(settings), settings, args.question, hits)
     except (RuntimeError, OpenAIError) as exc:
         raise SystemExit(f"Could not generate an answer: {exc}") from None
 

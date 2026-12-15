@@ -22,7 +22,7 @@ from rag.config import PROJECT_DIR, Settings
 log = logging.getLogger(__name__)
 
 
-def run(es: Elasticsearch, settings: Settings, unreadable: list[str], with_answers: bool) -> Path:
+def run(es: Elasticsearch, settings: Settings, with_answers: bool) -> Path:
     qa = yaml.safe_load((settings.dataset_dir / "qa.yaml").read_text(encoding="utf-8"))
     client = generate.make_client(settings) if with_answers else None
 
@@ -40,7 +40,7 @@ def run(es: Elasticsearch, settings: Settings, unreadable: list[str], with_answe
             row |= doc_metrics(expected_codes(item["sources"]), [h.chunk.doc_code for h in hits])
             row |= evidence_metrics(item["evidence"], [h.chunk.text for h in hits])
         if client is not None:
-            ans = generate.answer(client, settings, item["question"], hits, unreadable)
+            ans = generate.answer(client, settings, item["question"], hits)
             row |= {
                 "answer": ans.text,
                 "cited": ans.cited,

@@ -59,11 +59,6 @@ def load_documents(dataset_dir: Path) -> list[Document]:
 _MINOR_WORDS = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
 
 
-def unreadable_titles(docs: list[Document]) -> list[str]:
-    """Titles of documents with no extracted text (e.g. scanned PDFs needing OCR)."""
-    return [d.title for d in docs if not d.text.strip()]
-
-
 def is_heading(line: str) -> bool:
     """Guess whether a line is a heading.
 

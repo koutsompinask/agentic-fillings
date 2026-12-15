@@ -9,14 +9,13 @@ def test_parse_citations_flags_nonexistent_passages() -> None:
     assert invalid == [7]
 
 
-def test_build_input_numbers_passages_and_lists_unreadable() -> None:
+def test_build_input_numbers_passages_and_puts_question_last() -> None:
     def hit(title: str, section: str, text: str, n: int) -> SearchHit:
         chunk = Chunk(f"d#{n}", "d", "D", title, section, n, text)
         return SearchHit(chunk=chunk, score=1.0)
 
     hits = [hit("RFT", "Key Dates", "Closing 15 Jan", 0), hit("Contract", "", "Clause 1.8", 1)]
-    prompt = build_input("When?", hits, unreadable=["Appendix B"])
+    prompt = build_input("When?", hits)
     assert "[1] RFT | section: Key Dates" in prompt
     assert "[2] Contract | section: -" in prompt
-    assert "Appendix B" in prompt
     assert prompt.endswith("Question: When?")

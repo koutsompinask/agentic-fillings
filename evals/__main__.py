@@ -8,7 +8,7 @@ import argparse
 from collections.abc import Sequence
 
 from evals import runner
-from rag import chunking, store
+from rag import store
 from rag.config import load_settings_or_exit
 from rag.logging_config import configure_logging
 
@@ -23,8 +23,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     configure_logging()
     settings = load_settings_or_exit()
     es = store.connect(settings.es_url)
-    unreadable = chunking.unreadable_titles(chunking.load_documents(settings.dataset_dir))
-    path = runner.run(es, settings, unreadable, with_answers=args.answers)
+    path = runner.run(es, settings, with_answers=args.answers)
     print(f"Results: {path} (and .md for reading)")
     return 0
 

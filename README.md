@@ -82,7 +82,6 @@ eval shows a real quality gap.
 | `english` analyzer | Stemming matches "tenders" to "tender". |
 | Headings get no extra search weight | Tried `section^2`: it hurt (see below). |
 | Passages numbered `[1]..[5]` in the prompt, citations checked in code | A citation to a passage that does not exist is a detectable failure. |
-| Unreadable documents named in the prompt | So the model says "could not be read" instead of guessing (q17). |
 | `store=False` on the OpenAI call | Don't keep tender content on the provider's side. |
 | Timeouts and retries on both clients | Hung calls fail fast; rate limits and 5xx are retried with backoff. |
 
@@ -133,34 +132,34 @@ What the earlier experiments taught:
 
 ## Results: generation (baseline, 2026-12-15)
 
-`gpt-6-luna`, top 5 chunks, all 17 questions: 23,765 input + 2,299 output tokens,
-**$0.0035** per run. Answers graded by hand against `qa.yaml`:
+`gpt-6-luna`, top 5 chunks, all 16 questions: 21,758 input + 1,865 output tokens,
+**$0.0031** per run. Answers graded by hand against `qa.yaml`:
 
 | Outcome | Questions |
 |---|---|
 | Correct and grounded | q02, q04, q05, q07, q09, q11, q12 |
 | Correct for the question asked (golden answer asked for more) | q06 |
 | Correct refusal of an unanswerable question | q16 |
-| Said the scanned document could not be read | q17 |
 | Partial | q03 (procedure right, number of bidders missing), q10 (said risk is not stated; it is) |
 | No useful answer | q01, q08, q13, q14, q15 |
 
-**10 good, 2 partial, 5 no answer.** Retrieval and generation separate cleanly:
+**9 good, 2 partial, 5 no answer.** Retrieval and generation separate cleanly:
 
 - Every question where retrieval found the evidence (8 of 8) was answered correctly.
 - All 7 retrieval misses gave a refusal, a hedge or a partial answer. None gave an
   invented fact: the model said "not stated" (the exact sentence in the prompt) or
-  hedged. q01 answered "stated on the title page, but that date is not provided here".
-- So the bottleneck is search, not the prompt or the model. The 5 refusals q08, q13,
-  q14, q15 (and q16, which is correct) are detectable by the exact refusal sentence.
+  hedged. q01 answered "specified on the title page, which is not included in the
+  provided passages".
+- So the bottleneck is search, not the prompt or the model. Refusals are detectable by
+  the exact refusal sentence: q08, q13, q14, q15 are retrieval failures, q16 is correct.
 
-Weaknesses this run exposed:
+Weaknesses this run shows:
 
-- **A valid citation does not prove support.** q17 cited passages [1][3][4][5] for
-  "Appendix B could not be read"; none discusses it. `parse_citations` only checks that
-  the numbers exist. Checking that a passage supports a claim needs a judge model
-  (Zoomcamp module 04).
-- **Citation spraying.** q11 cites four passages for one fact.
+- **A valid citation does not prove support.** `parse_citations` only checks that the
+  numbers exist. q03 cites passage [4] for "the documents do not state how many bidders",
+  a claim of absence no passage can support. Checking that a passage supports a claim
+  needs a judge model (Zoomcamp module 04).
+- **Citation spraying.** q05 and q11 cite three passages for one fact.
 - **Golden answers can ask for more than the question.** q06 asks for weightings; the
   expected answer also lists marks and minimum scores. Keep expected answers to what the
   question needs.

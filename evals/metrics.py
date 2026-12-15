@@ -10,8 +10,8 @@ overstated quality, e.g. it counted q01 as a hit without the chunk holding the d
 import re
 from typing import Any
 
-# Question types where retrieval has something to find. "unanswerable" and
-# "extraction_gap" are judged on the generated answer instead.
+# Question types where retrieval has something to find. "unanswerable" questions are
+# judged on the generated answer instead (it must refuse).
 RETRIEVAL_TYPES = frozenset({"lookup", "table", "multi_doc", "reasoning"})
 
 

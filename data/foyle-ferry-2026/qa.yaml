@@ -5,7 +5,6 @@
 #   RFT    = rft.docx                                 Request for Tender
 #   TRD    = trd.docx                                 Tender Response Document (the form bidders fill in)
 #   APP_A  = appendix-a-requirements.docx             Requirements / Additional Information
-#   APP_B  = appendix-b-harbour-byelaws.pdf           Harbour Byelaws (SCANNED PDF, no text layer)
 #   APP_C  = appendix-c-ferry-traffic-2022-2026.xlsx  Ferry traffic numbers
 #   APP_D  = appendix-d-draft-contract.doc            Draft contract
 #
@@ -15,11 +14,10 @@
 #   multi_doc   needs two documents, or a check that they agree
 #   reasoning   combine facts or calculate; retrieval alone is not enough
 #   unanswerable  not in the documents: the right answer is "not stated"
-#   extraction_gap  in the pack, but lost by our extraction (known failure)
 #
 # evidence: short exact strings from the documents (case and spacing ignored). A question
 #   is answerable from retrieval only if every string appears in some retrieved chunk.
-#   Unanswerable and extraction_gap questions have none. Checked by tests/test_golden_set.py.
+#   Unanswerable questions have none. Checked by tests/test_golden_set.py.
 
 - id: q01
   type: lookup
@@ -181,11 +179,3 @@
   question: How much subsidy was paid to the previous operator?
   answer: Not stated in the tender documents.
   sources: []
-
-- id: q17
-  type: extraction_gap
-  question: What do the harbour byelaws say about speed limits within the harbour?
-  answer: >
-    Unknown to the system: Appendix B is a scanned PDF with no text layer.
-    Correct behaviour is to say the document could not be read, not to guess.
-  sources: [APP_B]

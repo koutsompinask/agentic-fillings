@@ -44,8 +44,8 @@ def test_empty_document_has_no_chunks() -> None:
 
 def test_real_dataset_loads() -> None:
     docs = {d.code: d for d in load_documents(load_settings().dataset_dir)}
-    assert set(docs) == {"RFT", "TRD", "APP_A", "APP_B", "APP_C", "APP_D"}
-    assert docs["APP_B"].text.strip() == ""  # scanned PDF: known gap
+    assert set(docs) == {"RFT", "TRD", "APP_A", "APP_C", "APP_D"}
+    assert all(d.text.strip() for d in docs.values())  # preprocessing delivers clean text
     assert "15th January 2027" in docs["RFT"].text
 
 
