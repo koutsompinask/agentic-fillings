@@ -1,0 +1,31 @@
+"""Build the configured retriever from settings."""
+
+from rag.config import Settings
+from rag.embeddings import OpenAIEmbedder
+from rag.openai_client import make_client
+from rag.retrieval.base import Retriever
+from rag.retrieval.bm25 import Bm25Retriever, connect
+from rag.retrieval.vector import VectorRetriever
+
+
+def _bm25(settings: Settings) -> Bm25Retriever:
+    return Bm25Retriever(connect(settings.es_url), settings.es_index)
+
+
+def _vector(settings: Settings) -> VectorRetriever:
+    embedder = OpenAIEmbedder(
+        make_client(settings), settings.embedding_model, settings.embedding_dimensions
+    )
+    return VectorRetriever(
+        settings.database_url.get_secret_value(),
+        embedder,
+        settings.vector_table,
+        settings.embedding_dimensions,
+    )
+
+
+def build_retriever(settings: Settings) -> Retriever:
+    """Construction never contacts a service; connections happen on first use."""
+    if settings.retriever == "bm25":
+        return _bm25(settings)
+    return _vector(settings)

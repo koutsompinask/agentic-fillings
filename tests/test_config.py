@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from rag.config import Settings, load_settings_or_exit
-from rag.generate import make_client
+from rag.openai_client import make_client
 
 ENV_VARS = [
     "DATASET_DIR",

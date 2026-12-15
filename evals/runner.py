@@ -13,22 +13,29 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from elasticsearch import Elasticsearch
 
 from evals.metrics import RETRIEVAL_TYPES, doc_metrics, evidence_metrics, expected_codes
-from rag import generate, store
+from rag import generate
 from rag.config import PROJECT_DIR, Settings
+from rag.openai_client import make_client
+from rag.retrieval import build_retriever
 
 log = logging.getLogger(__name__)
 
 
-def run(es: Elasticsearch, settings: Settings, with_answers: bool) -> Path:
+def run(settings: Settings, with_answers: bool) -> Path:
     qa = yaml.safe_load((settings.dataset_dir / "qa.yaml").read_text(encoding="utf-8"))
-    client = generate.make_client(settings) if with_answers else None
+    client = make_client(settings) if with_answers else None
 
+    retriever = build_retriever(settings)
+    label = (
+        f"{retriever.name}, top-{settings.top_k}, chunks of up to "
+        f"{settings.chunk_max_words} words (overlap {settings.chunk_overlap_words}, "
+        f"min {settings.chunk_min_words})"
+    )
     rows = []
     for item in qa:
-        hits = store.search(es, settings.es_index, item["question"], settings.top_k)
+        hits = retriever.search(item["question"], settings.top_k)
         row: dict[str, Any] = {
             "id": item["id"],
             "type": item["type"],
@@ -59,12 +66,12 @@ def run(es: Elasticsearch, settings: Settings, with_answers: bool) -> Path:
     jsonl.write_text(
         "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8"
     )
-    (out_dir / f"eval-{stamp}.md").write_text(markdown(rows), encoding="utf-8")
-    print(summary(rows, settings.top_k))
+    (out_dir / f"eval-{stamp}.md").write_text(markdown(rows, label), encoding="utf-8")
+    print(summary(rows, label))
     return jsonl
 
 
-def summary(rows: list[dict[str, Any]], k: int) -> str:
+def summary(rows: list[dict[str, Any]], label: str) -> str:
     by_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
         if "hit" in r:
@@ -72,7 +79,7 @@ def summary(rows: list[dict[str, Any]], k: int) -> str:
     scored = [r for group in by_type.values() for r in group]
     n = len(scored)
     lines = [
-        f"Retrieval, top-{k}, {n} questions. "
+        f"Retrieval [{label}], {n} questions. "
         "Chunk level = the passages needed to answer were retrieved:"
     ]
     for t, group in sorted(by_type.items()):
@@ -110,8 +117,8 @@ def summary(rows: list[dict[str, Any]], k: int) -> str:
     return "\n".join(lines)
 
 
-def markdown(rows: list[dict[str, Any]]) -> str:
-    parts = ["# Eval run\n"]
+def markdown(rows: list[dict[str, Any]], label: str) -> str:
+    parts = [f"# Eval run: {label}\n"]
     for r in rows:
         parts.append(f"## {r['id']} ({r['type']})\n\n**Q:** {r['question']}\n")
         parts.append(f"**Expected:** {r['expected_answer']}\n")

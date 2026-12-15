@@ -6,10 +6,12 @@ surfacing later as an obscure error.
 """
 
 from pathlib import Path
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+RetrieverName = Literal["bm25", "vector"]
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]  # phase2/rag_v0
 REPO_DIR = PROJECT_DIR.parents[1]
@@ -29,6 +31,17 @@ class Settings(BaseSettings):
     es_index: str = Field(default="tender-chunks", min_length=1)
     top_k: int = Field(default=5, ge=1, le=50)
 
+    retriever: RetrieverName = "bm25"
+    database_url: SecretStr = SecretStr("postgresql://rag:rag@localhost:5433/rag")  # local dev only
+    # SQL identifiers cannot be bound as parameters, so restrict them to a safe shape.
+    vector_table: str = Field(default="chunks", pattern=r"^[a-z_][a-z0-9_]{0,62}$")
+    embedding_model: str = "text-embedding-3-small"
+    embedding_dimensions: int = Field(default=1536, ge=1, le=3072)
+
+    chunk_max_words: int = Field(default=250, ge=20)
+    chunk_overlap_words: int = Field(default=40, ge=0)
+    chunk_min_words: int = Field(default=80, ge=1)
+
     openai_api_key: SecretStr | None = None  # needed only for generation
     openai_model: str = "gpt-6-luna"
     openai_price_input: float | None = Field(default=None, ge=0)  # USD per 1M input tokens
@@ -40,6 +53,14 @@ class Settings(BaseSettings):
         if not (value / "documents.yaml").is_file():
             raise ValueError(f"no dataset found at {value} (missing documents.yaml)")
         return value
+
+    @model_validator(mode="after")
+    def _chunk_sizes_are_consistent(self) -> Self:
+        if self.chunk_overlap_words >= self.chunk_max_words:
+            raise ValueError("CHUNK_OVERLAP_WORDS must be smaller than CHUNK_MAX_WORDS")
+        if self.chunk_min_words > self.chunk_max_words:
+            raise ValueError("CHUNK_MIN_WORDS must not exceed CHUNK_MAX_WORDS")
+        return self
 
     @model_validator(mode="after")
     def _prices_come_in_pairs(self) -> Self:

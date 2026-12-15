@@ -56,6 +56,17 @@ missing dataset) stops the command with one readable line. The API key is held a
 secret and never appears in logs or `repr`. Generation needs `OPENAI_API_KEY` and a
 funded OpenAI account; retrieval and evaluation work without either.
 
+## Retrieval backends
+
+`src/rag/retrieval/` holds one class per search technique behind the `Retriever`
+protocol (`base.py`): `reset`, `add`, `search`. `Bm25Retriever` (Elasticsearch) is
+implemented, as is `VectorRetriever` (pgvector, `text-embedding-3-small`).
+Choose with `RETRIEVER=vector` or `--retriever vector`; after switching, run `rag index`.
+
+`docker compose up -d --wait` starts both services. Postgres is on host port 5433.
+The backend contract tests (`tests/test_retriever_contract.py`) need the services and
+skip themselves without them; `uv run pytest -m "not integration"` runs only the rest.
+
 ## Development
 
 ```bash

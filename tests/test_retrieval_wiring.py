@@ -1,0 +1,82 @@
+"""Factory and command wiring, with no services running."""
+
+import argparse
+
+import pytest
+
+from rag import cli
+from rag.chunking import Chunk
+from rag.config import Settings
+from rag.embeddings import OpenAIEmbedder
+from rag.retrieval import build_retriever
+from rag.retrieval.bm25 import Bm25Retriever
+from rag.retrieval.vector import VectorRetriever
+from tests.fakes import FakeRetriever
+
+
+@pytest.fixture(autouse=True)
+def clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("RETRIEVER", "OPENAI_API_KEY", "TOP_K", "CHUNK_MAX_WORDS"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_factory_builds_bm25_by_default_without_connecting() -> None:
+    assert isinstance(build_retriever(Settings(_env_file=None)), Bm25Retriever)
+
+
+def test_factory_builds_the_vector_retriever_when_configured(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("RETRIEVER", "vector")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
+    retriever = build_retriever(Settings(_env_file=None))
+    assert isinstance(retriever, VectorRetriever)  # constructing must not touch the network
+    assert isinstance(OpenAIEmbedder(None, "m", 8), OpenAIEmbedder)  # type: ignore[arg-type]
+
+
+def test_vector_retriever_needs_an_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("RETRIEVER", "vector")
+    with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
+        build_retriever(Settings(_env_file=None))
+
+
+def test_command_line_flag_overrides_the_environment_setting() -> None:
+    args = cli.build_parser().parse_args(["search", "q", "--retriever", "vector"])
+    settings = cli.apply_overrides(Settings(_env_file=None), args)
+    assert settings.retriever == "vector"
+    plain = cli.build_parser().parse_args(["search", "q"])
+    assert cli.apply_overrides(Settings(_env_file=None), plain).retriever == "bm25"
+
+
+def test_index_command_resets_then_adds_every_chunk(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeRetriever()
+    monkeypatch.setattr(cli, "build_retriever", lambda settings: fake)
+    assert cli.cmd_index(Settings(_env_file=None), argparse.Namespace()) == 0
+    assert fake.reset_calls == 1
+    assert len(fake.chunks) > 100  # the whole tender pack, chunked
+    assert "fake retriever" in capsys.readouterr().out
+
+
+def test_index_command_uses_the_configured_chunk_size(monkeypatch: pytest.MonkeyPatch) -> None:
+    sizes: dict[str, int] = {}
+    for max_words in ("250", "120"):
+        fake = FakeRetriever()
+        monkeypatch.setattr(cli, "build_retriever", lambda settings, f=fake: f)
+        monkeypatch.setenv("CHUNK_MAX_WORDS", max_words)
+        monkeypatch.setenv("CHUNK_MIN_WORDS", "40")
+        cli.cmd_index(Settings(_env_file=None), argparse.Namespace())
+        sizes[max_words] = len(fake.chunks)
+        assert all(len(c.text.split()) <= int(max_words) for c in fake.chunks.values())
+    assert sizes["120"] > sizes["250"]  # smaller chunks, more of them
+
+
+def test_search_command_prints_the_best_chunk(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeRetriever()
+    fake.add([Chunk("d#0", "d", "D", "Doc", "Dates", 0, "closing date is January")])
+    monkeypatch.setattr(cli, "build_retriever", lambda settings: fake)
+    cli.cmd_search(Settings(_env_file=None), argparse.Namespace(question="closing date"))
+    assert "d#0" in capsys.readouterr().out

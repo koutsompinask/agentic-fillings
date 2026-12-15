@@ -1,6 +1,6 @@
 from rag.chunking import Chunk
 from rag.generate import build_input, parse_citations
-from rag.store import SearchHit
+from rag.retrieval import SearchHit
 
 
 def test_parse_citations_flags_nonexistent_passages() -> None:

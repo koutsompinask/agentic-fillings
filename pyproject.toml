@@ -12,6 +12,8 @@ dependencies = [
     "openai>=3,<4",
     "pydantic-settings>=2.6",
     "pyyaml>=6",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.4",
 ]
 
 [project.scripts]
@@ -25,7 +27,8 @@ packages = ["src/rag"]          # evals/ is development tooling and is not shipp
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]              # makes the top-level evals/ package importable in tests
+pythonpath = ["."]
+markers = ["integration: needs the docker compose services (skipped when they are not running)"]              # makes the top-level evals/ package importable in tests
 
 [tool.ruff]
 line-length = 100

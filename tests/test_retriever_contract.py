@@ -1,0 +1,105 @@
+"""What every Retriever must do, run against the real backends.
+
+Integration tests: they need `docker compose up -d --wait` and skip themselves when a
+service is not reachable. The vector backend uses a fake embedder (no API calls).
+"""
+
+from collections.abc import Iterator
+
+import psycopg
+import pytest
+
+from rag.chunking import Chunk
+from rag.config import Settings
+from rag.retrieval import Retriever
+from rag.retrieval.bm25 import Bm25Retriever, connect
+from rag.retrieval.vector import VectorRetriever
+from tests.fakes import FakeEmbedder
+
+pytestmark = pytest.mark.integration
+
+TEST_ES_INDEX = "contract-test"
+TEST_TABLE = "contract_test"
+DIMENSIONS = 64
+
+
+def chunk(n: int, text: str, section: str = "Heading") -> Chunk:
+    return Chunk(f"doc#{n}", "doc", "DOC", "A Document", section, n, text)
+
+
+CHUNKS = [
+    chunk(0, "The closing date for tender submissions is in January."),
+    chunk(1, "Employer liability insurance of twelve million euro is required."),
+    chunk(2, "The ferry operates at Easter and on bank holiday weekends."),
+]
+
+
+def _elasticsearch() -> Retriever:
+    settings = Settings(_env_file=None)
+    es = connect(settings.es_url)
+    if not es.ping():
+        pytest.skip("Elasticsearch is not running (docker compose up -d --wait)")
+    return Bm25Retriever(es, TEST_ES_INDEX)
+
+
+def _pgvector() -> Retriever:
+    settings = Settings(_env_file=None)
+    dsn = settings.database_url.get_secret_value()
+    try:
+        psycopg.connect(dsn, connect_timeout=3).close()
+    except psycopg.OperationalError:
+        pytest.skip("Postgres is not running (docker compose up -d --wait)")
+    return VectorRetriever(dsn, FakeEmbedder(DIMENSIONS), TEST_TABLE, DIMENSIONS)
+
+
+@pytest.fixture(
+    params=[
+        pytest.param(_elasticsearch, id="bm25"),
+        pytest.param(_pgvector, id="vector"),
+    ]
+)
+def retriever(request: pytest.FixtureRequest) -> Iterator[Retriever]:
+    r: Retriever = request.param()
+    r.reset()
+    yield r
+    r.reset()
+
+
+def test_add_reports_how_many_chunks_it_stored(retriever: Retriever) -> None:
+    assert retriever.add(CHUNKS) == 3
+
+
+def test_most_relevant_chunk_comes_first(retriever: Retriever) -> None:
+    retriever.add(CHUNKS)
+    hits = retriever.search("when is the closing date for submissions", k=3)
+    assert hits[0].chunk.id == "doc#0"
+
+
+def test_scores_are_higher_is_better_and_sorted(retriever: Retriever) -> None:
+    retriever.add(CHUNKS)
+    scores = [h.score for h in retriever.search("insurance for employer liability", k=3)]
+    assert scores == sorted(scores, reverse=True)
+
+
+def test_search_returns_at_most_k_hits(retriever: Retriever) -> None:
+    retriever.add(CHUNKS)
+    assert len(retriever.search("ferry tender insurance", k=2)) <= 2
+
+
+def test_stored_chunk_comes_back_unchanged(retriever: Retriever) -> None:
+    retriever.add(CHUNKS)
+    top = retriever.search("ferry operates at Easter", k=1)[0].chunk
+    assert top == CHUNKS[2]
+
+
+def test_adding_the_same_chunk_twice_does_not_duplicate_it(retriever: Retriever) -> None:
+    retriever.add(CHUNKS)
+    retriever.add([CHUNKS[0]])
+    ids = [h.chunk.id for h in retriever.search("closing date submissions", k=10)]
+    assert ids.count("doc#0") == 1
+
+
+def test_reset_empties_the_index(retriever: Retriever) -> None:
+    retriever.add(CHUNKS)
+    retriever.reset()
+    assert retriever.search("closing date", k=5) == []
