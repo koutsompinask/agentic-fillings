@@ -14,7 +14,7 @@ First test dataset for the flagship document-intelligence project.
 ## Layout
 
 - `raw/`: the tender pack as published, renamed for readability. Source of truth.
-- `text/`: plain text extracted from `raw/` by `spikes/ted_spike/extract_spike.py`.
+- `text/`: plain text extracted from `raw/` by `phase2/dataset_tools/extract_text.py`.
   Committed so other machines can use it without LibreOffice. Regenerate after changing the extractor.
 - `qa.yaml`: golden question-and-answer set (v0, 17 questions) for evaluation.
 

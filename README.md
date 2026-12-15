@@ -1,0 +1,144 @@
+# rag_v0: minimal RAG over a tender pack
+
+Week 1 of Phase 2. Question answering with citations over
+`data/tenders/foyle-ferry-2026`, using Elasticsearch keyword search (BM25)
+and an OpenAI model.
+
+```
+question ─► Elasticsearch BM25 (top 5 chunks) ─► prompt with numbered passages ─► OpenAI ─► answer with [n] citations
+```
+
+## Layout
+
+```
+src/rag/       the application package (installed as `rag`)
+  config.py      validated settings (pydantic-settings): environment, then .env, then defaults
+  chunking.py    load text, split into chunks
+  store.py       Elasticsearch: index, bulk load, BM25 search
+  generate.py    prompt, OpenAI call, citation check
+  cli.py         the `rag` command
+evals/         development tooling, not shipped with the package
+  metrics.py     pure scoring functions
+  runner.py      runs qa.yaml against the live index, writes results/
+tests/         unit tests, no network (plus a check that the golden set fits the chunker)
+```
+
+## Setup
+
+Needs Docker and [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd phase2/rag_v0
+cp .env.example .env              # add OPENAI_API_KEY; set a monthly limit in the OpenAI dashboard
+docker compose up -d --wait       # Elasticsearch 9.5.7 on localhost:9200 (512 MB heap)
+uv sync
+uv run rag index                  # chunk the text files and build the index
+```
+
+## Use
+
+```bash
+uv run rag search "What insurance cover is required?"   # retrieval only, free
+uv run rag ask "What insurance cover is required?"      # cited answer, costs tokens
+uv run python -m evals                                  # retrieval metrics on qa.yaml, free
+uv run python -m evals --answers                        # plus generated answers
+docker compose down                                     # stop Elasticsearch
+```
+
+Eval results go to `results/` (gitignored): a `.jsonl` file per run and a
+`.md` file to read the answers next to the expected ones.
+
+## Configuration
+
+All settings are environment variables, optionally in `.env` (see `.env.example`).
+They are validated at startup, so a bad value (`TOP_K=0`, a half-set price pair, a
+missing dataset) stops the command with one readable line. The API key is held as a
+secret and never appears in logs or `repr`. Generation needs `OPENAI_API_KEY` and a
+funded OpenAI account; retrieval and evaluation work without either.
+
+## Development
+
+```bash
+uv run pytest                     # unit tests, no network
+uv run ruff check . && uv run ruff format --check .
+uv run mypy src evals tests       # strict
+```
+
+## Model
+
+Default `gpt-6-luna` ($0.10 / $0.50 per 1M tokens, checked 2026-12-11): about
+$0.005 per full eval run. Compare once against `gpt-6.1-terra` ($1.00 / $5.00) by
+setting `OPENAI_MODEL` and prices in `.env`, and keep the cheaper one unless the
+eval shows a real quality gap.
+
+## Design choices
+
+| Choice | Why |
+|---|---|
+| Chunks of up to 250 words, whole lines | Lines are paragraphs or table rows; never cut one mid-row. |
+| A chunk ends early at a heading (once it has 80 words), no overlap there | One chunk, one topic. A new topic does not need the previous one repeated. |
+| 40-word overlap only when a chunk ends because it is full | Keeps a fact that spans a mid-section boundary whole. |
+| Each chunk labelled with the heading of its first *new* line | Section numbers were lost in extraction; the heading is the citation. |
+| `english` analyzer | Stemming matches "tenders" to "tender". |
+| Headings get no extra search weight | Tried `section^2`: it hurt (see below). |
+| Passages numbered `[1]..[5]` in the prompt, citations checked in code | A citation to a passage that does not exist is a detectable failure. |
+| Unreadable documents named in the prompt | So the model says "could not be read" instead of guessing (q17). |
+| `store=False` on the OpenAI call | Don't keep tender content on the provider's side. |
+| Timeouts and retries on both clients | Hung calls fail fast; rate limits and 5xx are retried with backoff. |
+
+## Results: retrieval, BM25 (baseline, 2026-12-15)
+
+Scored at **chunk level**: a question is a hit only if every `evidence` string from
+`qa.yaml` appears in some retrieved chunk, i.e. the passages needed to answer were found.
+
+| Top-k | Questions answerable from the retrieved chunks (of 15) |
+|---|---|
+| 3 | 5 |
+| **5** (what the app uses) | **8** (MRR 0.43) |
+| 10 | 11 |
+| 20 | 14 |
+
+By type at top 5: lookup 4/8, multi_doc 2/2, reasoning 1/3, table 1/2.
+
+**Earlier numbers were too generous.** The first version scored retrieval per
+document ("did any chunk come from the right document?") and reported 14/15, later
+13/15 (MRR 0.63). That counted q01 as a hit although the chunk holding the date
+(`rft#0`) was nowhere in the top 5 (it ranks 26th); the model would have answered
+"as specified on the title page". The document-level score is still printed next to
+the chunk-level one for comparison.
+
+Where the missing evidence ranks (BM25 position among all chunks):
+
+| Question | Rank of the answer chunk | Why keyword search misses it |
+|---|---|---|
+| q01 deadline for submitting tenders | 26 | the document says "Closing Date for Tender Submissions" |
+| q03 how many bidders go to negotiation | 7 | "bidders" vs "tenderers" |
+| q14 how long must a tender remain valid | 6 | "remain valid" vs "Tender Validity period" |
+| q10 commercial risk, how is operator paid | 8 | "commercial" vs "economic risk" |
+| q08 maximum possible length of the contract | 12 | "length" vs "term ... period of Eight (8) years" |
+| q13 busiest month, passengers | 11 | table columns say "PAX" / "POB" |
+| q15 EUR 180k turnover, can we still bid | 16 and 18 | "still bid" vs "rely on the resources of other entities" |
+
+Every miss is the same failure: the question and the document use different words for
+the same idea. Stemming cannot fix it; vector search (week 2) is designed for it. The
+target for next week: chunk-level hit at top 5 above 8/15, measured on this same set.
+
+What the earlier experiments taught:
+
+- **Boosting the heading backfired.** With accurate headings, `section^2` pulled in chunks
+  titled "Route risk assessment" or "Passenger Rights and Accessibility" above the ones
+  that answered. Plain weight is used.
+- **Structure-aware chunking fixed the citation labels** (34 of 52 Request-for-Tender
+  chunks had a wrong or incomplete section before), not the ranking.
+
+## Known limits
+
+- Heading detection is a heuristic (short, title-cased, no URL, no final punctuation).
+  Contract clauses ("1.5.2Maintain...") are not recognised as headings, so they
+  inherit the last real heading ("WHEREAS").
+- Sections under 80 words are merged into the next chunk, so a chunk can contain
+  several headings; it is labelled by the first.
+- Evidence strings are exact text; a rewrite of the documents or extractor means re-checking
+  them (`tests/test_golden_set.py` fails if one no longer sits inside a chunk).
+- 15 questions is a small set: differences of one question are not conclusions.
+- Answer quality is reviewed by hand; LLM-as-judge comes with Zoomcamp module 04.

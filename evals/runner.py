@@ -1,0 +1,130 @@
+"""Run the golden Q&A set against the live index: retrieval scores always,
+generated answers if asked. Writes results/ (gitignored) and prints a summary.
+
+Answer quality is reviewed by hand for now (results/*.md); LLM-as-judge comes
+with Zoomcamp module 04.
+"""
+
+import json
+import logging
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import yaml
+from elasticsearch import Elasticsearch
+
+from evals.metrics import RETRIEVAL_TYPES, doc_metrics, evidence_metrics, expected_codes
+from rag import store
+from rag.config import PROJECT_DIR, Settings
+
+log = logging.getLogger(__name__)
+
+
+def run(es: Elasticsearch, settings: Settings, unreadable: list[str], with_answers: bool) -> Path:
+    qa = yaml.safe_load((settings.dataset_dir / "qa.yaml").read_text(encoding="utf-8"))
+    client = None
+    if with_answers:
+        from rag import generate  # imported here so retrieval-only runs need no API key
+
+        client = generate.make_client(settings)
+
+    rows = []
+    for item in qa:
+        hits = store.search(es, settings.es_index, item["question"], settings.top_k)
+        row: dict[str, Any] = {
+            "id": item["id"],
+            "type": item["type"],
+            "question": item["question"],
+            "expected_answer": item["answer"].strip(),
+            "retrieved": [f"{h.chunk.id} ({h.score:.1f}) {h.chunk.section[:40]}" for h in hits],
+        }
+        if item["type"] in RETRIEVAL_TYPES:
+            row |= doc_metrics(expected_codes(item["sources"]), [h.chunk.doc_code for h in hits])
+            row |= evidence_metrics(item["evidence"], [h.chunk.text for h in hits])
+        if client is not None:
+            ans = generate.answer(client, settings, item["question"], hits, unreadable)
+            row |= {
+                "answer": ans.text,
+                "cited": ans.cited,
+                "invalid_citations": ans.invalid_citations,
+                "input_tokens": ans.input_tokens,
+                "output_tokens": ans.output_tokens,
+                "cost_usd": ans.cost_usd,
+            }
+        rows.append(row)
+        log.info("%s done", item["id"])
+
+    out_dir = PROJECT_DIR / "results"
+    out_dir.mkdir(exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    jsonl = out_dir / f"eval-{stamp}.jsonl"
+    jsonl.write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8"
+    )
+    (out_dir / f"eval-{stamp}.md").write_text(markdown(rows), encoding="utf-8")
+    print(summary(rows, settings.top_k))
+    return jsonl
+
+
+def summary(rows: list[dict[str, Any]], k: int) -> str:
+    by_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        if "hit" in r:
+            by_type[r["type"]].append(r)
+    scored = [r for group in by_type.values() for r in group]
+    n = len(scored)
+    lines = [
+        f"Retrieval, top-{k}, {n} questions. "
+        "Chunk level = the passages needed to answer were retrieved:"
+    ]
+    for t, group in sorted(by_type.items()):
+        lines.append(
+            f"  {t:<10} chunk-level hit {sum(r['hit'] for r in group)}/{len(group)}"
+            f"   (document-level {sum(r['doc_hit'] for r in group)}/{len(group)})"
+        )
+    lines.append(
+        f"  TOTAL      chunk-level hit {sum(r['hit'] for r in scored)}/{n}"
+        f"   MRR {sum(r['reciprocal_rank'] for r in scored) / n:.2f}"
+        f"      (document-level {sum(r['doc_hit'] for r in scored)}/{n},"
+        f" MRR {sum(r['doc_rr'] for r in scored) / n:.2f})"
+    )
+    lines.append(
+        "  chunk-level misses: "
+        + (
+            ", ".join(f"{r['id']} ({r['evidence_found']})" for r in scored if not r["hit"])
+            or "none"
+        )
+    )
+    if any("answer" in r for r in rows):
+        tin = sum(r["input_tokens"] for r in rows)
+        tout = sum(r["output_tokens"] for r in rows)
+        costs = [r["cost_usd"] for r in rows if r["cost_usd"] is not None]
+        lines.append(
+            f"Generation: {tin} input + {tout} output tokens"
+            + (f", ${sum(costs):.4f}" if costs else " (set prices in .env for cost)")
+        )
+        bad = [r["id"] for r in rows if r["invalid_citations"]]
+        uncited = [r["id"] for r in rows if not r["cited"]]
+        lines.append(
+            f"  invalid citations: {', '.join(bad) or 'none'}"
+            f"   no citations: {', '.join(uncited) or 'none'}"
+        )
+    return "\n".join(lines)
+
+
+def markdown(rows: list[dict[str, Any]]) -> str:
+    parts = ["# Eval run\n"]
+    for r in rows:
+        parts.append(f"## {r['id']} ({r['type']})\n\n**Q:** {r['question']}\n")
+        parts.append(f"**Expected:** {r['expected_answer']}\n")
+        if "answer" in r:
+            parts.append(f"**Got:** {r['answer']}\n")
+        if "hit" in r:
+            parts.append(
+                f"**Retrieval:** hit={r['hit']} evidence={r['evidence_found']} "
+                f"(document-level hit={r['doc_hit']})\n"
+            )
+        parts.append("**Retrieved:**\n" + "\n".join(f"- {x}" for x in r["retrieved"]) + "\n")
+    return "\n".join(parts)
