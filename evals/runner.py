@@ -16,7 +16,7 @@ import yaml
 from elasticsearch import Elasticsearch
 
 from evals.metrics import RETRIEVAL_TYPES, doc_metrics, evidence_metrics, expected_codes
-from rag import store
+from rag import generate, store
 from rag.config import PROJECT_DIR, Settings
 
 log = logging.getLogger(__name__)
@@ -24,11 +24,7 @@ log = logging.getLogger(__name__)
 
 def run(es: Elasticsearch, settings: Settings, unreadable: list[str], with_answers: bool) -> Path:
     qa = yaml.safe_load((settings.dataset_dir / "qa.yaml").read_text(encoding="utf-8"))
-    client = None
-    if with_answers:
-        from rag import generate  # imported here so retrieval-only runs need no API key
-
-        client = generate.make_client(settings)
+    client = generate.make_client(settings) if with_answers else None
 
     rows = []
     for item in qa:
