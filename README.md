@@ -60,8 +60,8 @@ funded OpenAI account; retrieval and evaluation work without either.
 
 `src/rag/retrieval/` holds one class per search technique behind the `Retriever`
 protocol (`base.py`): `reset`, `add`, `search`. `Bm25Retriever` (Elasticsearch) is
-implemented, as is `VectorRetriever` (pgvector, `text-embedding-3-small`).
-Choose with `RETRIEVER=vector` or `--retriever vector`; after switching, run `rag index`.
+implemented. `VectorRetriever` (pgvector, `text-embedding-3-small`) is the Week 2 task.
+Choose with `RETRIEVER=bm25|vector|hybrid` or `--retriever`; after switching, run `rag index`.
 
 `docker compose up -d --wait` starts both services. Postgres is on host port 5433.
 The backend contract tests (`tests/test_retriever_contract.py`) need the services and

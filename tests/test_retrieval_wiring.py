@@ -10,6 +10,7 @@ from rag.config import Settings
 from rag.embeddings import OpenAIEmbedder
 from rag.retrieval import build_retriever
 from rag.retrieval.bm25 import Bm25Retriever
+from rag.retrieval.hybrid import HybridRetriever
 from rag.retrieval.vector import VectorRetriever
 from tests.fakes import FakeRetriever
 
@@ -80,3 +81,9 @@ def test_search_command_prints_the_best_chunk(
     monkeypatch.setattr(cli, "build_retriever", lambda settings: fake)
     cli.cmd_search(Settings(_env_file=None), argparse.Namespace(question="closing date"))
     assert "d#0" in capsys.readouterr().out
+
+
+def test_factory_builds_a_hybrid_of_both_when_configured(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("RETRIEVER", "hybrid")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
+    assert isinstance(build_retriever(Settings(_env_file=None)), HybridRetriever)

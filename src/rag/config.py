@@ -11,7 +11,7 @@ from typing import Literal, Self
 from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-RetrieverName = Literal["bm25", "vector"]
+RetrieverName = Literal["bm25", "vector", "hybrid"]
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]  # phase2/rag_v0
 REPO_DIR = PROJECT_DIR.parents[1]
@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     top_k: int = Field(default=5, ge=1, le=50)
 
     retriever: RetrieverName = "bm25"
+    hybrid_candidates: int = Field(default=20, ge=1, le=200)  # asked from each retriever
+    hybrid_rrf_k: int = Field(default=60, ge=1)
     database_url: SecretStr = SecretStr("postgresql://rag:rag@localhost:5433/rag")  # local dev only
     # SQL identifiers cannot be bound as parameters, so restrict them to a safe shape.
     vector_table: str = Field(default="chunks", pattern=r"^[a-z_][a-z0-9_]{0,62}$")

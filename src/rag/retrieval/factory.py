@@ -5,6 +5,7 @@ from rag.embeddings import OpenAIEmbedder
 from rag.openai_client import make_client
 from rag.retrieval.base import Retriever
 from rag.retrieval.bm25 import Bm25Retriever, connect
+from rag.retrieval.hybrid import HybridRetriever
 from rag.retrieval.vector import VectorRetriever
 
 
@@ -28,4 +29,11 @@ def build_retriever(settings: Settings) -> Retriever:
     """Construction never contacts a service; connections happen on first use."""
     if settings.retriever == "bm25":
         return _bm25(settings)
-    return _vector(settings)
+    if settings.retriever == "vector":
+        return _vector(settings)
+    return HybridRetriever(
+        _bm25(settings),
+        _vector(settings),
+        candidates=settings.hybrid_candidates,
+        rrf_k=settings.hybrid_rrf_k,
+    )

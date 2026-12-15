@@ -13,6 +13,7 @@ from rag.chunking import Chunk
 from rag.config import Settings
 from rag.retrieval import Retriever
 from rag.retrieval.bm25 import Bm25Retriever, connect
+from rag.retrieval.hybrid import HybridRetriever
 from rag.retrieval.vector import VectorRetriever
 from tests.fakes import FakeEmbedder
 
@@ -52,10 +53,15 @@ def _pgvector() -> Retriever:
     return VectorRetriever(dsn, FakeEmbedder(DIMENSIONS), TEST_TABLE, DIMENSIONS)
 
 
+def _hybrid() -> Retriever:
+    return HybridRetriever(_elasticsearch(), _pgvector())
+
+
 @pytest.fixture(
     params=[
         pytest.param(_elasticsearch, id="bm25"),
         pytest.param(_pgvector, id="vector"),
+        pytest.param(_hybrid, id="hybrid"),
     ]
 )
 def retriever(request: pytest.FixtureRequest) -> Iterator[Retriever]:
