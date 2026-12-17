@@ -1,8 +1,7 @@
 """Run the golden Q&A set against the live index: retrieval scores always,
 generated answers if asked. Writes results/ (gitignored) and prints a summary.
 
-Answer quality is reviewed by hand for now (results/*.md); LLM-as-judge comes
-with Zoomcamp module 04.
+Answer quality is reviewed by hand (results/*.md); there is no LLM-as-judge yet.
 """
 
 import json

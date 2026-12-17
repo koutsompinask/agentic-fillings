@@ -843,7 +843,7 @@ wheels = [
 ]
 
 [[package]]
-name = "rag-v0"
+name = "tender-rag"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
