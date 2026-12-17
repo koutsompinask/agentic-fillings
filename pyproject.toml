@@ -22,7 +22,7 @@ dependencies = [
 rag = "rag.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML"]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML", "beautifulsoup4>=4.12", "lxml>=5"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rag"]          # evals/ is development tooling and is not shipped
@@ -47,5 +47,5 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 python_version = "3.12"
 strict = true
 mypy_path = "src"
-files = ["src", "tests", "evals"]  # tools/ are standalone scripts with inline dependencies
+files = ["src", "tests", "evals", "tools/sec_10k"]  # the other tools/ are standalone scripts
 plugins = ["pydantic.mypy"]
