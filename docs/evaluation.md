@@ -154,3 +154,53 @@ What the numbers say:
   model half the text of top 5 of 250-word chunks, so "smaller chunks" and "less context"
   are confounded. Answers were counted as answered or refused, not graded for correctness
   by hand; q06 (Vector, 120) omits criteria A and E.
+
+## 4. SEC 10-K filings: retriever x chunk size (2026-12-17)
+
+Ten 10-K filings, 100 retrievable questions (79 drafted by a model and reviewed, 21
+hand-written; 7 more questions are unanswerable and not scored here). Provenance and
+known issues are in [data/sec-10k/README.md](../data/sec-10k/README.md). Top 5, chunk-level
+hit as before (every evidence string inside the 5 retrieved chunks). 250-word chunks:
+4,580 chunks; 120-word chunks (overlap 20, minimum 40): 9,367. Confidence intervals are
+95% Wilson intervals; p-values come from an exact paired McNemar test
+(`uv run python -m evals.compare run-a.jsonl run-b.jsonl`).
+
+| | 250-word chunks | 120-word chunks |
+|---|---|---|
+| **BM25** | 59/100 (49-68%), MRR 0.48 | 53/100 (43-62%), MRR 0.40 |
+| **Vector** | 70/100 (60-78%), MRR 0.53 | 57/100 (47-66%), MRR 0.43 |
+| **Hybrid** (RRF) | **78/100 (69-85%), MRR 0.60** | 59/100 (49-68%), MRR 0.48 |
+
+Document-level hit (did any retrieved chunk come from the right filing) is 96-100% in every
+cell: finding the right company is solved; finding the right passage inside it is the work.
+
+What the numbers say:
+
+- **At 250 words, hybrid > vector > BM25.** Hybrid vs BM25 is clear (hybrid alone hit 20
+  questions, BM25 alone 1, p<0.001). Vector vs BM25 (21 vs 10, p=0.07) and hybrid vs vector
+  (13 vs 5, p=0.10) point the same way but are not proven at n=100. The 15-question tender
+  set could not separate hybrid from vector; a larger corpus with 4,580 distractor chunks
+  and more questions does.
+- **Smaller chunks hurt here, the opposite of the tender result.** Every retriever loses
+  points at 120 words; the loss is significant for vector (22 vs 9, p=0.03) and hybrid
+  (23 vs 4, p<0.001), not for BM25 (14 vs 8, p=0.29). Table rows are the casualty: vector
+  finds 25 of 29 table questions at 250 words and 16 at 120. Three confounds, none
+  measured separately: top 5 of 120-word chunks is half the text of top 5 of 250-word
+  chunks; three questions (s060, s076, s077) have evidence that no 120-word chunk holds
+  whole, so they cannot hit (3 points at most); and the golden set was written against 250-word
+  chunks. Do not read this as "250 is optimal": 400 words was not tried.
+- **At 120 words the three retrievers are indistinguishable** (all p>0.2), which is a
+  warning about the tender conclusion that smaller chunks help: that held on one tender
+  with 15 questions.
+- **Generated questions are easier than everyday ones.** Hybrid at 250 words finds 66 of
+  79 generated questions (84%) and 12 of 21 hand-written ones (57%). The drafting model
+  copies the filing's wording, which favours keyword search.
+- **Multi-document questions fail by construction.** `multi_doc` is 0-1 of 5 everywhere:
+  the metric needs 2-4 evidence strings from two filings all inside 5 chunks. Treat this as
+  a finding about the retrieval design (one query, one list), not a defect of the metric.
+- **Not tuned and not held out.** RRF `k=60` and 20 candidates are defaults, and the set was
+  looked at while it was built. Any tuning needs a held-out split first. At n=100 a 95%
+  interval is about +-9 points.
+
+Cost: the 120-word index took 1.1M embedding tokens (about $0.025); the 250-word one cost
+$0.022. Generation was not run on this dataset yet.
