@@ -1,0 +1,392 @@
+# Review of the 120 model-generated candidates (candidates.jsonl), one entry per index.
+# verdict: accept | rewrite | reject. Reviewed by Claude, not by a finance expert.
+- index: 0
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 1
+  verdict: rewrite
+  reason: kept, question reworded; column order verified from the table header or neighbouring rows
+  question: What were Apple's total lease liabilities at the end of fiscal 2026?
+  answer: $14,368 million
+- index: 2
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 3
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 4
+  verdict: reject
+  reason: answer depends on a column header that is not in the evidence row (year or column ambiguous)
+- index: 5
+  verdict: reject
+  reason: answer depends on a column header that is not in the evidence row (year or column ambiguous)
+- index: 6
+  verdict: reject
+  reason: trivia or evidence does not establish the answer
+- index: 7
+  verdict: reject
+  reason: trivia or evidence does not establish the answer
+- index: 8
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 9
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 10
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 11
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 12
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 13
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 14
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 15
+  verdict: rewrite
+  reason: kept, question reworded; column order verified from the table header or neighbouring rows
+  question: How much goodwill did Microsoft add through acquisitions in its Intelligent Cloud segment during fiscal
+    2026?
+  answer: $36 million
+- index: 16
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 17
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 18
+  verdict: accept
+  reason: automatic gate rejected it wrongly; evidence and answer verified by hand
+- index: 19
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 20
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 21
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 22
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 23
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 24
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 25
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 26
+  verdict: rewrite
+  reason: kept, question reworded; column order verified from the table header or neighbouring rows
+  question: What were JPMorgan Chase's average Markets interest-earning assets in 2025?
+  answer: $1,363,174 million
+- index: 27
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 28
+  verdict: reject
+  reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)
+- index: 29
+  verdict: reject
+  reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)
+- index: 30
+  verdict: reject
+  reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)
+- index: 31
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 32
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 33
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 34
+  verdict: accept
+  reason: automatic gate rejected it wrongly; evidence and answer verified by hand
+- index: 35
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 36
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 37
+  verdict: reject
+  reason: duplicate of an accepted question
+- index: 38
+  verdict: rewrite
+  reason: kept, question reworded; column order verified from the table header or neighbouring rows
+  question: What were Pfizer's 2025 revenues from Padcev?
+  answer: $1,940 million
+- index: 39
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 40
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 41
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 42
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 43
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 44
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 45
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 46
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 47
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 48
+  verdict: reject
+  reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)
+- index: 49
+  verdict: reject
+  reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)
+- index: 50
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 51
+  verdict: reject
+  reason: trivia or evidence does not establish the answer
+- index: 52
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 53
+  verdict: reject
+  reason: duplicate of an accepted question
+- index: 54
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 55
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 56
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 57
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 58
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 59
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 60
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 61
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 62
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 63
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 64
+  verdict: reject
+  reason: answer depends on a column header that is not in the evidence row (year or column ambiguous)
+- index: 65
+  verdict: reject
+  reason: trivia or evidence does not establish the answer
+- index: 66
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 67
+  verdict: rewrite
+  reason: kept, question reworded
+  question: How could an event that damages the image of the oil and gas industry affect ExxonMobil's reputation?
+- index: 68
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 69
+  verdict: reject
+  reason: trivia or evidence does not establish the answer
+- index: 70
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 71
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 72
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 73
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 74
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 75
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 76
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 77
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 78
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 79
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 80
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 81
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 82
+  verdict: accept
+  reason: automatic gate rejected it wrongly; evidence and answer verified by hand
+- index: 83
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 84
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 85
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 86
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 87
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 88
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 89
+  verdict: reject
+  reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)
+- index: 90
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 91
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 92
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 93
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 94
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 95
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 96
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 97
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 98
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 99
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 100
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 101
+  verdict: reject
+  reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)
+- index: 102
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 103
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 104
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 105
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 106
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 107
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 108
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 109
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 110
+  verdict: accept
+  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows
+- index: 111
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 112
+  verdict: reject
+  reason: 'low value: exhibit lists, signatories, dates, ages, page numbers, boilerplate'
+- index: 113
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 114
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 115
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 116
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 117
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 118
+  verdict: accept
+  reason: answer and evidence checked against the source text
+- index: 119
+  verdict: reject
+  reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)

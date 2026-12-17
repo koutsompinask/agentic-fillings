@@ -1,0 +1,3 @@
+# local copies of downloaded filings and extracted text (public SEC documents, kept out of git)
+raw/
+text/

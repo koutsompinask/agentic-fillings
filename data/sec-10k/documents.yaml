@@ -1,0 +1,52 @@
+# Document manifest. `code` matches the source codes in qa.yaml.
+# Text is extracted by tools/sec_10k.
+- id: apple
+  code: APPLE
+  title: Apple Inc. - Form 10-K, fiscal year ended 2026-09-26
+  file: apple.htm
+  source: https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+- id: microsoft
+  code: MICROSOFT
+  title: MICROSOFT CORP - Form 10-K, fiscal year ended 2026-06-30
+  file: microsoft.htm
+  source: https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+- id: jpmorgan
+  code: JPMORGAN
+  title: JPMORGAN CHASE & CO - Form 10-K, fiscal year ended 2025-12-31
+  file: jpmorgan.htm
+  source: https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm
+- id: pfizer
+  code: PFIZER
+  title: PFIZER INC - Form 10-K, fiscal year ended 2025-12-31
+  file: pfizer.htm
+  source: https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm
+- id: walmart
+  code: WALMART
+  title: Walmart Inc. - Form 10-K, fiscal year ended 2026-01-31
+  file: walmart.htm
+  source: https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm
+- id: exxonmobil
+  code: EXXONMOBIL
+  title: EXXON MOBIL CORP - Form 10-K, fiscal year ended 2025-12-31
+  file: exxonmobil.htm
+  source: https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm
+- id: tesla
+  code: TESLA
+  title: Tesla, Inc. - Form 10-K, fiscal year ended 2025-12-31
+  file: tesla.htm
+  source: https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm
+- id: cocacola
+  code: COCACOLA
+  title: COCA COLA CO - Form 10-K, fiscal year ended 2025-12-31
+  file: cocacola.htm
+  source: https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm
+- id: amazon
+  code: AMAZON
+  title: AMAZON COM INC - Form 10-K, fiscal year ended 2025-12-31
+  file: amazon.htm
+  source: https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
+- id: boeing
+  code: BOEING
+  title: BOEING CO - Form 10-K, fiscal year ended 2025-12-31
+  file: boeing.htm
+  source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm

@@ -1,0 +1,112 @@
+[
+ {
+  "company": "apple",
+  "name": "Apple Inc.",
+  "cik": 320193,
+  "filed": "2026-11-03",
+  "report_date": "2026-09-26",
+  "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+  "bytes": 1650113,
+  "n_10k_in_recent": 12,
+  "sha256": "1754821b17ae15ef8944f63326d705858e0fa52dcde162e56ecba9516a260c8e"
+ },
+ {
+  "company": "microsoft",
+  "name": "MICROSOFT CORP",
+  "cik": 789019,
+  "filed": "2026-07-29",
+  "report_date": "2026-06-30",
+  "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+  "bytes": 8585611,
+  "n_10k_in_recent": 6,
+  "sha256": "082ce0cb80718fd50932300914abdf8be70f09e79bf595e64d467ffbe6bf8e44"
+ },
+ {
+  "company": "jpmorgan",
+  "name": "JPMORGAN CHASE & CO",
+  "cik": 19617,
+  "filed": "2026-02-13",
+  "report_date": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+  "bytes": 12927435,
+  "n_10k_in_recent": 1,
+  "sha256": "6150f03062857b52fd9960dae04b576c362fcd214e7f1050aca44954ae5c5397"
+ },
+ {
+  "company": "pfizer",
+  "name": "PFIZER INC",
+  "cik": 78003,
+  "filed": "2026-02-26",
+  "report_date": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
+  "bytes": 5222434,
+  "n_10k_in_recent": 5,
+  "sha256": "ceba3a1b12aa077808fc32d4c6fb44d80f04c6631ee1f31c2bbd125d138ce838"
+ },
+ {
+  "company": "walmart",
+  "name": "Walmart Inc.",
+  "cik": 104169,
+  "filed": "2026-03-13",
+  "report_date": "2026-01-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+  "bytes": 2324091,
+  "n_10k_in_recent": 3,
+  "sha256": "4a61464c8d61a6f10c29ec1062b36623f15c6c5a76847485e84dd7ca99dc95eb"
+ },
+ {
+  "company": "exxonmobil",
+  "name": "EXXON MOBIL CORP",
+  "cik": 34088,
+  "filed": "2026-02-18",
+  "report_date": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+  "bytes": 5591178,
+  "n_10k_in_recent": 7,
+  "sha256": "ec4eaf958a02c43a53f697da5359da8b55e213441ae8ed7edf05a31f48d1e8ca"
+ },
+ {
+  "company": "tesla",
+  "name": "Tesla, Inc.",
+  "cik": 1318605,
+  "filed": "2026-01-29",
+  "report_date": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+  "bytes": 2391639,
+  "n_10k_in_recent": 8,
+  "sha256": "a28e3b623b1086b9b6d18d628f37101657fe49a24d6c19cb14467c5d92492389"
+ },
+ {
+  "company": "cocacola",
+  "name": "COCA COLA CO",
+  "cik": 21344,
+  "filed": "2026-02-20",
+  "report_date": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+  "bytes": 3758250,
+  "n_10k_in_recent": 8,
+  "sha256": "3af3f684afea8621668cf703807ca1a21bc9bd766e308065f8a38d23162e5d30"
+ },
+ {
+  "company": "amazon",
+  "name": "AMAZON COM INC",
+  "cik": 1018724,
+  "filed": "2026-02-06",
+  "report_date": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+  "bytes": 1968452,
+  "n_10k_in_recent": 6,
+  "sha256": "a01b038d0e176979c58b1653b9e71365fc6f5dcbbe375ab727dbd86bfbfc630c"
+ },
+ {
+  "company": "boeing",
+  "name": "BOEING CO",
+  "cik": 12927,
+  "filed": "2026-01-30",
+  "report_date": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+  "bytes": 3439584,
+  "n_10k_in_recent": 7,
+  "sha256": "499ce4caa571b8bc4bc20a91d1a0ef0d89ec1a4ac4bfdf507feab0195090fe75"
+ }
+]
