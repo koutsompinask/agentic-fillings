@@ -6,7 +6,6 @@ from pathlib import Path
 
 from rag.config import DEFAULT_DATASET_DIR, load_settings_or_exit
 from rag.openai_client import make_client
-
 from tools.sec_10k import dataset, edgar, extract, questions
 
 

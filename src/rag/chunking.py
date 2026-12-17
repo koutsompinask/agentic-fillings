@@ -55,7 +55,7 @@ def load_documents(dataset_dir: Path) -> list[Document]:
     return docs
 
 
-# Small words that may stay lowercase in a title ("Use of eTenders").
+# Small words that may stay lowercase in a title ("Use of Proceeds").
 _MINOR_WORDS = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
 
 

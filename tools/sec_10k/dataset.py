@@ -19,8 +19,8 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from rag.chunking import Document, chunk_document
 
+from rag.chunking import Document, chunk_document
 from tools.sec_10k.text import norm
 
 _OPS: dict[type[ast.operator], Callable[[float, float], float]] = {

@@ -16,7 +16,7 @@ RETRIEVAL_TYPES = frozenset({"lookup", "table", "multi_doc", "reasoning"})
 
 
 def expected_codes(sources: list[str]) -> set[str]:
-    """'APP_D clause 1.8' -> 'APP_D'."""
+    """'TESLA Item 1A' -> 'TESLA'."""
     return {s.split()[0] for s in sources}
 
 

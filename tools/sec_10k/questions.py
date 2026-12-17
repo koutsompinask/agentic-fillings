@@ -14,7 +14,6 @@ from pathlib import Path
 from typing import Any
 
 from rag.chunking import Chunk, Document, chunk_document
-
 from tools.sec_10k.text import norm, numbers
 
 PROMPT = """You write evaluation questions for a retrieval system over SEC 10-K filings.

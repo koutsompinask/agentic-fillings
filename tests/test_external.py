@@ -37,9 +37,9 @@ def test_real_embeddings_have_the_shape_and_meaning_the_fakes_assume(settings: S
     )
     question, paraphrase, unrelated = embedder.embed(
         [
-            "When is the deadline for submitting tenders?",
-            "Closing date for receipt of tenders",
-            "The ferry operates at Easter",
+            "When is the deadline for filing the annual report?",
+            "Due date for submitting the yearly report",
+            "The company opens new stores at Easter",
         ]
     )
     assert len(question) == settings.embedding_dimensions
@@ -47,9 +47,9 @@ def test_real_embeddings_have_the_shape_and_meaning_the_fakes_assume(settings: S
 
 
 def test_real_responses_api_returns_text_and_usage(settings: Settings) -> None:
-    chunk = Chunk("d#0", "d", "D", "Doc", "Dates", 0, "The closing date is 15 January 2027.")
+    chunk = Chunk("d#0", "d", "D", "Doc", "Dates", 0, "The filing deadline is 15 January 2027.")
     result = answer(
-        make_client(settings), settings, "When is the closing date?", [SearchHit(chunk, 1.0)]
+        make_client(settings), settings, "When is the filing deadline?", [SearchHit(chunk, 1.0)]
     )
     assert result.text.strip()  # the wording is not asserted: it varies between calls
     assert result.input_tokens > 0 and result.output_tokens > 0

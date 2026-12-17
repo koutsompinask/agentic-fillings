@@ -19,9 +19,9 @@ def ask(client: FakeResponsesClient, settings: Settings | None = None, n_hits: i
 
 
 def test_reports_cited_and_invalid_passages_and_token_counts() -> None:
-    client = FakeResponsesClient("Closing 15 Jan [1][9].", input_tokens=1234, output_tokens=56)
+    client = FakeResponsesClient("Filed 15 Jan [1][9].", input_tokens=1234, output_tokens=56)
     result = ask(client, n_hits=2)
-    assert result.text == "Closing 15 Jan [1][9]."
+    assert result.text == "Filed 15 Jan [1][9]."
     assert result.cited == [1, 9]
     assert result.invalid_citations == [9]  # only passages [1] and [2] exist
     assert (result.input_tokens, result.output_tokens) == (1234, 56)

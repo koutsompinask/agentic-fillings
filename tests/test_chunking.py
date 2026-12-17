@@ -1,6 +1,6 @@
 from rag.chunking import Document, chunk_document, is_heading, load_documents
 from rag.config import DEFAULT_DATASET_DIR
-from tests.markers import TENDER_DIR, requires_dataset, requires_tender_pack
+from tests.markers import requires_dataset
 
 
 def doc(text: str) -> Document:
@@ -8,9 +8,9 @@ def doc(text: str) -> Document:
 
 
 def test_heading_detection() -> None:
-    assert is_heading("Key Dates")
+    assert is_heading("Risk Factors")
     assert not is_heading("Issue Date | 10th December 2026")  # table row
-    assert not is_heading("Tenderers should note that:")  # lead-in sentence
+    assert not is_heading("Investors should note that:")  # lead-in sentence
     assert not is_heading("This sentence is a normal paragraph.")
 
 
@@ -52,19 +52,11 @@ def test_real_dataset_loads() -> None:
     assert "Total net sales" in docs["APPLE"].text  # table rows survive extraction
 
 
-@requires_tender_pack
-def test_tender_pack_loads() -> None:
-    docs = {d.code: d for d in load_documents(TENDER_DIR)}
-    assert set(docs) == {"RFT", "TRD", "APP_A", "APP_C", "APP_D"}
-    assert all(d.text.strip() for d in docs.values())  # preprocessing delivers clean text
-    assert "15th January 2027" in docs["RFT"].text
-
-
 def test_heading_detector_rejects_sentences_and_urls() -> None:
     assert not is_heading(
         "Further information is available at our corporate website www.donegalcoco.ie"
     )
-    assert is_heading("Use of eTenders")
+    assert is_heading("Use of Proceeds")
     assert is_heading("Tax compliance, Financial Capacity and Insurances")
     assert is_heading("2.7. Harbour and Navigational Requirements")
     assert is_heading("10.RELIEF EVENTS and FORCE MAJEURE")

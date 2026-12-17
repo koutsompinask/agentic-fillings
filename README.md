@@ -34,10 +34,6 @@ evaluation says so.
 | 4. Deployment and operations | Cloud deployment with infrastructure as code, CI/CD, secrets handling, backups, monitoring, cost controls | Planned |
 | 5. Integration | Fitting the AI capability into a conventional business backend, with service boundaries only where requirements justify them | Planned |
 
-The project began on a single public tender. It moved to SEC filings because one tender was
-too small to separate the retrievers and its documents cannot be redistributed; the history is in
-[docs/evaluation.md](docs/evaluation.md).
-
 ## Stage 1 results
 
 Ten 10-K filings (770,000 words), 100 answerable questions, top 5 chunks. A question counts
@@ -53,8 +49,7 @@ confidence intervals in brackets.
 - With 250-word chunks hybrid beats BM25 clearly (p<0.001) and vector by a margin that is
   suggestive, not proven (p=0.10). Finding the right filing is solved (96-100%); finding
   the right passage inside it is not.
-- Smaller chunks made things **worse** here, mainly for table questions, which is the
-  opposite of what the first, 15-question tender dataset suggested. The gap is partly
+- Smaller chunks made things **worse**, mainly for table questions. The gap is partly
   confounded (half the text in the top 5, three questions that cannot fit in a small
   chunk).
 - Questions the model drafted from the filing's own wording are easier than everyday
@@ -64,7 +59,7 @@ confidence intervals in brackets.
 
 **Limits of this evidence.** The golden set was drafted by a language model and a
 language model reviewed it; no finance expert has. Answer generation has not been
-re-measured on this dataset yet. Method, caveats, and the earlier tender results are in
+re-measured on this dataset yet. Method and caveats are in
 [docs/evaluation.md](docs/evaluation.md); how the questions were made is in
 [data/sec-10k/README.md](data/sec-10k/README.md).
 
@@ -122,8 +117,7 @@ src/rag/         the application package
 evals/           metrics, the runner and run comparison (development tooling, not shipped)
 tests/           unit tests; contract tests that run every retriever against one spec
 tools/sec_10k/   fetch, extract, draft questions with an LLM, build and verify the golden set
-data/            manifests, golden Q&A sets, how to get the documents (sec-10k; foyle-ferry-2026 is
-                 the earlier tender dataset)
+data/sec-10k/    manifest, golden Q&A set, how the questions were made, how to get the filings
 docs/            evaluation and design notes
 ```
 
@@ -161,5 +155,5 @@ LLM judge, untuned fusion weights.
 
 ## License
 
-[MIT](LICENSE). The SEC filings and tender documents used for evaluation are not part of
-this repository and are not covered by this licence.
+[MIT](LICENSE). The SEC filings used for evaluation are not part of this repository and are not
+covered by this licence.

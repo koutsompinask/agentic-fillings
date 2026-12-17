@@ -31,9 +31,9 @@ def chunk(n: int, text: str, section: str = "Heading") -> Chunk:
 
 
 CHUNKS = [
-    chunk(0, "The closing date for tender submissions is in January."),
-    chunk(1, "Employer liability insurance of twelve million euro is required."),
-    chunk(2, "The ferry operates at Easter and on bank holiday weekends."),
+    chunk(0, "The annual report is filed with the regulator in February."),
+    chunk(1, "Product liability insurance of twelve million dollars is required."),
+    chunk(2, "The company opens new stores at Easter and on bank holiday weekends."),
 ]
 
 
@@ -80,35 +80,35 @@ def test_add_reports_how_many_chunks_it_stored(retriever: Retriever) -> None:
 
 def test_most_relevant_chunk_comes_first(retriever: Retriever) -> None:
     retriever.add(CHUNKS)
-    hits = retriever.search("when is the closing date for submissions", k=3)
+    hits = retriever.search("when is the annual report filed", k=3)
     assert hits[0].chunk.id == "doc#0"
 
 
 def test_scores_are_higher_is_better_and_sorted(retriever: Retriever) -> None:
     retriever.add(CHUNKS)
-    scores = [h.score for h in retriever.search("insurance for employer liability", k=3)]
+    scores = [h.score for h in retriever.search("insurance for product liability", k=3)]
     assert scores == sorted(scores, reverse=True)
 
 
 def test_search_returns_at_most_k_hits(retriever: Retriever) -> None:
     retriever.add(CHUNKS)
-    assert len(retriever.search("ferry tender insurance", k=2)) <= 2
+    assert len(retriever.search("store annual insurance", k=2)) <= 2
 
 
 def test_stored_chunk_comes_back_unchanged(retriever: Retriever) -> None:
     retriever.add(CHUNKS)
-    top = retriever.search("ferry operates at Easter", k=1)[0].chunk
+    top = retriever.search("company opens new stores at Easter", k=1)[0].chunk
     assert top == CHUNKS[2]
 
 
 def test_adding_the_same_chunk_twice_does_not_duplicate_it(retriever: Retriever) -> None:
     retriever.add(CHUNKS)
     retriever.add([CHUNKS[0]])
-    ids = [h.chunk.id for h in retriever.search("closing date submissions", k=10)]
+    ids = [h.chunk.id for h in retriever.search("annual report filed", k=10)]
     assert ids.count("doc#0") == 1
 
 
 def test_reset_empties_the_index(retriever: Retriever) -> None:
     retriever.add(CHUNKS)
     retriever.reset()
-    assert retriever.search("closing date", k=5) == []
+    assert retriever.search("annual report", k=5) == []

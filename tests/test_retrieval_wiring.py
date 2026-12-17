@@ -76,9 +76,9 @@ def test_search_command_prints_the_best_chunk(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     fake = FakeRetriever()
-    fake.add([Chunk("d#0", "d", "D", "Doc", "Dates", 0, "closing date is January")])
+    fake.add([Chunk("d#0", "d", "D", "Doc", "Dates", 0, "annual report is filed in January")])
     monkeypatch.setattr(cli, "build_retriever", lambda settings: fake)
-    cli.cmd_search(Settings(_env_file=None), argparse.Namespace(question="closing date"))
+    cli.cmd_search(Settings(_env_file=None), argparse.Namespace(question="annual report"))
     assert "d#0" in capsys.readouterr().out
 
 
