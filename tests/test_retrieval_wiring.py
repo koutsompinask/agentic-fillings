@@ -52,7 +52,7 @@ def test_index_command_resets_then_adds_every_chunk(
     monkeypatch.setattr(cli, "build_retriever", lambda settings: fake)
     assert cli.cmd_index(Settings(_env_file=None), argparse.Namespace()) == 0
     assert fake.reset_calls == 1
-    assert len(fake.chunks) > 100  # the whole tender pack, chunked
+    assert len(fake.chunks) > 100  # the whole dataset, chunked
     assert "fake retriever" in capsys.readouterr().out
 
 

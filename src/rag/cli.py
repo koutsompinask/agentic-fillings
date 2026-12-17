@@ -68,7 +68,7 @@ def cmd_ask(settings: Settings, args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="rag", description="Question answering over a tender pack."
+        prog="rag", description="Question answering with citations over a document set."
     )
     sub = parser.add_subparsers(dest="command", required=True)
     common = argparse.ArgumentParser(add_help=False)

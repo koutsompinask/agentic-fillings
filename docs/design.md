@@ -8,10 +8,10 @@
 | A chunk ends early at a heading (once it has 80 words), no overlap there | One chunk, one topic. A new topic does not need the previous one repeated. |
 | 40-word overlap only when a chunk ends because it is full | Keeps a fact that spans a mid-section boundary whole. |
 | Each chunk labelled with the heading of its first *new* line | Section numbers were lost in extraction; the heading is the citation. |
-| `english` analyzer | Stemming matches "tenders" to "tender". |
+| `english` analyzer | Stemming matches "reports" to "report". |
 | Headings get no extra search weight | Tried `section^2`: it hurt (see [evaluation](evaluation.md)). |
 | Passages numbered `[1]..[5]` in the prompt, citations checked in code | A citation to a passage that does not exist is a detectable failure. |
-| `store=False` on the OpenAI call | Don't keep tender content on the provider's side. |
+| `store=False` on the OpenAI call | Don't keep document content on the provider's side. |
 | Timeouts and retries on both clients | Hung calls fail fast; rate limits and 5xx are retried with backoff. |
 
 ## Known limitations

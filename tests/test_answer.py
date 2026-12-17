@@ -37,7 +37,7 @@ def test_cost_is_unknown_without_prices() -> None:
     assert ask(FakeResponsesClient("x")).cost_usd is None
 
 
-def test_tender_content_is_not_stored_by_the_provider() -> None:
+def test_document_content_is_not_stored_by_the_provider() -> None:
     client = FakeResponsesClient("x")
     ask(client)
     assert client.calls[0]["store"] is False  # privacy property: easy to delete by accident

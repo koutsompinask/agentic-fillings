@@ -1,9 +1,11 @@
 # Evaluation
 
-How well the pipeline answers questions about the Foyle Ferry tender, measured on a
-hand-written golden set (`data/foyle-ferry-2026/qa.yaml`: 16 questions, 15 answerable,
-1 deliberately unanswerable). Every number here comes from `uv run python -m evals`
-(add `--answers` for generation) on that set.
+Sections 1 to 3 record the first dataset, one Irish public tender (Foyle Ferry), measured on
+a golden set drafted by Claude and checked against the documents
+(`data/foyle-ferry-2026/qa.yaml`: 16 questions, 15 answerable, 1 deliberately unanswerable;
+it was not written by hand, as an earlier version of this file said). The project then moved
+to SEC 10-K filings, which give a much larger and more discriminating set: see section 4.
+Every number here comes from `uv run python -m evals` (add `--answers` for generation).
 
 **Read these numbers as a case study, not a benchmark.** One tender, 15 retrievable
 questions: one question is 6.7 points. Single runs, no confidence intervals, and

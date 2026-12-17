@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentic-etendering"
+name = "agentic-filings"
 version = "0.1.0"
-description = "AI-assisted analysis of public procurement tenders: retrieval, evaluation, and (planned) agentic workflows"
+description = "Question answering over SEC 10-K filings: retrieval, evaluation, and (planned) agentic workflows"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"

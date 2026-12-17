@@ -1,4 +1,4 @@
-"""Load extracted tender text and split it into chunks for indexing.
+"""Load extracted document text and split it into chunks for indexing.
 
 The extracted .txt files have one paragraph or table row per line.
 Strategy: pack whole lines into chunks of up to MAX_WORDS words.

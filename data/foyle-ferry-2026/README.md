@@ -32,7 +32,8 @@ d52af87924c2f7024cb758e483f04e8d95b92086fb5a51e56edcec413d7838d5  rft.docx
 
 - `raw/`: the tender pack as published, renamed for readability. **Not in this repo.**
 - `text/` (**not in this repo**): plain text extracted from `raw/` by `tools/extract_text.py`.
-- `qa.yaml`: golden question-and-answer set (v0, 16 questions) for evaluation.
+- `qa.yaml`: golden question-and-answer set (v0, 16 questions) for evaluation. Drafted by
+  Claude from the documents and checked against them; not written by a procurement expert.
 
 ## Known extraction issues
 

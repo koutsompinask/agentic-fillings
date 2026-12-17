@@ -8,7 +8,7 @@ from elasticsearch import Elasticsearch, helpers
 from rag.chunking import Chunk
 from rag.retrieval.base import SearchHit
 
-# "english" analyzer: lowercases, removes stop words, stems ("tenders" -> "tender"),
+# "english" analyzer: lowercases, removes stop words, stems ("reports" -> "report"),
 # so a question's wording does not have to match the document exactly.
 MAPPING = {
     "properties": {

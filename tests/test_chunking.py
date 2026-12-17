@@ -1,6 +1,6 @@
 from rag.chunking import Document, chunk_document, is_heading, load_documents
 from rag.config import DEFAULT_DATASET_DIR
-from tests.markers import requires_dataset
+from tests.markers import TENDER_DIR, requires_dataset, requires_tender_pack
 
 
 def doc(text: str) -> Document:
@@ -46,6 +46,15 @@ def test_empty_document_has_no_chunks() -> None:
 @requires_dataset
 def test_real_dataset_loads() -> None:
     docs = {d.code: d for d in load_documents(DEFAULT_DATASET_DIR)}
+    assert len(docs) == 10
+    assert {"APPLE", "AMAZON", "JPMORGAN"} <= set(docs)
+    assert all(d.text.strip() for d in docs.values())
+    assert "Total net sales" in docs["APPLE"].text  # table rows survive extraction
+
+
+@requires_tender_pack
+def test_tender_pack_loads() -> None:
+    docs = {d.code: d for d in load_documents(TENDER_DIR)}
     assert set(docs) == {"RFT", "TRD", "APP_A", "APP_C", "APP_D"}
     assert all(d.text.strip() for d in docs.values())  # preprocessing delivers clean text
     assert "15th January 2027" in docs["RFT"].text

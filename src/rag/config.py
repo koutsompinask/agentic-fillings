@@ -14,7 +14,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 RetrieverName = Literal["bm25", "vector", "hybrid"]
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]  # repository root
-DEFAULT_DATASET_DIR = PROJECT_DIR / "data/foyle-ferry-2026"
+DEFAULT_DATASET_DIR = PROJECT_DIR / "data/sec-10k"
 
 
 class Settings(BaseSettings):
@@ -28,7 +28,7 @@ class Settings(BaseSettings):
 
     dataset_dir: Path = DEFAULT_DATASET_DIR
     es_url: str = Field(default="http://localhost:9200", pattern=r"^https?://")
-    es_index: str = Field(default="tender-chunks", min_length=1)
+    es_index: str = Field(default="chunks", min_length=1)
     top_k: int = Field(default=5, ge=1, le=50)
 
     retriever: RetrieverName = "bm25"
