@@ -41,4 +41,5 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 python_version = "3.12"
 strict = true
 mypy_path = "src"
+files = ["src", "tests", "evals"]  # tools/ are standalone scripts with inline dependencies
 plugins = ["pydantic.mypy"]

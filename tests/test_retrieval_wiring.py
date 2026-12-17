@@ -13,6 +13,7 @@ from rag.retrieval.bm25 import Bm25Retriever
 from rag.retrieval.hybrid import HybridRetriever
 from rag.retrieval.vector import VectorRetriever
 from tests.fakes import FakeRetriever
+from tests.markers import requires_dataset
 
 
 @pytest.fixture(autouse=True)
@@ -49,6 +50,7 @@ def test_command_line_flag_overrides_the_environment_setting() -> None:
     assert cli.apply_overrides(Settings(_env_file=None), plain).retriever == "bm25"
 
 
+@requires_dataset
 def test_index_command_resets_then_adds_every_chunk(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -60,6 +62,7 @@ def test_index_command_resets_then_adds_every_chunk(
     assert "fake retriever" in capsys.readouterr().out
 
 
+@requires_dataset
 def test_index_command_uses_the_configured_chunk_size(monkeypatch: pytest.MonkeyPatch) -> None:
     sizes: dict[str, int] = {}
     for max_words in ("250", "120"):

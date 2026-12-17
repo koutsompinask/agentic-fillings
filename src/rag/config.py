@@ -13,8 +13,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 RetrieverName = Literal["bm25", "vector", "hybrid"]
 
-PROJECT_DIR = Path(__file__).resolve().parents[2]  # phase2/rag_v0
-REPO_DIR = PROJECT_DIR.parents[1]
+PROJECT_DIR = Path(__file__).resolve().parents[2]  # repository root
 
 
 class Settings(BaseSettings):
@@ -26,7 +25,7 @@ class Settings(BaseSettings):
         frozen=True,
     )
 
-    dataset_dir: Path = REPO_DIR / "data/tenders/foyle-ferry-2026"
+    dataset_dir: Path = PROJECT_DIR / "data/foyle-ferry-2026"
     es_url: str = Field(default="http://localhost:9200", pattern=r"^https?://")
     es_index: str = Field(default="tender-chunks", min_length=1)
     top_k: int = Field(default=5, ge=1, le=50)

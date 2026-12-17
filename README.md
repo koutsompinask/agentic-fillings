@@ -1,7 +1,7 @@
-# rag_v0: minimal RAG over a tender pack
+# tender-rag: minimal RAG over a tender pack
 
 Week 1 of Phase 2. Question answering with citations over
-`data/tenders/foyle-ferry-2026`, using Elasticsearch keyword search (BM25)
+`data/foyle-ferry-2026` (not bundled, see its README), using Elasticsearch keyword search (BM25)
 and an OpenAI model.
 
 ```
@@ -28,7 +28,8 @@ tests/         unit tests, no network (plus a check that the golden set fits the
 Needs Docker and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-cd phase2/rag_v0
+# 1. get the tender pack: see data/foyle-ferry-2026/README.md
+# 2. extract text:  uv run tools/extract_text.py
 cp .env.example .env              # add OPENAI_API_KEY; set a monthly limit in the OpenAI dashboard
 docker compose up -d --wait       # Elasticsearch 9.5.7 on localhost:9200 (512 MB heap)
 uv sync

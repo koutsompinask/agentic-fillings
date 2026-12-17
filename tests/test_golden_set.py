@@ -6,6 +6,7 @@ import yaml
 
 from rag.chunking import chunk_document, load_documents
 from rag.config import load_settings
+from tests.markers import requires_dataset
 
 RETRIEVABLE = {"lookup", "table", "multi_doc", "reasoning"}
 
@@ -14,6 +15,7 @@ def norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).lower()
 
 
+@requires_dataset
 def test_every_evidence_string_lives_inside_one_chunk() -> None:
     """If chunking cut an evidence string in half, no retriever could ever find it."""
     settings = load_settings()

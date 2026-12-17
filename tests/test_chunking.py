@@ -1,5 +1,6 @@
 from rag.chunking import Document, chunk_document, is_heading, load_documents
 from rag.config import load_settings
+from tests.markers import requires_dataset
 
 
 def doc(text: str) -> Document:
@@ -42,6 +43,7 @@ def test_empty_document_has_no_chunks() -> None:
     assert chunk_document(doc("")) == []
 
 
+@requires_dataset
 def test_real_dataset_loads() -> None:
     docs = {d.code: d for d in load_documents(load_settings().dataset_dir)}
     assert set(docs) == {"RFT", "TRD", "APP_A", "APP_C", "APP_D"}

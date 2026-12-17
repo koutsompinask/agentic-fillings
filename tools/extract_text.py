@@ -9,7 +9,7 @@ Reads <dataset>/raw/, writes one .txt per document to <dataset>/text/
 and prints quality stats.
 
 Run:  uv run extract_text.py [dataset_dir]
-      default dataset: data/tenders/foyle-ferry-2026 (repo root)
+      default dataset: data/foyle-ferry-2026 (repo root)
 .doc files are converted first with LibreOffice (needs `libreoffice` on PATH).
 """
 
@@ -23,8 +23,8 @@ import docx
 import openpyxl
 import pymupdf
 
-REPO = Path(__file__).resolve().parents[2]
-DATASET = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "data/tenders/foyle-ferry-2026"
+REPO = Path(__file__).resolve().parents[1]
+DATASET = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "data/foyle-ferry-2026"
 RAW = DATASET / "raw"
 OUT = DATASET / "text"
 
