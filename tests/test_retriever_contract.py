@@ -1,7 +1,9 @@
-"""What every Retriever must do, run against the real backends.
+"""What every Retriever must do, run against every implementation.
 
-Integration tests: they need `docker compose up -d --wait` and skip themselves when a
-service is not reachable. The vector backend uses a fake embedder (no API calls).
+The real backends are integration tests: they need `docker compose up -d --wait` and skip
+themselves when a service is not reachable. The vector backend uses a fake embedder (no
+API calls). The in-memory `FakeRetriever` runs the same suite, so the fake used in other
+tests cannot drift from the contract.
 """
 
 from collections.abc import Iterator
@@ -15,9 +17,9 @@ from rag.retrieval import Retriever
 from rag.retrieval.bm25 import Bm25Retriever, connect
 from rag.retrieval.hybrid import HybridRetriever
 from rag.retrieval.vector import VectorRetriever
-from tests.fakes import FakeEmbedder
+from tests.fakes import FakeEmbedder, FakeRetriever
 
-pytestmark = pytest.mark.integration
+integration = pytest.mark.integration
 
 TEST_ES_INDEX = "contract-test"
 TEST_TABLE = "contract_test"
@@ -59,9 +61,10 @@ def _hybrid() -> Retriever:
 
 @pytest.fixture(
     params=[
-        pytest.param(_elasticsearch, id="bm25"),
-        pytest.param(_pgvector, id="vector"),
-        pytest.param(_hybrid, id="hybrid"),
+        pytest.param(FakeRetriever, id="fake"),
+        pytest.param(_elasticsearch, id="bm25", marks=integration),
+        pytest.param(_pgvector, id="vector", marks=integration),
+        pytest.param(_hybrid, id="hybrid", marks=integration),
     ]
 )
 def retriever(request: pytest.FixtureRequest) -> Iterator[Retriever]:

@@ -4,6 +4,8 @@ import hashlib
 import math
 import re
 from collections.abc import Sequence
+from types import SimpleNamespace
+from typing import Any
 
 from rag.chunking import Chunk
 from rag.retrieval import SearchHit
@@ -56,3 +58,26 @@ class FakeRetriever:
             for c in self.chunks.values()
         ]
         return sorted(scored, key=lambda h: -h.score)[:k]
+
+
+class FakeResponsesClient:
+    """Mimics `client.responses.create` and records the keyword arguments of every call.
+
+    Used as a fake (it returns a canned response) and as a spy (`calls` shows what the
+    code under test sent).
+    """
+
+    def __init__(
+        self, output_text: str, input_tokens: int = 100, output_tokens: int = 20, usage: bool = True
+    ) -> None:
+        self._output_text = output_text
+        self._usage = SimpleNamespace(input_tokens=input_tokens, output_tokens=output_tokens)
+        self._has_usage = usage
+        self.calls: list[dict[str, Any]] = []
+        self.responses = SimpleNamespace(create=self._create)
+
+    def _create(self, **kwargs: Any) -> Any:
+        self.calls.append(kwargs)
+        return SimpleNamespace(
+            output_text=self._output_text, usage=self._usage if self._has_usage else None
+        )

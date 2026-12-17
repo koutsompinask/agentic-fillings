@@ -29,8 +29,12 @@ packages = ["src/rag"]          # evals/ is development tooling and is not shipp
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
-markers = ["integration: needs the docker compose services (skipped when they are not running)"]              # makes the top-level evals/ package importable in tests
+pythonpath = ["."]  # makes the top-level evals/ package importable in tests
+addopts = ["--strict-markers"]  # a misspelt marker is an error, not a silently ignored tag
+markers = [
+    "integration: needs the docker compose services (skipped when they are not running)",
+    "external: calls real, paid APIs; skipped unless pytest is run with --external",
+]
 
 [tool.ruff]
 line-length = 100
