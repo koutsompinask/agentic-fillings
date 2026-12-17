@@ -1,17 +1,18 @@
-# agentic-etendering
+# agentic-filings
 
-AI-assisted analysis of public procurement tenders, built in stages.
+Question answering over SEC 10-K annual reports, built in stages.
 
-Bidders on a public tender have to find answers scattered across a request for tender, a
-response form, requirements, a draft contract and spreadsheets: *When is the deadline? How
-long must a bid stay valid? Can a company with EUR 180k turnover still bid?* The goal of
-this project is a reliable, observable, deployed system that helps with that work. The
-final shape includes a workflow assistant with human approval; it is not a chatbot.
+Analysts, auditors and investors look for answers scattered across hundreds of pages of
+text and tables: *What were total net sales? How many people does the company employ? How
+does one company's capital spending compare with another's?* The goal of this project is a
+reliable, observable, deployed system that finds the passage, answers only from it, shows
+the source, and says so when the filings do not contain the answer. The final shape
+includes a workflow assistant with human approval; it is not a chatbot.
 
-**Where it stands:** stage 1, the retrieval foundation, is done and measured. It retrieves
-the relevant passages, asks an LLM to answer **only from them**, cites the passage numbers,
-and says so when the documents do not contain the answer. Later stages are planned, not
-built; see the [roadmap](#roadmap).
+**Where it stands:** stage 1, the retrieval foundation, is done and measured on ten 10-K
+filings. It retrieves the relevant passages, asks an LLM to answer **only from them**, cites
+the passage numbers, and refuses when the passages do not say. Later stages are planned,
+not built; see the [roadmap](#roadmap).
 
 ```
                     ┌─ BM25 (Elasticsearch) ───┐
@@ -28,57 +29,68 @@ evaluation says so.
 | Stage | Focus | Status |
 |---|---|---|
 | 1. Retrieval foundation | Chunking, BM25 / vector / hybrid retrievers behind one protocol, golden Q&A set, evaluation harness, cited answers | **Done** (this README) |
-| 2. Document service | FastAPI API, document upload and ingestion, PostgreSQL persistence, authentication, stored citations and traces, evaluation in CI | Planned |
-| 3. Workflow assistant | Tender tasks (for example extracting requirements into a compliance checklist) as a deterministic-first workflow with limited tools, persisted state, human approval before consequential steps, audit trail, and its own evaluation set. Agentic behaviour only where it earns its place | Planned |
+| 2. Document service | FastAPI API, document upload and ingestion, PostgreSQL persistence, authentication, stored citations and traces, table-aware chunking, evaluation in CI | Planned |
+| 3. Workflow assistant | Filing tasks (for example building a comparison of figures across companies, each traced to its source row) as a deterministic-first workflow with limited tools, persisted state, human approval before consequential steps, audit trail, and its own evaluation set. Agentic behaviour only where it earns its place | Planned |
 | 4. Deployment and operations | Cloud deployment with infrastructure as code, CI/CD, secrets handling, backups, monitoring, cost controls | Planned |
 | 5. Integration | Fitting the AI capability into a conventional business backend, with service boundaries only where requirements justify them | Planned |
 
+The project began on a single public tender. It moved to SEC filings because one tender was
+too small to separate the retrievers and its documents cannot be redistributed; the history is in
+[docs/evaluation.md](docs/evaluation.md).
+
 ## Stage 1 results
 
-Evaluated on one real tender (Foyle Ferry, Donegal County Council) with 15 answerable
-questions, top 5 chunks. A question counts only if every evidence string needed to
-answer it is inside the retrieved chunks.
+Ten 10-K filings (770,000 words), 100 answerable questions, top 5 chunks. A question counts
+only if every evidence string needed to answer it is inside the retrieved chunks. 95%
+confidence intervals in brackets.
 
 | Retriever | 250-word chunks | 120-word chunks |
 |---|---|---|
-| BM25 | 8/15, MRR 0.43 | 9/15, MRR 0.57 |
-| Vector (`text-embedding-3-small`) | 11/15, MRR 0.61 | **11/15, MRR 0.77** |
-| Hybrid (reciprocal rank fusion) | 11/15, MRR 0.59 | 11/15, MRR 0.69 |
+| BM25 | 59% (49-68), MRR 0.48 | 53% (43-62), MRR 0.40 |
+| Vector (`text-embedding-3-small`) | 70% (60-78), MRR 0.53 | 57% (47-66), MRR 0.43 |
+| Hybrid (reciprocal rank fusion) | **78% (69-85), MRR 0.60** | 59% (49-68), MRR 0.48 |
 
-- Vector search fixes the vocabulary mismatches that sink BM25 ("bidders" vs "tenderers",
-  "deadline" vs "Closing Date for Tender Submissions").
-- With vector retrieval and 120-word chunks the model answered 15 of 16 questions
-  (not refused) for about $0.002 per full run.
-- Hybrid did **not** beat vector alone here. It is a hedge against one retriever failing
-  outright, which this small set cannot show.
-- When retrieval found the evidence the answers were correct, and the misses came out as
-  refusals or hedges, not invented facts. The bottleneck is search, not the prompt.
+- With 250-word chunks hybrid beats BM25 clearly (p<0.001) and vector by a margin that is
+  suggestive, not proven (p=0.10). Finding the right filing is solved (96-100%); finding
+  the right passage inside it is not.
+- Smaller chunks made things **worse** here, mainly for table questions, which is the
+  opposite of what the first, 15-question tender dataset suggested. The gap is partly
+  confounded (half the text in the top 5, three questions that cannot fit in a small
+  chunk).
+- Questions the model drafted from the filing's own wording are easier than everyday
+  phrasing: hybrid finds 84% of the drafted ones and 57% of the hand-written ones.
+- Table rows lose their column headers in extraction, so some answers depend on a header
+  the retriever never sees. Fixing that is the next engineering step.
 
-These are 15 questions on one tender, hand-graded: one question is 6.7 points, so read
-them as a case study. Method, per-question analysis and caveats are in
-[docs/evaluation.md](docs/evaluation.md).
+**Limits of this evidence.** The golden set was drafted by a language model and a
+language model reviewed it; no finance expert has. Answer generation has not been
+re-measured on this dataset yet. Method, caveats, and the earlier tender results are in
+[docs/evaluation.md](docs/evaluation.md); how the questions were made is in
+[data/sec-10k/README.md](data/sec-10k/README.md).
 
 ## Setup
 
-Needs Docker and [uv](https://docs.astral.sh/uv/). The tender documents are **not
-bundled**: they belong to the contracting authority and I could not find reuse terms.
+Needs Docker and [uv](https://docs.astral.sh/uv/). The filings are **not bundled**: the SEC
+allows copying its public information, but its policy does not address the filers' own
+copyright, so the repository ships a download script, the manifest and SHA-256 hashes.
 
 ```bash
-# 1. download the tender pack and extract its text: see data/foyle-ferry-2026/README.md
-#    (the README lists SHA-256 hashes of the files the results were produced with)
+uv sync
+export SEC_USER_AGENT="agentic-filings you@example.org"   # EDGAR asks for a contact address
+uv run python -m tools.sec_10k fetch && uv run python -m tools.sec_10k extract   # ~3 min, 46 MB
 cp .env.example .env              # add OPENAI_API_KEY; set a monthly limit in the OpenAI dashboard
 docker compose up -d --wait       # Elasticsearch 9.5 and PostgreSQL 18 with pgvector
-uv sync
 uv run rag index                  # chunk the text, build the index for the chosen retriever
 ```
 
 ## Use
 
 ```bash
-uv run rag search "What insurance cover is required?"    # retrieval only, free
-uv run rag ask "What insurance cover is required?"       # cited answer, costs tokens
-uv run rag ask --retriever vector "How long must a tender remain valid?"
+uv run rag search "How many employees does Walmart have?"    # retrieval only, free
+uv run rag ask "How many employees does Walmart have?"       # cited answer, costs tokens
+uv run rag ask --retriever vector "What were Apple's total net sales in fiscal 2026?"
 uv run python -m evals                                   # retrieval metrics on qa.yaml, free
+uv run python -m evals.compare results/a.jsonl results/b.jsonl   # intervals and paired test
 uv run python -m evals --answers                         # plus generated answers
 docker compose down
 ```
@@ -88,7 +100,7 @@ again after switching it or the chunk size. Eval output goes to `results/` (giti
 a `.jsonl` per run and a `.md` showing answers next to the expected ones.
 
 Retrieval and evaluation need no API key. Only `rag ask` and indexing or searching with the
-vector backend call OpenAI. Without the tender pack, the tests that need it skip themselves.
+vector backend call OpenAI. Without the downloaded filings, the tests that need them skip themselves.
 
 ## Configuration
 
@@ -107,17 +119,18 @@ src/rag/         the application package
   embeddings.py    OpenAI embeddings with batching
   generate.py      prompt, OpenAI call, citation check
   cli.py           the `rag` command
-evals/           metrics and the runner (development tooling, not shipped)
+evals/           metrics, the runner and run comparison (development tooling, not shipped)
 tests/           unit tests; contract tests that run every retriever against one spec
-tools/           dataset scripts (TED notice search, document text extraction)
-data/            dataset manifest, golden Q&A set, how to get the documents
+tools/sec_10k/   fetch, extract, draft questions with an LLM, build and verify the golden set
+data/            manifests, golden Q&A sets, how to get the documents (sec-10k; foyle-ferry-2026 is
+                 the earlier tender dataset)
 docs/            evaluation and design notes
 ```
 
 ## Development
 
 ```bash
-uv run pytest -m "not integration"   # 61 unit tests, under a second
+uv run pytest -m "not integration"   # unit tests, a few seconds
 docker compose up -d --wait && uv run pytest -m integration   # backend contract tests
 uv run pytest --external             # also call the real OpenAI API (cents; key in .env)
 uv run ruff check . && uv run ruff format --check .
@@ -126,26 +139,27 @@ uv run mypy                          # strict
 
 CI (`.github/workflows/ci.yml`) runs lint, types and the unit tests, then the contract
 tests against Elasticsearch and Postgres started with `docker compose`. Tests that need
-the tender documents skip themselves in CI, because the documents are not redistributed.
+the filings skip themselves in CI, because the documents are not redistributed.
 
 ## Security notes
 
-- Tender text is untrusted input to the model. The prompt says the passages are data, not
+- Document text is untrusted input to the model. The prompt says the passages are data, not
   instructions, restricts answers to the numbered passages, and citations are validated in
   code (a citation to a passage that does not exist is detected). This mitigation has **not**
   been tested against a document written to manipulate the model.
 - SQL identifiers are restricted to a safe pattern and values are bound parameters.
 - Services bind to `127.0.0.1`, and the dev credentials in `docker-compose.yml` are for
   local use only. Elasticsearch runs without security locally; do not expose it.
-- `store=False` on OpenAI calls, so tender content is not retained by the provider.
+- `store=False` on OpenAI calls, so document content is not retained by the provider.
 
 ## Design and limitations
 
 [docs/design.md](docs/design.md) covers the chunking and prompting choices, and the known
-limitations: heuristic heading detection, a small golden set, hand-graded answers, no
+limitations: heuristic heading detection, table headers lost in extraction, a golden set
+made by language models and not expert-reviewed, no held-out split, hand-graded answers, no
 LLM judge, untuned fusion weights.
 
 ## License
 
-[MIT](LICENSE). The tender documents used for evaluation are not part of this repository and
-are not covered by this licence.
+[MIT](LICENSE). The SEC filings and tender documents used for evaluation are not part of
+this repository and are not covered by this licence.
