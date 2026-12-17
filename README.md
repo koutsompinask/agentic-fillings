@@ -117,10 +117,16 @@ docs/            evaluation and design notes
 ## Development
 
 ```bash
-uv run pytest                     # unit tests; integration tests skip without docker compose
+uv run pytest -m "not integration"   # 61 unit tests, under a second
+docker compose up -d --wait && uv run pytest -m integration   # backend contract tests
+uv run pytest --external             # also call the real OpenAI API (cents; key in .env)
 uv run ruff check . && uv run ruff format --check .
-uv run mypy                       # strict
+uv run mypy                          # strict
 ```
+
+CI (`.github/workflows/ci.yml`) runs lint, types and the unit tests, then the contract
+tests against Elasticsearch and Postgres started with `docker compose`. Tests that need
+the tender documents skip themselves in CI, because the documents are not redistributed.
 
 ## Security notes
 
