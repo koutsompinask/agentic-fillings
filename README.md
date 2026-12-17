@@ -1,4 +1,4 @@
-# agentic-filings
+# agentic-fillings
 
 Question answering over SEC 10-K annual reports, built in stages.
 
@@ -76,7 +76,7 @@ copyright, so the repository ships a download script, the manifest and SHA-256 h
 
 ```bash
 uv sync
-export SEC_USER_AGENT="agentic-filings you@example.org"   # EDGAR asks for a contact address
+export SEC_USER_AGENT="agentic-fillings you@example.org"   # EDGAR asks for a contact address
 uv run python -m tools.sec_10k fetch && uv run python -m tools.sec_10k extract   # ~3 min, 46 MB
 cp .env.example .env              # add OPENAI_API_KEY; set a monthly limit in the OpenAI dashboard
 docker compose up -d --wait       # Elasticsearch 9.5 and PostgreSQL 18 with pgvector

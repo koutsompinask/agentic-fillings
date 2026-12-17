@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "agentic-filings"
+name = "agentic-fillings"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

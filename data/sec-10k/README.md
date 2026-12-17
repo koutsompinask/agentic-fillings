@@ -25,7 +25,7 @@ anything about the filers' own copyright, so this repository ships the download 
 the manifest and hashes, not the filings or the extracted text.
 
 ```bash
-export SEC_USER_AGENT="agentic-filings you@example.org"   # EDGAR requires a contact address
+export SEC_USER_AGENT="agentic-fillings you@example.org"   # EDGAR requires a contact address
 uv run python -m tools.sec_10k fetch     # about 3 minutes, 46 MB, under 3 requests a second
 uv run python -m tools.sec_10k extract   # writes text/*.txt
 ```

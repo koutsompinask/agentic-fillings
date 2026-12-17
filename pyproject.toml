@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentic-filings"
+name = "agentic-fillings"
 version = "0.1.0"
 description = "Question answering over SEC 10-K filings: retrieval, evaluation, and (planned) agentic workflows"
 license = "MIT"
