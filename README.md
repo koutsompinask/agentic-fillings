@@ -1,16 +1,17 @@
-# tender-rag
+# agentic-etendering
 
-Question answering with citations over public procurement documents.
+AI-assisted analysis of public procurement tenders, built in stages.
 
 Bidders on a public tender have to find answers scattered across a request for tender, a
 response form, requirements, a draft contract and spreadsheets: *When is the deadline? How
-long must a bid stay valid? Can a company with EUR 180k turnover still bid?* This project
-retrieves the relevant passages, asks an LLM to answer **only from them**, and cites the
-passage numbers. If the documents do not say, it must say so.
+long must a bid stay valid? Can a company with EUR 180k turnover still bid?* The goal of
+this project is a reliable, observable, deployed system that helps with that work. The
+final shape includes a workflow assistant with human approval; it is not a chatbot.
 
-It is a small, measured system, not a chatbot demo: three interchangeable retrievers, a
-hand-written golden question set, and an evaluation harness that scores retrieval and
-generation separately.
+**Where it stands:** stage 1, the retrieval foundation, is done and measured. It retrieves
+the relevant passages, asks an LLM to answer **only from them**, cites the passage numbers,
+and says so when the documents do not contain the answer. Later stages are planned, not
+built; see the [roadmap](#roadmap).
 
 ```
                     ┌─ BM25 (Elasticsearch) ───┐
@@ -18,7 +19,21 @@ question ─► retriever ─ vector (pgvector)      ├─► top-5 chunks ─�
                     └─ hybrid (RRF of both) ───┘
 ```
 
-## Results
+## Roadmap
+
+The project grows in stages. Each stage ends with something runnable and measured on the
+same golden question set, so progress is evidence, not claims. Scope can change when the
+evaluation says so.
+
+| Stage | Focus | Status |
+|---|---|---|
+| 1. Retrieval foundation | Chunking, BM25 / vector / hybrid retrievers behind one protocol, golden Q&A set, evaluation harness, cited answers | **Done** (this README) |
+| 2. Document service | FastAPI API, document upload and ingestion, PostgreSQL persistence, authentication, stored citations and traces, evaluation in CI | Planned |
+| 3. Workflow assistant | Tender tasks (for example extracting requirements into a compliance checklist) as a deterministic-first workflow with limited tools, persisted state, human approval before consequential steps, audit trail, and its own evaluation set. Agentic behaviour only where it earns its place | Planned |
+| 4. Deployment and operations | Cloud deployment with infrastructure as code, CI/CD, secrets handling, backups, monitoring, cost controls | Planned |
+| 5. Integration | Fitting the AI capability into a conventional business backend, with service boundaries only where requirements justify them | Planned |
+
+## Stage 1 results
 
 Evaluated on one real tender (Foyle Ferry, Donegal County Council) with 15 answerable
 questions, top 5 chunks. A question counts only if every evidence string needed to
@@ -123,3 +138,8 @@ uv run mypy                       # strict
 [docs/design.md](docs/design.md) covers the chunking and prompting choices, and the known
 limitations: heuristic heading detection, a small golden set, hand-graded answers, no
 LLM judge, untuned fusion weights.
+
+## License
+
+[MIT](LICENSE). The tender documents used for evaluation are not part of this repository and
+are not covered by this licence.
