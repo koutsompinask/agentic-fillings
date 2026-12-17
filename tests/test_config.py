@@ -6,24 +6,6 @@ from pydantic import ValidationError
 from rag.config import Settings, load_settings_or_exit
 from rag.openai_client import make_client
 
-ENV_VARS = [
-    "DATASET_DIR",
-    "ES_URL",
-    "ES_INDEX",
-    "TOP_K",
-    "OPENAI_API_KEY",
-    "OPENAI_MODEL",
-    "OPENAI_PRICE_INPUT",
-    "OPENAI_PRICE_OUTPUT",
-]
-
-
-@pytest.fixture(autouse=True)
-def clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Start every test with none of our variables set."""
-    for name in ENV_VARS:
-        monkeypatch.delenv(name, raising=False)
-
 
 def settings() -> Settings:
     return Settings(_env_file=None)  # ignore the developer's real .env
@@ -37,7 +19,9 @@ def test_defaults() -> None:
     assert s.openai_price_input is None
 
 
-def test_environment_overrides_defaults_and_converts_types(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_environment_overrides_defaults_and_converts_types(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setenv("TOP_K", "8")
     monkeypatch.setenv("OPENAI_PRICE_INPUT", "0.10")
     monkeypatch.setenv("OPENAI_PRICE_OUTPUT", "0.50")
@@ -55,7 +39,12 @@ def test_empty_value_means_not_set(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.parametrize(
     ("name", "value"),
-    [("TOP_K", "0"), ("TOP_K", "abc"), ("ES_URL", "localhost:9200"), ("OPENAI_PRICE_INPUT", "-1")],
+    [
+        ("TOP_K", "0"),
+        ("TOP_K", "abc"),
+        ("ES_URL", "localhost:9200"),
+        ("OPENAI_PRICE_INPUT", "-1"),
+    ],
 )
 def test_invalid_values_are_rejected(
     monkeypatch: pytest.MonkeyPatch, name: str, value: str

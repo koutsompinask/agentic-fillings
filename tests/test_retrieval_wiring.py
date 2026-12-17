@@ -16,12 +16,6 @@ from tests.fakes import FakeRetriever
 from tests.markers import requires_dataset
 
 
-@pytest.fixture(autouse=True)
-def clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("RETRIEVER", "OPENAI_API_KEY", "TOP_K", "CHUNK_MAX_WORDS"):
-        monkeypatch.delenv(name, raising=False)
-
-
 def test_factory_builds_bm25_by_default_without_connecting() -> None:
     assert isinstance(build_retriever(Settings(_env_file=None)), Bm25Retriever)
 
@@ -63,7 +57,9 @@ def test_index_command_resets_then_adds_every_chunk(
 
 
 @requires_dataset
-def test_index_command_uses_the_configured_chunk_size(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_index_command_uses_the_configured_chunk_size(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     sizes: dict[str, int] = {}
     for max_words in ("250", "120"):
         fake = FakeRetriever()
@@ -86,7 +82,9 @@ def test_search_command_prints_the_best_chunk(
     assert "d#0" in capsys.readouterr().out
 
 
-def test_factory_builds_a_hybrid_of_both_when_configured(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_factory_builds_a_hybrid_of_both_when_configured(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setenv("RETRIEVER", "hybrid")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
     assert isinstance(build_retriever(Settings(_env_file=None)), HybridRetriever)

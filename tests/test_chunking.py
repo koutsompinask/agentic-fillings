@@ -1,5 +1,5 @@
 from rag.chunking import Document, chunk_document, is_heading, load_documents
-from rag.config import load_settings
+from rag.config import DEFAULT_DATASET_DIR
 from tests.markers import requires_dataset
 
 
@@ -45,7 +45,7 @@ def test_empty_document_has_no_chunks() -> None:
 
 @requires_dataset
 def test_real_dataset_loads() -> None:
-    docs = {d.code: d for d in load_documents(load_settings().dataset_dir)}
+    docs = {d.code: d for d in load_documents(DEFAULT_DATASET_DIR)}
     assert set(docs) == {"RFT", "TRD", "APP_A", "APP_C", "APP_D"}
     assert all(d.text.strip() for d in docs.values())  # preprocessing delivers clean text
     assert "15th January 2027" in docs["RFT"].text
