@@ -42,3 +42,10 @@ def test_a_matching_chunk_from_another_document_does_not_count() -> None:
 
 def test_without_sources_every_chunk_counts() -> None:
     assert evidence_metrics(["alpha"], ["has alpha"])["hit"] is True
+
+
+def test_any_statement_of_a_fact_satisfies_it_and_every_fact_is_still_needed() -> None:
+    goodwill = ["Balance, ending | 71,264", "Goodwill | 71,264"]
+    assert evidence_metrics([goodwill], ["Goodwill | 71,264 | 68,527"])["hit"] is True
+    both = evidence_metrics([goodwill, "Net income | 5"], ["Goodwill | 71,264"])
+    assert both["hit"] is False and both["evidence_found"] == "1/2"

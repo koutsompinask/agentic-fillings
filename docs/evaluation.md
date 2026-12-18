@@ -28,9 +28,18 @@ hit as before (every evidence string inside the 5 retrieved chunks). 250-word ch
 
 | | 250-word chunks | 120-word chunks |
 |---|---|---|
-| **BM25** | 59/100 (49-68%), MRR 0.48 | 53/100 (43-62%), MRR 0.40 |
-| **Vector** | 70/100 (60-78%), MRR 0.53 | 57/100 (47-66%), MRR 0.43 |
-| **Hybrid** (RRF) | **78/100 (69-85%), MRR 0.60** | 59/100 (49-68%), MRR 0.48 |
+| **BM25** | 61/100 (51-70%), MRR 0.49 | 54/100 (44-63%), MRR 0.41 |
+| **Vector** | 72/100 (63-80%), MRR 0.57 | 57/100, MRR 0.43 (old golden set) |
+| **Hybrid** (RRF) | **84/100 (76-90%), MRR 0.63** | 59/100, MRR 0.48 (old golden set) |
+
+**Read these numbers with care.** The golden set was corrected on 2026-12-18 after labelling
+answers from a hybrid run: two expected answers were wrong, and for six questions a second
+statement of the same fact now counts. Before the correction the 250-word results were 59, 70
+and 78 (hybrid vs vector p=0.10). Those six were chosen *because hybrid answered them correctly
+while scoring a miss*, so the correction favours hybrid by construction: hybrid gained 6, the
+others 2. The other questions have not been audited for second statements. Do not treat the
+improved hybrid-vs-vector p-value (0.004) as established. Vector and hybrid at 120 words have
+not been re-run. **The analysis below was written on the figures from before the correction.**
 
 Document-level hit (did any retrieved chunk come from the right filing) is 96-100% in every
 cell: finding the right company is solved; finding the right passage inside it is the work.

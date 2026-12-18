@@ -85,6 +85,18 @@ Mechanical checks run on every build (`tools/sec_10k/dataset.py`): each evidence
 is verbatim in its source and inside a single chunk of the real chunker; each computed
 answer is recomputed from its `calc` and uses only numbers present in the evidence.
 
+## Corrections and answer labels
+
+On 2026-12-18 two expected answers were corrected (shares given without "million"; a
+programme-only figure given as a company total), and six facts that the filings state twice
+now accept either statement (`evidence` entries that are lists). The other questions have not
+been audited for second statements, so retrieval hit rates are likely understated.
+
+`labels.yaml` judges 30 answers of one run (correct, grounded, failure type) and
+`labels_synthetic.yaml` holds 17 deliberately wrong variants, for testing an answer judge.
+**The labels in `labels.yaml` were made by Claude, not by a human**; see the file header and
+`labels-rubric.md`.
+
 ## Known issues
 
 - Table rows lose their column headers in extraction (`Total net sales | 478,834 | 15 |

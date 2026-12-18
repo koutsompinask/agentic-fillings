@@ -16,7 +16,8 @@
   question: How many people work for Walmart?
   answer: Approximately 2.1 million associates as of January 31, 2026.
   sources: [WALMART]
-  evidence: ["approximately 2.1 million associates as of January 31, 2026"]
+  evidence:
+    - ["approximately 2.1 million associates as of January 31, 2026", "our approximately 2.1 million associates around the world"]
 - id: h03
   type: lookup
   question: How much battery storage capacity did Tesla install in 2025?
@@ -28,7 +29,8 @@
   question: How much cash did Coca-Cola's day-to-day business bring in during 2025?
   answer: $7,408 million (net cash provided by operating activities).
   sources: [COCACOLA]
-  evidence: ["Net Cash Provided by Operating Activities | 7,408 | 6,805 | 11,599"]
+  evidence:
+    - ["Net Cash Provided by Operating Activities | 7,408 | 6,805 | 11,599", "Net cash provided by operating activities for the years ended December 31, 2025 and 2024 was $7,408 million"]
 - id: h05
   type: lookup
   question: What share of its pre-tax earnings did Microsoft pay in income tax in fiscal 2026?
@@ -66,7 +68,9 @@
   question: What share of Apple's net sales in fiscal 2026 ended up as net income?
   answer: About 27.6% (net income of $132,175 million on total net sales of $478,834 million).
   sources: [APPLE]
-  evidence: ["Net income | 132,175 | 112,010 | 93,736", "Total net sales | 478,834 | 15 | 416,161 | 6 | 391,035"]
+  evidence:
+    - "Net income | 132,175 | 112,010 | 93,736"
+    - ["Total net sales | 478,834 | 15 | 416,161 | 6 | 391,035", "Total net sales | 478,834 | 416,161 | 391,035"]
   calc: {expr: "132175 / 478834 * 100", value: 27.6, digits: 1}
 - id: h11
   type: reasoning

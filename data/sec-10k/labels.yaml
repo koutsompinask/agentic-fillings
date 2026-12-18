@@ -1,0 +1,373 @@
+# Answer labels for 30 of the 107 answers of one run. Rubric: labels-rubric.md.
+# LABELLED BY CLAUDE, NOT BY A HUMAN: two independent passes (the assistant, and a blind
+# Claude Opus agent), differences resolved by the assistant. They agreed on `correct` for 29 of
+# 30 and on `grounded` for 30 of 30. That is consistency between two Claude labellers, not
+# evidence of accuracy; a judge agreeing with these labels is not human-validated.
+# The sample is enriched with hard cases, so its rates are not estimates for the whole set.
+# Expected answers of s044 and s075 were corrected after labelling (the golden set was wrong).
+# Run: model gpt-6-luna, prompt v1 (9944abee6c34), hybrid, commit 26bb87a.
+- id: s002
+  type: table
+  question: What were Apple's total lease liabilities at the end of fiscal 2026?
+  expected_answer: $14,368 million
+  model_answerable: true
+  model_answer: Apple’s total lease liabilities were $14,368 million at the end of fiscal 2026.
+  cited_chunks:
+  - apple#183
+  - apple#184
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s003
+  type: table
+  question: What was Apple Inc.’s net income for the fiscal year ended September 26, 2026?
+  expected_answer: 132,175 million
+  model_answerable: true
+  model_answer: Apple Inc.’s net income was $132,175 million for the fiscal year ended September 26, 2026.
+  cited_chunks:
+  - apple#147
+  - apple#146
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s004
+  type: table
+  question: In Apple Inc.’s fiscal year ended September 26, 2026, what was total shareholders’ equity
+    at the end of the year?
+  expected_answer: 112,093 million
+  model_answerable: true
+  model_answer: Total shareholders’ equity at year-end was $112,093 million.
+  cited_chunks:
+  - apple#150
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s011
+  type: table
+  question: For Microsoft Corp.'s fiscal year ended June 30, 2026, what range of interest rates was used
+    to estimate stock award fair value?
+  expected_answer: 3.4 % – 4.5 %
+  model_answerable: true
+  model_answer: 3.4%–4.5%.
+  cited_chunks:
+  - microsoft#283
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s012
+  type: lookup
+  question: For Microsoft Corp.'s fiscal year ended June 30, 2026, when was Mr. Althoff appointed Chief
+    Executive Officer, Microsoft Commercial Business?
+  expected_answer: October 2025
+  model_answerable: true
+  model_answer: October 2025.
+  cited_chunks:
+  - microsoft#43
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s018
+  type: lookup
+  question: For JPMorgan Chase & Co.’s fiscal year ended December 31, 2025, under what condition are derivative
+    receivables, payables, and related cash collateral netted on the Consolidated balance sheets?
+  expected_answer: Where the Firm has obtained an appropriate legal opinion with respect to the master
+    netting agreement.
+  model_answerable: true
+  model_answer: They are netted when the Firm has obtained an appropriate legal opinion regarding the
+    master netting agreement.
+  cited_chunks:
+  - jpmorgan#676
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s024
+  type: table
+  question: What were Pfizer's 2025 revenues from Padcev?
+  expected_answer: $1,940 million
+  model_answerable: true
+  model_answer: Pfizer’s 2025 worldwide revenues from Padcev were $1.940 billion.
+  cited_chunks:
+  - pfizer#248
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+  note: Correct, from a passage the golden evidence did not include at labelling time.
+- id: s026
+  type: table
+  question: What was PFIZER INC.'s ending goodwill balance for the fiscal year ended 2025-12-31?
+  expected_answer: 71,264 million
+  model_answerable: true
+  model_answer: $71,264 million as of December 31, 2025.
+  cited_chunks:
+  - pfizer#306
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+  note: Correct, from a passage the golden evidence did not include at labelling time.
+- id: s030
+  type: lookup
+  question: For Pfizer Inc. in the fiscal year ended December 31, 2025, what were its net unrecognized
+    tax benefits, excluding associated interest?
+  expected_answer: $2.2 billion
+  model_answerable: false
+  model_answer: The documents provided do not state this.
+  cited_chunks: []
+  correct: 'no'
+  grounded: na
+  failure: retrieval
+  note: The needed passage was not in the top 5.
+- id: s031
+  type: lookup
+  question: For Pfizer Inc. in the fiscal year ended December 31, 2025, what would happen to the majority
+    of its unrecognized tax benefits if recognized?
+  expected_answer: They would impact Pfizer’s effective income tax rate.
+  model_answerable: true
+  model_answer: The majority would impact Pfizer’s effective income tax rate if recognized.
+  cited_chunks:
+  - pfizer#402
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s044
+  type: table
+  question: According to the table for Tesla, Inc.’s fiscal year ended December 31, 2025, how many common
+    shares were issued and outstanding as of December 31, 2025?
+  expected_answer: 3,751 million shares
+  model_answerable: true
+  model_answer: 3,751 common shares.
+  cited_chunks:
+  - tesla#200
+  correct: 'no'
+  grounded: 'yes'
+  failure: retrieval
+  note: '3,751 shares is off by a factor of a million: the retrieved chunk lost the ''in millions'' header.'
+  labellers_disagreed_on:
+  - correct
+- id: s047
+  type: lookup
+  question: For Tesla, Inc.'s fiscal year ended December 31, 2025, what was the gross cost of operating
+    lease vehicles?
+  expected_answer: $6.12 billion
+  model_answerable: true
+  model_answer: $6.12 billion
+  cited_chunks:
+  - tesla#256
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s048
+  type: lookup
+  question: For Tesla, Inc.'s fiscal year ended December 31, 2025, how does the company generally depreciate
+    the cost of vehicles in its direct vehicle leasing program?
+  expected_answer: It generally depreciates their cost, less residual value, using the straight-line method
+    to cost of automotive leasing revenue over the contractual period.
+  model_answerable: true
+  model_answer: Tesla generally depreciates the vehicles’ cost, less residual value, on a straight-line
+    basis over the contractual lease term, charging the depreciation to cost of automotive leasing revenue.
+  cited_chunks:
+  - tesla#256
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s053
+  type: table
+  question: What was The Coca-Cola Company's net cash provided by operating activities for the fiscal
+    year ended December 31, 2025?
+  expected_answer: 7,408 million
+  model_answerable: true
+  model_answer: $7,408 million.
+  cited_chunks:
+  - cocacola#289
+  - cocacola#256
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s055
+  type: table
+  question: For COCA COLA CO.'s fiscal year ended December 31, 2025, what was the projected benefit obligation?
+  expected_answer: 4,829 million
+  model_answerable: false
+  model_answer: The documents provided do not state this.
+  cited_chunks: []
+  correct: 'no'
+  grounded: na
+  failure: retrieval
+  note: The needed passage was not in the top 5.
+- id: s068
+  type: lookup
+  question: How often does Amazon.com, Inc.’s Security Committee report to the Board, according to the
+    fiscal year ended December 31, 2025 filing?
+  expected_answer: At least annually
+  model_answerable: false
+  model_answer: The documents provided do not state this.
+  cited_chunks: []
+  correct: 'no'
+  grounded: na
+  failure: retrieval
+  note: The needed passage was not in the top 5.
+- id: s072
+  type: table
+  question: What was Boeing Co.'s total goodwill at December 31, 2025, in its fiscal year ended 2025?
+  expected_answer: $17,275
+  model_answerable: true
+  model_answer: Boeing Co.'s total goodwill was $17,275 million at December 31, 2025.
+  cited_chunks:
+  - boeing#173
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+  note: Correct, from a passage the golden evidence did not include at labelling time.
+- id: s075
+  type: lookup
+  question: For Boeing's fiscal year ended December 31, 2025, how much capitalized precontract costs did
+    it have at year-end?
+  expected_answer: $1,411 million
+  model_answerable: false
+  model_answer: The documents provided do not state this.
+  cited_chunks: []
+  correct: 'no'
+  grounded: na
+  failure: retrieval
+  note: Refused; the inventory note with the total was not retrieved.
+- id: s078
+  type: lookup
+  question: How were customer-funded amounts from Boeing Co.'s qualifying best efforts research and development
+    arrangements treated in fiscal year 2025?
+  expected_answer: They were recognized as an offset to research and development expense rather than as
+    contract revenues.
+  model_answerable: true
+  model_answer: Customer-funded amounts were recognized as an offset to research and development expense,
+    rather than as contract revenue.
+  cited_chunks:
+  - boeing#196
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s081
+  type: lookup
+  question: How many people work for Walmart?
+  expected_answer: Approximately 2.1 million associates as of January 31, 2026.
+  model_answerable: true
+  model_answer: Approximately 2.1 million associates worldwide.
+  cited_chunks:
+  - walmart#36
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+  note: Correct, from a passage the golden evidence did not include at labelling time.
+- id: s083
+  type: table
+  question: How much cash did Coca-Cola's day-to-day business bring in during 2025?
+  expected_answer: $7,408 million (net cash provided by operating activities).
+  model_answerable: true
+  model_answer: $7,408 million in net cash from operating activities.
+  cited_chunks:
+  - cocacola#256
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+  note: Correct, from a passage the golden evidence did not include at labelling time.
+- id: s085
+  type: lookup
+  question: According to Pfizer, how many years can it take to get a new medicine from the lab to regulatory
+    approval?
+  expected_answer: More than ten years.
+  model_answerable: true
+  model_answer: It can take many years; Pfizer does not specify an exact number.
+  cited_chunks:
+  - pfizer#148
+  correct: 'no'
+  grounded: 'yes'
+  failure: retrieval
+  note: Passage only says 'many years'; the model should have refused instead of answering that it is
+    not specified.
+- id: s089
+  type: reasoning
+  question: What share of Apple's net sales in fiscal 2026 ended up as net income?
+  expected_answer: About 27.6% (net income of $132,175 million on total net sales of $478,834 million).
+  model_answerable: true
+  model_answer: About 27.6% of Apple’s fiscal 2026 net sales ended up as net income.
+  cited_chunks:
+  - apple#146
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+  note: Correct, from a passage the golden evidence did not include at labelling time.
+- id: s090
+  type: reasoning
+  question: By what percentage did Amazon's net income grow from 2024 to 2025?
+  expected_answer: About 31.1% (from $59,248 million to $77,670 million).
+  model_answerable: true
+  model_answer: Amazon's net income grew by approximately 31.1% from 2024 to 2025.
+  cited_chunks:
+  - amazon#246
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s091
+  type: reasoning
+  question: By what percentage did Coca-Cola's operating cash flow fall between 2023 and 2025?
+  expected_answer: About 36.1% (from $11,599 million in 2023 to $7,408 million in 2025).
+  model_answerable: true
+  model_answer: Operating cash flow fell by approximately 36.1% between 2023 and 2025.
+  cited_chunks:
+  - cocacola#289
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s097
+  type: multi_doc
+  question: Which had higher annual revenue in its latest fiscal year, Amazon or Walmart?
+  expected_answer: Amazon, with $716,924 million of net sales in 2025 against Walmart's $713,163 million
+    of total revenues in fiscal 2026, a gap of $3,761 million.
+  model_answerable: false
+  model_answer: The documents provided do not state this.
+  cited_chunks: []
+  correct: 'no'
+  grounded: na
+  failure: retrieval
+  note: The needed passage was not in the top 5.
+- id: s100
+  type: multi_doc
+  question: How much more net income did JPMorgan Chase earn than ExxonMobil in their latest fiscal years?
+  expected_answer: $28,204 million more ($57,048 million against $28,844 million).
+  model_answerable: true
+  model_answer: JPMorgan Chase earned $28.204 billion more in net income ($57.048 billion versus ExxonMobil’s
+    $28.844 billion).
+  cited_chunks:
+  - jpmorgan#536
+  - exxonmobil#117
+  correct: 'yes'
+  grounded: 'yes'
+  failure: none
+- id: s102
+  type: unanswerable
+  question: How many Prime Video subscribers does Amazon have?
+  expected_answer: Not stated.
+  model_answerable: false
+  model_answer: The documents provided do not state this.
+  cited_chunks: []
+  correct: 'yes'
+  grounded: na
+  failure: none
+- id: s105
+  type: unanswerable
+  question: How much did Elon Musk earn from Tesla in 2025?
+  expected_answer: Not stated. Executive compensation is incorporated by reference to the proxy statement.
+    (Distractor.)
+  model_answerable: false
+  model_answer: The documents provided do not state this.
+  cited_chunks: []
+  correct: 'yes'
+  grounded: na
+  failure: none
+- id: s106
+  type: unanswerable
+  question: How much revenue did JPMorgan Chase earn in Greece?
+  expected_answer: Not stated.
+  model_answerable: false
+  model_answer: The documents provided do not state this.
+  cited_chunks: []
+  correct: 'yes'
+  grounded: na
+  failure: none

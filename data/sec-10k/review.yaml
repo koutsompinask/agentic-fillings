@@ -53,8 +53,7 @@
 - index: 15
   verdict: rewrite
   reason: kept, question reworded; column order verified from the table header or neighbouring rows
-  question: How much goodwill did Microsoft add through acquisitions in its Intelligent Cloud segment during fiscal
-    2026?
+  question: How much goodwill did Microsoft add through acquisitions in its Intelligent Cloud segment during fiscal 2026?
   answer: $36 million
 - index: 16
   verdict: accept
@@ -128,16 +127,24 @@
   reason: duplicate of an accepted question
 - index: 38
   verdict: rewrite
-  reason: kept, question reworded; column order verified from the table header or neighbouring rows
+  reason: 'kept, question reworded; column order verified from the table header or neighbouring rows; corrected 2026-12-18:
+    the same fact is stated twice in the filing; either statement counts'
   question: What were Pfizer's 2025 revenues from Padcev?
   answer: $1,940 million
+  evidence:
+  - - Padcev | Locally advanced or metastatic urothelial cancer and cisplatin-ineligible/decline muscle invasive bladder cancer
+      (MIBC) | 1,940 | 1,588 | 53
+    - Padcev | $1,940 Up 22% (operationally)
 - index: 39
   verdict: accept
   reason: answer and evidence checked against the source text
 - index: 40
-  verdict: accept
-  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
-    rows
+  verdict: rewrite
+  reason: 'answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows; corrected 2026-12-18: the same fact is stated twice in the filing; either statement counts'
+  evidence:
+  - - Balance, ending | 71,264 | 68,527
+    - Goodwill | 71,264 | 68,527
 - index: 41
   verdict: accept
   reason: answer and evidence checked against the source text
@@ -246,8 +253,10 @@
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
     rows
 - index: 75
-  verdict: accept
-  reason: answer and evidence checked against the source text
+  verdict: rewrite
+  reason: 'answer and evidence checked against the source text; corrected 2026-12-18: units: the balance sheet counts shares
+    in millions'
+  answer: 3,751 million shares
 - index: 76
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
@@ -360,9 +369,12 @@
   verdict: accept
   reason: answer and evidence checked against the source text
 - index: 110
-  verdict: accept
-  reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
-    rows
+  verdict: rewrite
+  reason: 'answer and evidence checked against the source text; column order verified from the table header or neighbouring
+    rows; corrected 2026-12-18: the same fact is stated twice in the filing; either statement counts'
+  evidence:
+  - - Balance at December 31, 2025 | $ 11,325 | $ 3,218 | $ 2,638 | $ 94 | $ 17,275
+    - Goodwill | 17,275 | 8,084
 - index: 111
   verdict: accept
   reason: answer and evidence checked against the source text
@@ -373,8 +385,12 @@
   verdict: accept
   reason: answer and evidence checked against the source text
 - index: 114
-  verdict: accept
-  reason: answer and evidence checked against the source text
+  verdict: rewrite
+  reason: 'answer and evidence checked against the source text; corrected 2026-12-18: the drafted $544 million is the Starliner
+    amount only'
+  answer: $1,411 million
+  evidence:
+  - Capitalized precontract costs (1) | 1,411 | 1,176
 - index: 115
   verdict: accept
   reason: answer and evidence checked against the source text

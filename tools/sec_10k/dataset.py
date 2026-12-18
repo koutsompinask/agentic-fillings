@@ -3,7 +3,8 @@
 Inputs, all inside the dataset directory: manifest.json, candidates.jsonl, review.yaml,
 handwritten.yaml and text/*.txt. Any failed check aborts the build:
 
-* every evidence string occurs verbatim in the text of one of the question's sources,
+* every evidence string (and each alternative statement of a fact) occurs verbatim in the
+  text of one of the question's sources,
 * and inside a single chunk produced by the real chunker,
 * every `calc` is recomputed, matches the stated value, and uses only numbers that appear
   in the evidence (the percent multiplier 100 excepted).
@@ -20,6 +21,7 @@ from typing import Any
 
 import yaml
 
+from evals.metrics import Evidence, alternatives
 from rag.chunking import Document, chunk_document
 from tools.sec_10k.text import norm
 
@@ -59,14 +61,14 @@ def evaluate(expression: str) -> float:
     return go(ast.parse(expression, mode="eval").body)
 
 
-def check_calc(question: str, evidence: list[str], calc: dict[str, Any]) -> list[str]:
+def check_calc(question: str, evidence: list[Evidence], calc: dict[str, Any]) -> list[str]:
     problems: list[str] = []
     got = round(evaluate(calc["expr"]), calc["digits"])
     if got != calc["value"]:
         problems.append(
             f"calc mismatch: {question[:60]} | expression gives {got}, stated {calc['value']}"
         )
-    blob = " ".join(evidence).replace(",", "")
+    blob = " ".join(a for fact in evidence for a in alternatives(fact)).replace(",", "")
     for number in re.findall(r"\d+(?:\.\d+)?", calc["expr"]):
         if number != "100" and number not in blob:  # 100 is the percent multiplier
             problems.append(f"calc uses {number}, absent from evidence: {question[:60]}")
@@ -77,7 +79,7 @@ def check_evidence(
     entry: dict[str, Any], texts: dict[str, str], chunks: dict[str, list[str]]
 ) -> list[str]:
     problems: list[str] = []
-    for ev in entry.get("evidence", []):
+    for ev in (a for fact in entry.get("evidence", []) for a in alternatives(fact)):
         in_text = any(norm(ev) in norm(texts[code]) for code in entry["sources"])
         in_chunk = any(norm(ev) in c for code in entry["sources"] for c in chunks[code])
         if not in_text:
@@ -112,11 +114,12 @@ def reviewed_candidates(
         entries.append(
             {
                 "origin": GENERATED_ORIGIN,
-                "type": "table" if " | " in c["evidence"] else "lookup",
+                "type": "table" if " | " in c["evidence"] else "lookup",  # from the draft
                 "question": r.get("question", c["question"]),
                 "answer": r.get("answer", c["answer"]),
                 "sources": [c["company"].upper()],
-                "evidence": [c["evidence"]],
+                # a reviewer can replace wrong evidence or add other statements of the fact
+                "evidence": r.get("evidence", [c["evidence"]]),
             }
         )
     return entries

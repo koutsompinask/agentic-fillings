@@ -42,24 +42,29 @@ confidence intervals in brackets.
 
 | Retriever | 250-word chunks | 120-word chunks |
 |---|---|---|
-| BM25 | 59% (49-68), MRR 0.48 | 53% (43-62), MRR 0.40 |
-| Vector (`text-embedding-3-small`) | 70% (60-78), MRR 0.53 | 57% (47-66), MRR 0.43 |
-| Hybrid (reciprocal rank fusion) | **78% (69-85), MRR 0.60** | 59% (49-68), MRR 0.48 |
+| BM25 | 61% (51-70), MRR 0.49 | 54% (44-63), MRR 0.41 |
+| Vector (`text-embedding-3-small`) | 72% (63-80), MRR 0.57 | 57%, MRR 0.43 * |
+| Hybrid (reciprocal rank fusion) | **84% (76-90), MRR 0.63** | 59%, MRR 0.48 * |
 
-- With 250-word chunks hybrid beats BM25 clearly (p<0.001) and vector by a margin that is
-  suggestive, not proven (p=0.10). Finding the right filing is solved (96-100%); finding
-  the right passage inside it is not.
+\* measured before the golden-set correction of 2026-12-18 and not re-run. That correction was
+prompted by a hybrid run and favours hybrid; see [docs/evaluation.md](docs/evaluation.md).
+
+- With 250-word chunks hybrid beats BM25 clearly (p<0.001). Its margin over vector is
+  suggestive, not proven (p=0.10 before the correction; the lower value after it is
+  biased). Finding the right filing is solved (96-100%); finding the right passage inside it is
+  not.
 - Smaller chunks made things **worse**, mainly for table questions. The gap is partly
   confounded (half the text in the top 5, three questions that cannot fit in a small
   chunk).
 - Questions the model drafted from the filing's own wording are easier than everyday
-  phrasing: hybrid finds 84% of the drafted ones and 57% of the hand-written ones.
+  phrasing: hybrid finds 87% of the drafted ones and 71% of the hand-written ones.
 - Table rows lose their column headers in extraction, so some answers depend on a header
   the retriever never sees. Fixing that is the next engineering step.
 
 **Limits of this evidence.** The golden set was drafted by a language model and a
-language model reviewed it; no finance expert has. Answer generation has not been
-re-measured on this dataset yet. Method and caveats are in
+language model reviewed it; no finance expert has. One answer run has been checked by code
+(all 7 unanswerable questions refused, no invalid citations), but answer correctness has not
+been measured. Method and caveats are in
 [docs/evaluation.md](docs/evaluation.md); how the questions were made is in
 [data/sec-10k/README.md](data/sec-10k/README.md).
 
