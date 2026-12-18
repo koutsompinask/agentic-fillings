@@ -117,6 +117,7 @@ def test_a_stale_index_is_flagged_loudly_and_recorded(
     path = run_with(fake, settings, monkeypatch, tmp_path)
     assert "the index holds 1 chunks" in caplog.text
     assert load_metadata(path)["index_matches_settings"] is False
+    assert path.parent.name == "stale"  # never mistaken for a valid run
 
 
 def test_a_question_that_mentions_metadata_is_not_mistaken_for_the_record(tmp_path: Path) -> None:

@@ -1,0 +1,51 @@
+"""Keep `results/` down to the latest run of each configuration.
+
+A configuration is what the folder name says: retriever, chunk settings and top-k. When a
+run finishes, earlier runs of the same configuration move to
+`results/archive/<retriever>/w<max>-o<overlap>-m<min>-k<top_k>/`, so runs you would compare
+stay side by side in `results/`. A run whose index did not match its settings is mislabelled
+by definition: it goes to `results/archive/stale/` and displaces nothing.
+
+Files are only ever moved, never deleted or overwritten.
+"""
+
+from pathlib import Path
+from typing import Any
+
+from evals.compare import load_metadata
+
+ARCHIVE = "archive"
+STALE = "stale"
+
+
+def config_folder(metadata: dict[str, Any]) -> Path:
+    chunk = metadata["chunk"]
+    name = f"w{chunk['max_words']}-o{chunk['overlap']}-m{chunk['min_words']}-k{metadata['top_k']}"
+    return Path(str(metadata["retriever"])) / name
+
+
+def _move_run(jsonl: Path, target_dir: Path) -> Path:
+    """Move a run's .jsonl and its .md together; refuse to overwrite either."""
+    pairs = [(p, target_dir / p.name) for p in (jsonl, jsonl.with_suffix(".md")) if p.exists()]
+    taken = [str(target) for _, target in pairs if target.exists()]
+    if taken:
+        raise FileExistsError(f"not overwriting archived results: {', '.join(taken)}")
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for source, target in pairs:
+        source.rename(target)
+    return target_dir / jsonl.name
+
+
+def archive_previous(results_dir: Path, new_run: Path) -> Path:
+    """Apply the retention rule after `new_run` was written. Returns where `new_run` now is."""
+    new = load_metadata(new_run)
+    if new.get("index_matches_settings") is False:
+        return _move_run(new_run, results_dir / ARCHIVE / STALE)
+    folder = config_folder(new)
+    for old in sorted(results_dir.glob("eval-*.jsonl")):
+        if old == new_run:
+            continue
+        metadata = load_metadata(old)
+        if metadata and config_folder(metadata) == folder:  # files without metadata stay put
+            _move_run(old, results_dir / ARCHIVE / folder)
+    return new_run

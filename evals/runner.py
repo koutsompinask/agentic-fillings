@@ -13,6 +13,7 @@ from typing import Any
 
 import yaml
 
+from evals import archive
 from evals import metadata as metadata_
 from evals.metrics import RETRIEVAL_TYPES, doc_metrics, evidence_metrics, expected_codes
 from rag import generate
@@ -71,14 +72,14 @@ def run(settings: Settings, with_answers: bool) -> Path:
 
     out_dir = PROJECT_DIR / "results"
     out_dir.mkdir(exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")  # unique even back to back
     jsonl = out_dir / f"eval-{stamp}.jsonl"
     lines = [json.dumps({"metadata": metadata}, ensure_ascii=False)]
     lines += [json.dumps(r, ensure_ascii=False) for r in rows]
     jsonl.write_text("\n".join(lines) + "\n", encoding="utf-8")
     (out_dir / f"eval-{stamp}.md").write_text(markdown(rows, label), encoding="utf-8")
     print(summary(rows, label))
-    return jsonl
+    return archive.archive_previous(out_dir, jsonl)
 
 
 def summary(rows: list[dict[str, Any]], label: str) -> str:

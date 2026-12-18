@@ -92,7 +92,9 @@ docker compose down
 
 `RETRIEVER=bm25|vector|hybrid` (or `--retriever`) selects the backend; run `rag index`
 again after switching it or the chunk size. Eval output goes to `results/` (gitignored):
-a `.jsonl` per run and a `.md` showing answers next to the expected ones.
+a `.jsonl` per run and a `.md` showing answers next to the expected ones. `results/` keeps the
+latest run of each configuration (retriever, chunk settings, top-k); earlier ones move to
+`results/archive/<retriever>/<chunking>/`, and runs against a stale index to `archive/stale/`.
 
 BM25 retrieval and its evaluation need no API key. `rag ask`, and indexing, searching or
 evaluating with the vector or hybrid backend, call OpenAI. Every results file starts with a
