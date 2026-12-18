@@ -73,3 +73,13 @@ def test_hybrid_searches_deeper_than_k_then_trims() -> None:
     hybrid.add([chunk(i, f"word{i} common") for i in range(30)])
     assert len(hybrid.search("common", k=3)) == 3
     assert keyword.depth == semantic.depth == 20
+
+
+def test_count_is_the_shared_count_and_a_mismatch_is_an_error() -> None:
+    keyword, semantic = FakeRetriever(), FakeRetriever()
+    both = HybridRetriever(keyword, semantic)
+    both.add([chunk(1, "alpha"), chunk(2, "beta")])
+    assert both.count() == 2
+    keyword.reset()  # one index rebuilt without the other
+    with pytest.raises(RuntimeError, match="different numbers"):
+        both.count()

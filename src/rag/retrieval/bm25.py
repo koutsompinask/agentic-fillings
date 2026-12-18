@@ -45,6 +45,9 @@ class Bm25Retriever:
         ok, _ = helpers.bulk(self._es, actions, refresh="wait_for")  # searchable on return
         return ok
 
+    def count(self) -> int:
+        return int(self._es.count(index=self._index)["count"])
+
     def search(self, question: str, k: int) -> list[SearchHit]:
         """Top-k chunks by BM25 over chunk text, heading and document title.
 

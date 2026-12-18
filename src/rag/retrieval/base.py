@@ -33,5 +33,8 @@ class Retriever(Protocol):
         Adding a chunk whose id already exists replaces it (no duplicates).
         """
 
+    def count(self) -> int:
+        """How many chunks are stored now. Lets a run check it is querying the index it thinks."""
+
     def search(self, question: str, k: int) -> list[SearchHit]:
         """The best k chunks for the question, best first."""

@@ -56,6 +56,12 @@ class HybridRetriever:
             raise RuntimeError(f"retrievers stored different numbers of chunks: {counts}")
         return counts.pop()
 
+    def count(self) -> int:
+        counts = {r.count() for r in self._retrievers}
+        if len(counts) != 1:  # one index was rebuilt or truncated without the other
+            raise RuntimeError(f"retrievers hold different numbers of chunks: {counts}")
+        return counts.pop()
+
     def search(self, question: str, k: int) -> list[SearchHit]:
         depth = max(self._candidates, k)
         rankings = [r.search(question, depth) for r in self._retrievers]

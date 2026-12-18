@@ -112,3 +112,13 @@ def test_reset_empties_the_index(retriever: Retriever) -> None:
     retriever.add(CHUNKS)
     retriever.reset()
     assert retriever.search("annual report", k=5) == []
+
+
+def test_count_follows_adds_replacements_and_reset(retriever: Retriever) -> None:
+    assert retriever.count() == 0
+    retriever.add(CHUNKS)
+    assert retriever.count() == 3
+    retriever.add([CHUNKS[0]])  # same id again replaces, it does not grow
+    assert retriever.count() == 3
+    retriever.reset()
+    assert retriever.count() == 0

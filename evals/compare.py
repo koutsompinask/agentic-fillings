@@ -13,6 +13,7 @@ import sys
 from collections.abc import Sequence
 from itertools import combinations
 from pathlib import Path
+from typing import Any
 
 
 def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -40,10 +41,22 @@ def mcnemar_exact(only_a: int, only_b: int) -> float:
     return float(min(1.0, 2 * tail))
 
 
+def _rows(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
 def load_hits(path: Path) -> dict[str, bool]:
     """Question id -> hit, for the retrievable questions of one run."""
-    rows = (json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line)
-    return {r["id"]: bool(r["hit"]) for r in rows if "hit" in r}
+    return {r["id"]: bool(r["hit"]) for r in _rows(path) if "hit" in r}
+
+
+def load_metadata(path: Path) -> dict[str, Any]:
+    """The run's metadata record; empty for files written before it existed."""
+    for row in _rows(path):
+        if "metadata" in row:
+            meta: dict[str, Any] = row["metadata"]
+            return meta
+    return {}
 
 
 def compare(runs: dict[str, dict[str, bool]]) -> str:
@@ -72,6 +85,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     if len(paths) < 2:
         print(__doc__)
         return 2
+    shas = {load_metadata(p).get("qa_sha256") for p in paths}
+    if len(shas) > 1:
+        print("WARNING: these runs used different versions of qa.yaml (or predate the metadata)\n")
+    stale = [p.stem for p in paths if load_metadata(p).get("index_matches_settings") is False]
+    if stale:
+        print(f"WARNING: the index did not match the settings for: {', '.join(stale)}\n")
     print(compare({p.stem: load_hits(p) for p in paths}))
     return 0
 

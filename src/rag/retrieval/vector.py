@@ -88,6 +88,12 @@ class VectorRetriever:
             conn.cursor().executemany(query, rows)
         return len(rows)
 
+    def count(self) -> int:
+        query = sql.SQL("SELECT count(*) FROM {table}").format(table=self._table)
+        with self._connect() as conn:
+            row = conn.execute(query).fetchone()
+        return int(row[0]) if row else 0
+
     def search(self, question: str, k: int) -> list[SearchHit]:
         query_vector = Vector(self._embedder.embed([question])[0])
         # `<=>` is cosine distance (0 = same direction, 2 = opposite): smaller is closer.

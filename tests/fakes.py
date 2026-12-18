@@ -51,6 +51,9 @@ class FakeRetriever:
             self.chunks[c.id] = c
         return len(chunks)
 
+    def count(self) -> int:
+        return len(self.chunks)
+
     def search(self, question: str, k: int) -> list[SearchHit]:
         words = set(re.findall(r"[a-z0-9]+", question.lower()))
         scored = [

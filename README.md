@@ -84,7 +84,7 @@ uv run rag index                  # chunk the text, build the index for the chos
 uv run rag search "How many employees does Walmart have?"    # retrieval only, free
 uv run rag ask "How many employees does Walmart have?"       # cited answer, costs tokens
 uv run rag ask --retriever vector "What were Apple's total net sales in fiscal 2026?"
-uv run python -m evals                                   # retrieval metrics on qa.yaml, free
+uv run python -m evals                                   # retrieval metrics on qa.yaml: BM25 is free, vector and hybrid embed the questions (<$0.001)
 uv run python -m evals.compare results/a.jsonl results/b.jsonl   # intervals and paired test
 uv run python -m evals --answers                         # plus generated answers
 docker compose down
@@ -94,8 +94,11 @@ docker compose down
 again after switching it or the chunk size. Eval output goes to `results/` (gitignored):
 a `.jsonl` per run and a `.md` showing answers next to the expected ones.
 
-Retrieval and evaluation need no API key. Only `rag ask` and indexing or searching with the
-vector backend call OpenAI. Without the downloaded filings, the tests that need them skip themselves.
+BM25 retrieval and its evaluation need no API key. `rag ask`, and indexing, searching or
+evaluating with the vector or hybrid backend, call OpenAI. Every results file starts with a
+`metadata` line (settings, dataset hash, git commit, whether the index matches the settings),
+and the run warns when the index looks stale. Without the downloaded filings, the tests that
+need them skip themselves.
 
 ## Configuration
 

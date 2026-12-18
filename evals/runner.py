@@ -13,6 +13,7 @@ from typing import Any
 
 import yaml
 
+from evals import metadata as metadata_
 from evals.metrics import RETRIEVAL_TYPES, doc_metrics, evidence_metrics, expected_codes
 from rag import generate
 from rag.config import PROJECT_DIR, Settings
@@ -27,6 +28,11 @@ def run(settings: Settings, with_answers: bool) -> Path:
     client = make_client(settings) if with_answers else None
 
     retriever = build_retriever(settings)
+    live, expected = retriever.count(), metadata_.expected_chunk_count(settings)
+    metadata = metadata_.run_metadata(settings, live, expected)
+    warning = metadata_.stale_index_warning(live, expected)
+    if warning:
+        log.warning(warning)
     label = (
         f"{retriever.name}, top-{settings.top_k}, chunks of up to "
         f"{settings.chunk_max_words} words (overlap {settings.chunk_overlap_words}, "
@@ -67,9 +73,9 @@ def run(settings: Settings, with_answers: bool) -> Path:
     out_dir.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     jsonl = out_dir / f"eval-{stamp}.jsonl"
-    jsonl.write_text(
-        "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8"
-    )
+    lines = [json.dumps({"metadata": metadata}, ensure_ascii=False)]
+    lines += [json.dumps(r, ensure_ascii=False) for r in rows]
+    jsonl.write_text("\n".join(lines) + "\n", encoding="utf-8")
     (out_dir / f"eval-{stamp}.md").write_text(markdown(rows, label), encoding="utf-8")
     print(summary(rows, label))
     return jsonl
