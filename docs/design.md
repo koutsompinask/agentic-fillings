@@ -10,7 +10,7 @@
 | Each chunk labelled with the heading of its first *new* line | Section numbers were lost in extraction; the heading is the citation. |
 | `english` analyzer | Stemming matches "reports" to "report". |
 | Headings get no extra search weight | Tried `section^2`: it hurt (see [evaluation](evaluation.md)). |
-| Passages numbered `[1]..[5]` in the prompt, citations checked in code | A citation to a passage that does not exist is a detectable failure. |
+| Passages numbered `[1]..[5]`; the reply is structured (`answerable`, `answer`, `citations`) | Refusals and citations are fields to check, not prose to parse. A citation to a passage that does not exist is detected in code. The shape is guaranteed, the truth is not. |
 | `store=False` on the OpenAI call | Don't keep document content on the provider's side. |
 | Timeouts and retries on both clients | Hung calls fail fast; rate limits and 5xx are retried with backoff. |
 

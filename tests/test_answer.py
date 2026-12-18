@@ -4,7 +4,7 @@ import pytest
 
 from rag.chunking import Chunk
 from rag.config import Settings
-from rag.generate import Answer, answer
+from rag.generate import REFUSAL, Answer, AnswerError, CitedAnswer, answer
 from rag.retrieval import SearchHit
 from tests.fakes import FakeResponsesClient
 
@@ -19,9 +19,11 @@ def ask(client: FakeResponsesClient, settings: Settings | None = None, n_hits: i
 
 
 def test_reports_cited_and_invalid_passages_and_token_counts() -> None:
-    client = FakeResponsesClient("Filed 15 Jan [1][9].", input_tokens=1234, output_tokens=56)
+    client = FakeResponsesClient(
+        "Filed 15 Jan.", citations=[9, 1, 1], input_tokens=1234, output_tokens=56
+    )
     result = ask(client, n_hits=2)
-    assert result.text == "Filed 15 Jan [1][9]."
+    assert result.text == "Filed 15 Jan."
     assert result.cited == [1, 9]
     assert result.invalid_citations == [9]  # only passages [1] and [2] exist
     assert (result.input_tokens, result.output_tokens) == (1234, 56)
@@ -54,3 +56,19 @@ def test_uses_the_configured_model_and_sends_the_passages() -> None:
 def test_a_response_without_usage_data_is_an_error() -> None:
     with pytest.raises(RuntimeError, match="usage"):
         ask(FakeResponsesClient("x", usage=False))
+
+
+def test_the_reply_shape_is_requested_from_the_api() -> None:
+    client = FakeResponsesClient()
+    ask(client)
+    assert client.calls[0]["text_format"] is CitedAnswer
+
+
+def test_an_unanswerable_reply_displays_the_refusal_sentence() -> None:
+    result = ask(FakeResponsesClient("", answerable=False))
+    assert result.answerable is False and result.display == REFUSAL
+
+
+def test_a_response_with_nothing_parsed_is_an_error() -> None:
+    with pytest.raises(AnswerError, match="no structured reply"):
+        ask(FakeResponsesClient(parsed=False))

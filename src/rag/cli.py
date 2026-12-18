@@ -54,7 +54,7 @@ def cmd_ask(settings: Settings, args: argparse.Namespace) -> int:
     except (RuntimeError, OpenAIError) as exc:
         raise SystemExit(f"Could not generate an answer: {exc}") from None
 
-    print(ans.text, "\n\nSources:")
+    print(ans.display, "\n\nSources:")
     for n in ans.cited:
         if 1 <= n <= len(hits):
             c = hits[n - 1].chunk

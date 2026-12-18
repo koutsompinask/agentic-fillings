@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from typing import Any
 
 from rag.chunking import Chunk
+from rag.generate import CitedAnswer
 from rag.retrieval import SearchHit
 
 
@@ -64,23 +65,35 @@ class FakeRetriever:
 
 
 class FakeResponsesClient:
-    """Mimics `client.responses.create` and records the keyword arguments of every call.
+    """Mimics `client.responses.parse` and records the keyword arguments of every call.
 
-    Used as a fake (it returns a canned response) and as a spy (`calls` shows what the
-    code under test sent).
+    Used as a fake (it returns a canned structured reply) and as a spy (`calls` shows what
+    the code under test sent). `reply=None` mimics a response with nothing parsed.
     """
 
     def __init__(
-        self, output_text: str, input_tokens: int = 100, output_tokens: int = 20, usage: bool = True
+        self,
+        answer: str = "x",
+        *,
+        answerable: bool = True,
+        citations: list[int] | None = None,
+        input_tokens: int = 100,
+        output_tokens: int = 20,
+        usage: bool = True,
+        parsed: bool = True,
     ) -> None:
-        self._output_text = output_text
+        self._reply = (
+            CitedAnswer(answerable=answerable, answer=answer, citations=citations or [])
+            if parsed
+            else None
+        )
         self._usage = SimpleNamespace(input_tokens=input_tokens, output_tokens=output_tokens)
         self._has_usage = usage
         self.calls: list[dict[str, Any]] = []
-        self.responses = SimpleNamespace(create=self._create)
+        self.responses = SimpleNamespace(parse=self._parse)
 
-    def _create(self, **kwargs: Any) -> Any:
+    def _parse(self, **kwargs: Any) -> Any:
         self.calls.append(kwargs)
         return SimpleNamespace(
-            output_text=self._output_text, usage=self._usage if self._has_usage else None
+            output_parsed=self._reply, usage=self._usage if self._has_usage else None
         )

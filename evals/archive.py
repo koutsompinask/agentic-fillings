@@ -1,6 +1,7 @@
 """Keep `results/` down to the latest run of each configuration.
 
-A configuration is what the folder name says: retriever, chunk settings and top-k. When a
+A configuration is what the folder name says: retriever, chunk settings and top-k, plus model
+and prompt version for runs that generated answers. When a
 run finishes, earlier runs of the same configuration move to
 `results/archive/<retriever>/w<max>-o<overlap>-m<min>-k<top_k>/`, so runs you would compare
 stay side by side in `results/`. A run whose index did not match its settings is mislabelled
@@ -21,6 +22,9 @@ STALE = "stale"
 def config_folder(metadata: dict[str, Any]) -> Path:
     chunk = metadata["chunk"]
     name = f"w{chunk['max_words']}-o{chunk['overlap']}-m{chunk['min_words']}-k{metadata['top_k']}"
+    generation = metadata.get("generation")
+    if generation:  # paid answer runs are their own configuration: a free run never hides them
+        name += f"-answers-{generation['model']}-{generation['prompt_version']}"
     return Path(str(metadata["retriever"])) / name
 
 

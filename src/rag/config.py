@@ -11,6 +11,8 @@ from typing import Literal, Self
 from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from rag.prompts import load_prompt
+
 RetrieverName = Literal["bm25", "vector", "hybrid"]
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]  # repository root
@@ -46,6 +48,7 @@ class Settings(BaseSettings):
 
     openai_api_key: SecretStr | None = None  # needed only for generation
     openai_model: str = "gpt-6-luna"
+    answer_prompt_version: str = Field(default="v1", pattern=r"^v\d+$")
     openai_price_input: float | None = Field(default=None, ge=0)  # USD per 1M input tokens
     openai_price_output: float | None = Field(default=None, ge=0)  # USD per 1M output tokens
 
@@ -54,6 +57,15 @@ class Settings(BaseSettings):
     def _dataset_must_exist(cls, value: Path) -> Path:
         if not (value / "documents.yaml").is_file():
             raise ValueError(f"no dataset found at {value} (missing documents.yaml)")
+        return value
+
+    @field_validator("answer_prompt_version")
+    @classmethod
+    def _prompt_must_exist(cls, value: str) -> str:
+        try:
+            load_prompt("answer", value)
+        except FileNotFoundError as error:
+            raise ValueError(str(error)) from error
         return value
 
     @model_validator(mode="after")

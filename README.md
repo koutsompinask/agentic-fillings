@@ -99,7 +99,9 @@ latest run of each configuration (retriever, chunk settings, top-k); earlier one
 BM25 retrieval and its evaluation need no API key. `rag ask`, and indexing, searching or
 evaluating with the vector or hybrid backend, call OpenAI. Every results file starts with a
 `metadata` line (settings, dataset hash, git commit, whether the index matches the settings),
-and the run warns when the index looks stale. Without the downloaded filings, the tests that
+and the run warns when the index looks stale. With `--answers`, code also checks refusals
+and citations, records latency and the passages the model saw, and notes the prompt version
+(`src/rag/prompts/`). Without the downloaded filings, the tests that
 need them skip themselves.
 
 ## Configuration
@@ -109,11 +111,27 @@ validated at startup: a bad value (`TOP_K=0`, a half-set price pair, a missing d
 stops the command with one readable line. The API key is a secret and never appears in
 logs or `repr`.
 
+## Prompt versioning
+
+Prompts are versioned files (`src/rag/prompts/answer_v1.md`), selected with
+`ANSWER_PROMPT_VERSION`. A published version is never edited: a change is a new file. This is
+used because:
+
+- a prompt changes behaviour as much as code does, so every result must name the prompt that
+  produced it (each answer run records the version and a SHA-256 of the text);
+- two versions can be run and compared side by side without checking out older commits;
+- the version is readable in a results folder name, where a commit id or hash is not;
+- an accidental edit fails a test instead of silently changing what `v1` means.
+
+Git still holds the history. The trade-off is a little more code and one file per change; for
+a prompt that never needs comparing, keeping it in the code would be enough.
+
 ## Layout
 
 ```
 src/rag/         the application package
   config.py        validated settings
+  prompts/         versioned prompt files
   chunking.py      structure-aware chunking
   retrieval/       Retriever protocol + bm25, vector, hybrid implementations
   embeddings.py    OpenAI embeddings with batching

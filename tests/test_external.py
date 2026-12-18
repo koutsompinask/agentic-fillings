@@ -51,5 +51,6 @@ def test_real_responses_api_returns_text_and_usage(settings: Settings) -> None:
     result = answer(
         make_client(settings), settings, "When is the filing deadline?", [SearchHit(chunk, 1.0)]
     )
-    assert result.text.strip()  # the wording is not asserted: it varies between calls
+    assert result.answerable and result.cited == [1]
+    assert result.text  # the wording is not asserted: it varies between calls
     assert result.input_tokens > 0 and result.output_tokens > 0

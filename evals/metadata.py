@@ -10,8 +10,9 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from rag import chunking
+from rag import chunking, generate
 from rag.config import PROJECT_DIR, Settings
+from rag.prompts import load_prompt
 
 
 def file_sha256(path: Path) -> str:
@@ -65,8 +66,21 @@ def stale_index_warning(live: int, expected: int) -> str | None:
     )
 
 
-def run_metadata(settings: Settings, live_chunks: int, expected_chunks: int) -> dict[str, Any]:
+def generation_metadata(settings: Settings) -> dict[str, Any]:
+    prompt = load_prompt("answer", settings.answer_prompt_version)
     return {
+        "model": settings.openai_model,
+        "prompt_version": prompt.version,
+        "prompt_sha256": prompt.sha256,
+        "schema_sha256": generate.SCHEMA_SHA256,
+    }
+
+
+def run_metadata(
+    settings: Settings, live_chunks: int, expected_chunks: int, with_answers: bool = False
+) -> dict[str, Any]:
+    return {
+        "generation": generation_metadata(settings) if with_answers else None,
         "retriever": settings.retriever,
         "top_k": settings.top_k,
         "chunk": {
