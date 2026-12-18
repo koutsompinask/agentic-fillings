@@ -21,7 +21,7 @@ printed next to it for comparison.
 Ten 10-K filings, 100 retrievable questions (79 drafted by a model and reviewed, 21
 hand-written; 7 more questions are unanswerable and not scored here). Provenance and
 known issues are in [data/sec-10k/README.md](../data/sec-10k/README.md). Top 5, chunk-level
-hit as before (every evidence string inside the 5 retrieved chunks). 250-word chunks:
+hit as defined above (every evidence string inside the 5 retrieved chunks). 250-word chunks:
 4,580 chunks; 120-word chunks (overlap 20, minimum 40): 9,367. Confidence intervals are
 95% Wilson intervals; p-values come from an exact paired McNemar test
 (`uv run python -m evals.compare run-a.jsonl run-b.jsonl`).
@@ -70,4 +70,8 @@ What the numbers say:
   interval is about +-9 points.
 
 Cost: the 120-word index took 1.1M embedding tokens (about $0.025); the 250-word one cost
-$0.022. Generation has not been run on this dataset yet.
+$0.022.
+
+Generation: one answer run passed the code checks (all 7 unanswerable questions refused, no
+invalid citations). Answer correctness has not been measured across the set; see the labelled
+sample in [data/sec-10k/README.md](../data/sec-10k/README.md).
