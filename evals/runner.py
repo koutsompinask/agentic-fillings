@@ -40,11 +40,16 @@ def run(settings: Settings, with_answers: bool) -> Path:
             "type": item["type"],
             "question": item["question"],
             "expected_answer": item["answer"].strip(),
-            "retrieved": [f"{h.chunk.id} ({h.score:.1f}) {h.chunk.section[:40]}" for h in hits],
+            "retrieved": [f"{h.chunk.id} ({h.score:.4f}) {h.chunk.section[:40]}" for h in hits],
         }
         if item["type"] in RETRIEVAL_TYPES:
             row |= doc_metrics(expected_codes(item["sources"]), [h.chunk.doc_code for h in hits])
-            row |= evidence_metrics(item["evidence"], [h.chunk.text for h in hits])
+            row |= evidence_metrics(
+                item["evidence"],
+                [h.chunk.text for h in hits],
+                [h.chunk.doc_code for h in hits],
+                expected_codes(item["sources"]),
+            )
         if client is not None:
             ans = generate.answer(client, settings, item["question"], hits)
             row |= {
