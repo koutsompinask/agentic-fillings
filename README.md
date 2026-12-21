@@ -9,10 +9,11 @@ reliable, observable, deployed system that finds the passage, answers only from 
 the source, and says so when the filings do not contain the answer. The final shape
 includes a workflow assistant with human approval; it is not a chatbot.
 
-**Where it stands:** stage 1, the retrieval foundation, is done and measured on ten 10-K
-filings. It retrieves the relevant passages, asks an LLM to answer **only from them**, cites
-the passage numbers, and refuses when the passages do not say. Later stages are planned,
-not built; see the [roadmap](#roadmap).
+**Where it stands:** version 0.2.0, "measured answers". On ten 10-K filings it retrieves the
+relevant passages, asks an LLM to answer **only from them**, cites the passage numbers, and
+refuses when the passages do not say. Retrieval and answers are both measured, the answers
+with an LLM judge that was itself checked against labels. Later versions are planned, not
+built; see the [roadmap](#roadmap).
 
 ```
                     ┌─ BM25 (Elasticsearch) ───┐
@@ -22,23 +23,50 @@ question ─► retriever ─ vector (pgvector)      ├─► top-5 chunks ─�
 
 ## Roadmap
 
-The project grows in stages. Each stage ends with something runnable and measured on the
-same golden question set, so progress is evidence, not claims. Scope can change when the
-evaluation says so.
+The project grows in versions. Each ends with something runnable and measured, so progress
+is evidence, not claims. Scope can change when the evaluation says so.
 
-| Stage | Focus | Status |
+| Version | Focus | Status |
 |---|---|---|
-| 1. Retrieval foundation | Chunking, BM25 / vector / hybrid retrievers behind one protocol, golden Q&A set, evaluation harness, cited answers | **Done** (this README) |
-| 2. Document service | FastAPI API, document upload and ingestion, PostgreSQL persistence, authentication, stored citations and traces, table-aware chunking, evaluation in CI | Planned |
-| 3. Workflow assistant | Filing tasks (for example building a comparison of figures across companies, each traced to its source row) as a deterministic-first workflow with limited tools, persisted state, human approval before consequential steps, audit trail, and its own evaluation set. Agentic behaviour only where it earns its place | Planned |
-| 4. Deployment and operations | Cloud deployment with infrastructure as code, CI/CD, secrets handling, backups, monitoring, cost controls | Planned |
-| 5. Integration | Fitting the AI capability into a conventional business backend, with service boundaries only where requirements justify them | Planned |
+| 0.1 Retrieval foundation | Chunking, BM25 / vector / hybrid retrievers behind one protocol, golden Q&A set, retrieval evaluation, cited answers | **Done** |
+| 0.2 Measured answers | Structured answers, versioned prompts, code checks, LLM judge for correctness and groundedness | **Done** |
+| 0.3 Better retrieval | Held-out split, table-aware chunking, re-ranking if failures call for it, multi-company questions, a regression check | Planned |
+| 0.4 Safety and one tool | Prompt-injection tests, failure and cost limits, one function call for arithmetic | Planned |
+| 0.5 Document service | FastAPI API, upload and ingestion, PostgreSQL persistence, authentication, traceable answers | Planned |
+| 0.6 Workflow assistant | Filing tasks as a deterministic-first workflow with limited tools, persisted state, human approval and an audit trail | Planned |
+| 0.7 Deployment and operations | Cloud deployment with infrastructure as code, CI/CD, secrets, backups, monitoring, cost controls | Planned |
+| 0.8 Integration | Fitting the capability into a conventional business backend, where requirements justify it | Planned |
 
-## Stage 1 results
+## Results
 
-Ten 10-K filings (770,000 words), 100 answerable questions, top 5 chunks. A question counts
-only if every evidence string needed to answer it is inside the retrieved chunks. 95%
-confidence intervals in brackets.
+Ten 10-K filings (770,000 words), 107 questions: 100 answerable and 7 the filings do not
+answer. Top 5 chunks.
+
+### Answers (hybrid retrieval, 250-word chunks, `gpt-6-luna`)
+
+| Question type | Correct | Grounded (of those answered) | Refused |
+|---|---|---|---|
+| Lookup | 49/59 | 48/50 | 9 |
+| Table | 26/29 | 25/27 | 2 |
+| Multi-document | 1/5 | 1/1 | 4 |
+| Reasoning | 7/7 | 7/7 | 0 |
+| Unanswerable | 7/7 | none answered | 7 |
+| **Total** | **90/107** | **81/85** | 22 |
+
+These are the judge's verdicts from one run. A language model checked the four ungrounded
+rows by hand: one marked wrong (`s023`) is right in the filing, which makes it 91/107, and
+then every wrong answer is a retrieval miss.
+
+**How much to trust the judge.** On 39 labelled answers, 17 of them made wrong on purpose,
+it agreed on *correct* in 39 and on *grounded* in 38. The labels were made by a language
+model, not a human; the judge prompt was written after seeing them; and the same model
+answers and judges. Read the agreement as a check that the judge can spot planted errors,
+not as human validation.
+
+### Retrieval
+
+A question counts only if every evidence string needed to answer it is inside the retrieved
+chunks. 95% confidence intervals in brackets.
 
 | Retriever | 250-word chunks | 120-word chunks |
 |---|---|---|
@@ -58,15 +86,20 @@ prompted by a hybrid run and favours hybrid; see [docs/evaluation.md](docs/evalu
   chunk).
 - Questions the model drafted from the filing's own wording are easier than everyday
   phrasing: hybrid finds 87% of the drafted ones and 71% of the hand-written ones.
-- Table rows lose their column headers in extraction, so some answers depend on a header
-  the retriever never sees. Fixing that is the next engineering step.
 
-**Limits of this evidence.** The golden set was drafted by a language model and a
-language model reviewed it; no finance expert has. One answer run has been checked by code
-(all 7 unanswerable questions refused, no invalid citations), but answer correctness has not
-been measured. Method and caveats are in
-[docs/evaluation.md](docs/evaluation.md); how the questions were made is in
-[data/sec-10k/README.md](data/sec-10k/README.md).
+## Known limitation: units get lost in tables
+
+A table often states its unit ("in millions") once, at the top. A later chunk of the same
+table carries the figures without it. In one labelled answer (`s044`) the model reported
+"3,751 common shares" where the filing means 3,751 **million**: the passage it saw held the
+number but not the unit. Do not rely on the scale of a figure from a table without opening
+the filing. Table-aware chunking, which carries units and column headers into each chunk, is
+planned for 0.3.
+
+**Other limits of this evidence.** The golden set was drafted by a language model and a
+language model reviewed it; no finance expert has. There is no held-out split yet. Method
+and caveats are in [docs/evaluation.md](docs/evaluation.md); how the questions were made is
+in [data/sec-10k/README.md](data/sec-10k/README.md).
 
 ## Setup
 
@@ -92,6 +125,8 @@ uv run rag ask --retriever vector "What were Apple's total net sales in fiscal 2
 uv run python -m evals                                   # retrieval metrics on qa.yaml: BM25 is free, vector and hybrid embed the questions (<$0.001)
 uv run python -m evals.compare results/a.jsonl results/b.jsonl   # intervals and paired test
 uv run python -m evals --answers                         # plus generated answers
+uv run python -m evals.judge_report run results/eval-<stamp>.jsonl   # judge them (costs tokens)
+uv run python -m evals.judge_report labels               # check the judge against the labels
 docker compose down
 ```
 
@@ -106,8 +141,9 @@ evaluating with the vector or hybrid backend, call OpenAI. Every results file st
 `metadata` line (settings, dataset hash, git commit, whether the index matches the settings),
 and the run warns when the index looks stale. With `--answers`, code also checks refusals
 and citations, records latency and the passages the model saw, and notes the prompt version
-(`src/rag/prompts/`). Without the downloaded filings, the tests that
-need them skip themselves.
+(`src/rag/prompts/`). The judge writes a `.jsonl` and a readable `.md` to `results/judge/`,
+with its reasons for each verdict; `JUDGE_MODEL` selects the model. Without the downloaded
+filings, the tests that need them skip themselves.
 
 ## Configuration
 
@@ -142,7 +178,7 @@ src/rag/         the application package
   embeddings.py    OpenAI embeddings with batching
   generate.py      prompt, OpenAI call, citation check
   cli.py           the `rag` command
-evals/           metrics, the runner and run comparison (development tooling, not shipped)
+evals/           metrics, the runner, run comparison and the judge (development tooling, not shipped)
 tests/           unit tests; contract tests that run every retriever against one spec
 tools/sec_10k/   fetch, extract, draft questions with an LLM, build and verify the golden set
 data/sec-10k/    manifest, golden Q&A set, how the questions were made, how to get the filings

@@ -72,6 +72,38 @@ What the numbers say:
 Cost: the 120-word index took 1.1M embedding tokens (about $0.025); the 250-word one cost
 $0.022.
 
-Generation: one answer run passed the code checks (all 7 unanswerable questions refused, no
-invalid citations). Answer correctness has not been measured across the set; see the labelled
-sample in [data/sec-10k/README.md](../data/sec-10k/README.md).
+Generation is measured in section 2.
+
+## 2. Answers and the judge (2026-12-21)
+
+One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),
+judged by the same model with `judge_v1` (`uv run python -m evals.judge_report run ...`).
+Cost: $0.023 for the answers, $0.015 for the judge.
+
+Two verdicts per answer. *Correct*: it conveys the expected fact. *Grounded*: the cited
+passages support every claim. Refusals are settled by code, not judged.
+
+| | Correct | Grounded |
+|---|---|---|
+| Judge's verdicts | 90/107 | 81/85 |
+
+All 7 unanswerable questions were refused. 15 answerable ones were refused, each because
+retrieval missed the evidence. There were no invalid citations.
+
+The four ungrounded rows were checked by hand, by a language model (other verdicts were not
+checked). `s023` was failed wrongly: its figure is in millions, but the unit is in an earlier
+chunk. `s043` and `s077` are flagged for the same missing unit, yet passed as correct, so the
+judge is not consistent on this case.
+
+**Judge against labels** (`evals.judge_report labels`, 39 answered rows):
+
+| Rows | Verdict | Agreement | Bad answers caught | Good answers failed |
+|---|---|---|---|---|
+| Real (22) | correct | 22/22 | 2/2 | 0/20 |
+| Real (22) | grounded | 21/22 | none to catch | 1/22 |
+| Synthetic (17) | correct | 17/17 | 13/13 | 0/4 |
+| Synthetic (17) | grounded | 17/17 | 17/17 | none to check |
+
+The labels were made by Claude, not a human, the judge prompt was written after seeing them,
+and the planted errors may be easier to spot than real ones. 15 of 15 caught is still
+compatible with a true catch rate of about 80%.

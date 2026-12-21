@@ -93,7 +93,7 @@ now accept either statement (`evidence` entries that are lists). The other quest
 been audited for second statements, so retrieval hit rates are likely understated.
 
 `labels.yaml` judges 30 answers of one run (correct, grounded, failure type) and
-`labels_synthetic.yaml` holds 17 deliberately wrong variants, for testing an answer judge.
+`labels_synthetic.yaml` holds 17 deliberately wrong variants, for testing the answer judge (`evals/judge_report.py`).
 **The labels in `labels.yaml` were made by Claude, not by a human**; see the file header and
 `labels-rubric.md`.
 
@@ -102,6 +102,10 @@ been audited for second statements, so retrieval hit rates are likely understate
 - Table rows lose their column headers in extraction (`Total net sales | 478,834 | 15 |
   416,161`). Questions whose answer depends on a header are weaker; it is the first
   chunking improvement on the list.
+- Units stated once at the top of a table ("in millions") are missing from its later chunks.
+- A fresh download does not match the SHA-256 values above: the served page ends in a script
+  tag that appears to vary between downloads. The extractor drops scripts, and the evidence
+  tests check the extracted text.
 - The generated questions copy the filing's own words, so they are easier for keyword
   search than real questions: on the hand-written set BM25 finds about half as many.
 - 107 questions bound the precision: about plus or minus 9 points at 70% (95% interval).

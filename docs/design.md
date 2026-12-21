@@ -23,10 +23,11 @@
   several headings; it is labelled by the first.
 - Evidence strings are exact text; a rewrite of the documents or extractor means re-checking
   them (`tests/test_golden_set.py` fails if one no longer sits inside a chunk).
-- Table rows lose their column headers in extraction, so some answers depend on a header the
-  retriever never sees.
+- A table's unit ("in millions") and column headers are not repeated in its later chunks, so
+  the retriever and the model can see a figure without them (answer `s044` is off by a factor
+  of a million for this reason).
 - The golden set was made by language models and not expert-reviewed. At 100 retrievable
   questions a 95% interval is about +-9 points, and there is no held-out split.
 - RRF `k=60` and the 20 candidates per retriever are untuned defaults.
-- Code checks refusals and citations, not correctness. Correctness has been labelled for only
-  30 answers of one run, by Claude; there is no LLM-as-judge yet.
+- Correctness and groundedness come from an LLM judge, checked only against labels made by
+  Claude on 39 answers, 17 of them synthetic. It is the same model that writes the answers.
