@@ -10,6 +10,7 @@ by definition: it goes to `results/archive/stale/` and displaces nothing.
 Files are only ever moved, never deleted or overwritten.
 """
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -40,16 +41,25 @@ def _move_run(jsonl: Path, target_dir: Path) -> Path:
     return target_dir / jsonl.name
 
 
-def archive_previous(results_dir: Path, new_run: Path) -> Path:
-    """Apply the retention rule after `new_run` was written. Returns where `new_run` now is."""
+def archive_previous(
+    results_dir: Path,
+    new_run: Path,
+    pattern: str = "eval-*.jsonl",
+    folder_of: Callable[[dict[str, Any]], Path] = config_folder,
+) -> Path:
+    """Apply the retention rule after `new_run` was written. Returns where `new_run` now is.
+
+    `pattern` picks which files in `results_dir` are runs, and `folder_of` names the
+    configuration of one from its metadata (the judge reports have their own).
+    """
     new = load_metadata(new_run)
     if new.get("index_matches_settings") is False:
         return _move_run(new_run, results_dir / ARCHIVE / STALE)
-    folder = config_folder(new)
-    for old in sorted(results_dir.glob("eval-*.jsonl")):
+    folder = folder_of(new)
+    for old in sorted(results_dir.glob(pattern)):
         if old == new_run:
             continue
         metadata = load_metadata(old)
-        if metadata and config_folder(metadata) == folder:  # files without metadata stay put
+        if metadata and folder_of(metadata) == folder:  # files without metadata stay put
             _move_run(old, results_dir / ARCHIVE / folder)
     return new_run

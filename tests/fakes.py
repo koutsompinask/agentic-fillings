@@ -7,6 +7,8 @@ from collections.abc import Sequence
 from types import SimpleNamespace
 from typing import Any
 
+from pydantic import BaseModel
+
 from rag.chunking import Chunk
 from rag.generate import CitedAnswer
 from rag.retrieval import SearchHit
@@ -81,12 +83,13 @@ class FakeResponsesClient:
         output_tokens: int = 20,
         usage: bool = True,
         parsed: bool = True,
+        reply: BaseModel | None = None,  # any other structured reply, e.g. a judge verdict
     ) -> None:
-        self._reply = (
-            CitedAnswer(answerable=answerable, answer=answer, citations=citations or [])
-            if parsed
-            else None
-        )
+        self._reply: BaseModel | None = None
+        if parsed:
+            self._reply = reply or CitedAnswer(
+                answerable=answerable, answer=answer, citations=citations or []
+            )
         self._usage = SimpleNamespace(input_tokens=input_tokens, output_tokens=output_tokens)
         self._has_usage = usage
         self.calls: list[dict[str, Any]] = []

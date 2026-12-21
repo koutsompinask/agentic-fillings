@@ -6,12 +6,15 @@ from rag.config import Settings
 from rag.prompts import load_prompt
 
 # A version that has produced results must not change. Editing it fails this test: add v2.
-FROZEN = {"v1": "9944abee6c346164bd09b0651caddbab1cb1b96d520fc2c9233cbc9f4fa3cda7"}
+FROZEN = {
+    ("answer", "v1"): "9944abee6c346164bd09b0651caddbab1cb1b96d520fc2c9233cbc9f4fa3cda7",
+    ("judge", "v1"): "2ce567162e64ab8aeb5f441ebe2f8e7c66c6f6257c417a7e88f8db582cb9f032",
+}
 
 
-@pytest.mark.parametrize("version", sorted(FROZEN))
-def test_published_prompt_versions_are_not_edited(version: str) -> None:
-    assert load_prompt("answer", version).sha256 == FROZEN[version]
+@pytest.mark.parametrize(("name", "version"), sorted(FROZEN))
+def test_published_prompt_versions_are_not_edited(name: str, version: str) -> None:
+    assert load_prompt(name, version).sha256 == FROZEN[name, version]
 
 
 def test_hash_is_of_the_file_content() -> None:

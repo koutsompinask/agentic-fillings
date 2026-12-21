@@ -1,8 +1,8 @@
 """Run the golden Q&A set against the live index: retrieval scores always,
 generated answers if asked. Writes results/ (gitignored) and prints a summary.
 
-Code checks refusals and citations (evals/checks.py). Correctness is reviewed by hand
-(results/*.md); there is no LLM-as-judge yet.
+Code checks refusals and citations (evals/checks.py). Correctness and groundedness are
+judged afterwards, by evals/judge_report.py.
 """
 
 import json

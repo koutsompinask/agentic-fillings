@@ -49,6 +49,8 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr | None = None  # needed only for generation
     openai_model: str = "gpt-6-luna"
     answer_prompt_version: str = Field(default="v1", pattern=r"^v\d+$")
+    judge_model: str = "gpt-6-luna"
+    judge_prompt_version: str = Field(default="v1", pattern=r"^v\d+$")
     openai_price_input: float | None = Field(default=None, ge=0)  # USD per 1M input tokens
     openai_price_output: float | None = Field(default=None, ge=0)  # USD per 1M output tokens
 
@@ -64,6 +66,15 @@ class Settings(BaseSettings):
     def _prompt_must_exist(cls, value: str) -> str:
         try:
             load_prompt("answer", value)
+        except FileNotFoundError as error:
+            raise ValueError(str(error)) from error
+        return value
+
+    @field_validator("judge_prompt_version")
+    @classmethod
+    def _judge_prompt_must_exist(cls, value: str) -> str:
+        try:
+            load_prompt("judge", value)
         except FileNotFoundError as error:
             raise ValueError(str(error)) from error
         return value

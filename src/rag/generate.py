@@ -2,11 +2,13 @@
 
 import hashlib
 import json
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from openai import OpenAI
 from pydantic import BaseModel, Field, ValidationError
 
+from rag.chunking import Chunk
 from rag.config import Settings
 from rag.prompts import load_prompt
 from rag.retrieval import SearchHit
@@ -53,11 +55,17 @@ class Answer:
         return self.text if self.answerable else REFUSAL
 
 
-def build_input(question: str, hits: list[SearchHit]) -> str:
-    passages = "\n\n".join(
-        f"[{n}] {h.chunk.doc_title} | section: {h.chunk.section or '-'}\n{h.chunk.text}"
-        for n, h in enumerate(hits, start=1)
+def format_passages(chunks: Sequence[Chunk]) -> str:
+    """Numbered passages with their document and section. The judge uses this too, so it
+    sees a passage the way the answering model did."""
+    return "\n\n".join(
+        f"[{n}] {c.doc_title} | section: {c.section or '-'}\n{c.text}"
+        for n, c in enumerate(chunks, start=1)
     )
+
+
+def build_input(question: str, hits: list[SearchHit]) -> str:
+    passages = format_passages([h.chunk for h in hits])
     return f"Context passages:\n\n{passages}\n\nQuestion: {question}"
 
 
