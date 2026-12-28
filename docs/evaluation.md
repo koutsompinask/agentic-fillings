@@ -37,7 +37,9 @@ answers from a hybrid run: two expected answers were wrong, and for six question
 statement of the same fact now counts. Before the correction the 250-word results were 59, 70
 and 78 (hybrid vs vector p=0.10). Those six were chosen *because hybrid answered them correctly
 while scoring a miss*, so the correction favours hybrid by construction: hybrid gained 6, the
-others 2. The other questions have not been audited for second statements. Do not treat the
+others 2. On 2026-12-28 all questions were audited without looking at retriever results and
+17 more facts accept a second statement (`data/sec-10k/README.md`); these figures predate that
+tune-free audit and have not been re-run. Do not treat the
 improved hybrid-vs-vector p-value (0.004) as established. Vector and hybrid at 120 words have
 not been re-run. **The analysis below was written on the figures from before the correction.**
 

@@ -8,6 +8,8 @@
   reason: kept, question reworded; column order verified from the table header or neighbouring rows
   question: What were Apple's total lease liabilities at the end of fiscal 2026?
   answer: $14,368 million
+  evidence:
+  - ["Total lease liabilities | 12,912 | 1,456 | 14,368", "Total lease liabilities | 14,368 | 13,720"]
 - index: 2
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
@@ -16,6 +18,8 @@
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
     rows
+  evidence:
+  - ["Total shareholders’ equity, ending balances | 112,093 | 73,733 | 56,950", "Total shareholders’ equity | 112,093 | 73,733"]
 - index: 4
   verdict: reject
   reason: answer depends on a column header that is not in the evidence row (year or column ambiguous)
@@ -46,6 +50,8 @@
 - index: 13
   verdict: accept
   reason: answer and evidence checked against the source text
+  evidence:
+  - ["General and administrative | 7,956 | 7,223 | 10%", "General and administrative | 7,956 | 7,223 | 7,609"]
 - index: 14
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
@@ -122,6 +128,8 @@
 - index: 36
   verdict: accept
   reason: answer and evidence checked against the source text
+  evidence:
+  - ["Vyndaqel family | $6,380 Up 16% (operationally)", "Vyndaqel family | ATTR-CM and polyneuropathy | 6,380 | 5,451 | 3,321"]
 - index: 37
   verdict: reject
   reason: duplicate of an accepted question
@@ -200,6 +208,8 @@
 - index: 58
   verdict: accept
   reason: answer and evidence checked against the source text
+  evidence:
+  - ["We are enhancing our omnichannel capabilities through a combination of stores, eCommerce websites, mobile applications and service offerings, as well as our supply chain, combined with approximately 2.1 million associates as of January 31, 2026, to better serve our customers.", "our approximately 2.1 million associates around the world"]
 - index: 59
   verdict: accept
   reason: answer and evidence checked against the source text
@@ -261,6 +271,8 @@
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
     rows
+  evidence:
+  - ["Ending balance at fair value | 1,008 | 1,076", "Digital assets | 1,008 | 1,076"]
 - index: 77
   verdict: accept
   reason: answer and evidence checked against the source text
@@ -286,6 +298,8 @@
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
     rows
+  evidence:
+  - ["Net Cash Provided by Operating Activities | 7,408 | 6,805 | 11,599", "Net cash provided by operating activities for the years ended December 31, 2025 and 2024 was $7,408 million and $6,805 million"]
 - index: 85
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
@@ -325,14 +339,20 @@
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
     rows
+  evidence:
+  - ["Net income | — | — | — | — | — | 77,670 | 77,670", "Net income | 30,425 | 59,248 | 77,670"]
 - index: 97
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
     rows
+  evidence:
+  - ["Balance as of December 31, 2024 | 10,593 | 111 | ( 7,837 ) | 120,864 | ( 34 ) | 172,866 | 285,970", "Total stockholders’ equity | 285,970 | 411,065"]
 - index: 98
   verdict: accept
   reason: answer and evidence checked against the source text; column order verified from the table header or neighbouring
     rows
+  evidence:
+  - ["Total stock-based compensation expense (1) | 24,023 | 22,011 | 19,467", "Stock-based compensation | 24,023 | 22,011 | 19,467"]
 - index: 99
   verdict: accept
   reason: answer and evidence checked against the source text
@@ -403,6 +423,8 @@
 - index: 118
   verdict: accept
   reason: answer and evidence checked against the source text
+  evidence:
+  - ["decreased Earnings from operations by $1,377 million in 2025", "Decrease/increase to Earnings/(loss) from operations | ($ 1,377 ) | ($ 6,562 ) | ($ 2,943 )"]
 - index: 119
   verdict: reject
   reason: artificial or leaky wording ('the passage', 'first figure after the date', column names)

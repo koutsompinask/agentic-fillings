@@ -1,0 +1,23 @@
+# Second statements added by the audit of the 100 retrievable questions, 2026-12-28.
+# APPLIED to review.yaml and handwritten.yaml (qa.yaml is generated from them) after review. Drafted by Claude from the filing
+# text alone; no retriever result was looked at. `fact` is the position in the question's
+# `evidence` list; `add` is a verbatim second way the filing states that same fact.
+# Repeats that are word-for-word identical to the existing evidence need no entry: the metric
+# already credits any retrieved chunk containing the string (s003, s080, s089, s090 ...).
+- {id: s002, fact: 0, add: "Total lease liabilities | 14,368 | 13,720", why: lease note table repeats the balance in a second table}
+- {id: s004, fact: 0, add: "Total shareholders’ equity | 112,093 | 73,733", why: balance sheet; the evidence is the equity statement}
+- {id: s007, fact: 0, add: "General and administrative | 7,956 | 7,223 | 7,609", why: income statement; the evidence is the MD&A summary}
+- {id: s023, fact: 0, add: "Vyndaqel family | ATTR-CM and polyneuropathy | 6,380 | 5,451 | 3,321", why: product table beside the revenue-by-product text}
+- {id: s034, fact: 0, add: "our approximately 2.1 million associates around the world", why: Human Capital section; has no date, the question asks as of January 31 2026}
+- {id: s045, fact: 0, add: "Digital assets | 1,008 | 1,076", why: balance sheet line}
+- {id: s053, fact: 0, add: "Net cash provided by operating activities for the years ended December 31, 2025 and 2024 was $7,408 million and $6,805 million", why: MD&A sentence}
+- {id: s061, fact: 0, add: "Net income | 30,425 | 59,248 | 77,670", why: income statement; the evidence is the equity statement row}
+- {id: s062, fact: 0, add: "Total stockholders’ equity | 285,970 | 411,065", why: balance sheet; the evidence is the equity statement row}
+- {id: s063, fact: 0, add: "Stock-based compensation | 24,023 | 22,011 | 19,467", why: cash flow statement line}
+- {id: s079, fact: 0, add: "Decrease/increase to Earnings/(loss) from operations | ($ 1,377 ) | ($ 6,562 ) | ($ 2,943 )", why: table under the same paragraph}
+- {id: s093, fact: 0, add: "Net sales for the Sam's Club U.S. segment increased $2.8 billion or 3.1%", why: MD&A states the growth directly, judgement call}
+- {id: s094, fact: 0, add: "Goodwill | 71,264 | 68,527", why: balance sheet gives the opening balance (68,527), judgement call}
+- {id: s095, fact: 0, add: "Earnings from operations increased by $14,988 million in 2025 compared with 2024", why: MD&A states the swing directly, judgement call}
+- {id: s096, fact: 0, add: "Net income | 133,749 | 101,832 | 88,136", why: income statement; the evidence is the MD&A summary}
+- {id: s097, fact: 0, add: "Consolidated Net sales | 574,785 | 637,959 | 716,924", why: segment table}
+- {id: s098, fact: 0, add: "Stock-based compensation | 24,023 | 22,011 | 19,467", why: cash flow statement line}

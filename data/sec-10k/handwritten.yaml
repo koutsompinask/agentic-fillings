@@ -98,21 +98,21 @@
   question: How much did Sam's Club U.S. net sales (including fuel) grow in fiscal 2026, in percent?
   answer: About 3.1% (from $90,238 million to $93,015 million).
   sources: [WALMART]
-  evidence: ["Net sales | 93,015 | 90,238 | 86,179"]
+  evidence: [["Net sales | 93,015 | 90,238 | 86,179", "Net sales for the Sam's Club U.S. segment increased $2.8 billion or 3.1%"]]
   calc: {expr: "(93015 - 90238) / 90238 * 100", value: 3.1, digits: 1}
 - id: h15
   type: reasoning
   question: By how much did Pfizer's goodwill grow in 2025, and how much of that came from additions versus currency and other effects?
   answer: It grew by $2,737 million, from $68,527 million to $71,264 million, made up of $2,163 million of additions and $574 million of currency and other effects.
   sources: [PFIZER]
-  evidence: ["Balance, beginning | 68,527 | 67,783", "Additions (b) | 2,163 | 1,022", "Impact of foreign exchange and other | 574 | ( 278 )", "Balance, ending | 71,264 | 68,527"]
+  evidence: [["Balance, beginning | 68,527 | 67,783", "Goodwill | 71,264 | 68,527"], "Additions (b) | 2,163 | 1,022", "Impact of foreign exchange and other | 574 | ( 278 )", "Balance, ending | 71,264 | 68,527"]
   calc: {expr: "71264 - 68527", value: 2737, digits: 0}
 - id: h16
   type: reasoning
   question: How large was the swing in Boeing's earnings from operations between 2024 and 2025?
   answer: $14,988 million, from a loss of $10,707 million in 2024 to a profit of $4,281 million in 2025.
   sources: [BOEING]
-  evidence: ["Earnings/(loss) from operations | $4,281 | ($10,707) | ($773)"]
+  evidence: [["Earnings/(loss) from operations | $4,281 | ($10,707) | ($773)", "Earnings from operations increased by $14,988 million in 2025 compared with 2024"]]
   calc: {expr: "4281 + 10707", value: 14988, digits: 0}
 
 # ---- two companies ----------------------------------------------------------------------------
@@ -121,21 +121,21 @@
   question: Which earned more net income in its latest fiscal year, Microsoft or Apple, and by how much?
   answer: Microsoft, by $1,574 million ($133,749 million against $132,175 million).
   sources: [MICROSOFT, APPLE]
-  evidence: ["Net income | 133,749 | 101,832 | 31%", "Net income | 132,175 | 112,010 | 93,736"]
+  evidence: [["Net income | 133,749 | 101,832 | 31%", "Net income | 133,749 | 101,832 | 88,136"], "Net income | 132,175 | 112,010 | 93,736"]
   calc: {expr: "133749 - 132175", value: 1574, digits: 0}
 - id: h18
   type: multi_doc
   question: Which had higher annual revenue in its latest fiscal year, Amazon or Walmart?
   answer: Amazon, with $716,924 million of net sales in 2025 against Walmart's $713,163 million of total revenues in fiscal 2026, a gap of $3,761 million.
   sources: [AMAZON, WALMART]
-  evidence: ["Total net sales | 574,785 | 637,959 | 716,924", "Total revenues | 713,163 | 680,985 | 648,125"]
+  evidence: [["Total net sales | 574,785 | 637,959 | 716,924", "Consolidated Net sales | 574,785 | 637,959 | 716,924"], "Total revenues | 713,163 | 680,985 | 648,125"]
   calc: {expr: "716924 - 713163", value: 3761, digits: 0}
 - id: h19
   type: multi_doc
   question: Which spent more on stock-based compensation in its latest year, Amazon or Microsoft?
   answer: Amazon, with $19,467 million in 2025 against Microsoft's $12,405 million in fiscal 2026, $7,062 million more.
   sources: [AMAZON, MICROSOFT]
-  evidence: ["Total stock-based compensation expense (1) | 24,023 | 22,011 | 19,467", "Stock-based compensation expense | 12,405 | 11,974 | 10,734"]
+  evidence: [["Total stock-based compensation expense (1) | 24,023 | 22,011 | 19,467", "Stock-based compensation | 24,023 | 22,011 | 19,467"], "Stock-based compensation expense | 12,405 | 11,974 | 10,734"]
   calc: {expr: "19467 - 12405", value: 7062, digits: 0}
 - id: h20
   type: multi_doc

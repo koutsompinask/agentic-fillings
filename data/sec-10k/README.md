@@ -92,6 +92,14 @@ programme-only figure given as a company total), and six facts that the filings 
 now accept either statement (`evidence` entries that are lists). The other questions have not
 been audited for second statements, so retrieval hit rates are likely understated.
 
+On 2026-12-28 all 100 retrievable questions were audited for second statements, from the
+filing text alone with no retriever result in view (`audit-2026-12-28.yaml`): 17 more facts now
+accept a second, differently worded statement. Word-for-word repeats need no entry, since any
+retrieved chunk containing the string counts. A paraphrased repeat of a text answer can still
+be missing (the search only finds sentences sharing at least half their words), and nobody
+with finance expertise has reviewed it. Results measured before this date used the smaller set
+and are not comparable with new runs.
+
 `labels.yaml` judges 30 answers of one run (correct, grounded, failure type) and
 `labels_synthetic.yaml` holds 17 deliberately wrong variants, for testing the answer judge (`evals/judge_report.py`).
 **The labels in `labels.yaml` were made by Claude, not by a human**; see the file header and
