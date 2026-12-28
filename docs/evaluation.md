@@ -28,9 +28,9 @@ hit as defined above (every evidence string inside the 5 retrieved chunks). 250-
 
 | | 250-word chunks | 120-word chunks |
 |---|---|---|
-| **BM25** | 61/100 (51-70%), MRR 0.49 | 54/100 (44-63%), MRR 0.41 |
-| **Vector** | 72/100 (63-80%), MRR 0.57 | 57/100, MRR 0.43 (old golden set) |
-| **Hybrid** (RRF) | **84/100 (76-90%), MRR 0.63** | 59/100, MRR 0.48 (old golden set) |
+| **BM25** | 64/100 (54-73%), MRR 0.52 | 54/100 (44-63%), MRR 0.41 |
+| **Vector** | 73/100 (64-81%), MRR 0.61 | 57/100, MRR 0.43 (old golden set) |
+| **Hybrid** (RRF) | **84/100 (76-90%), MRR 0.65** | 59/100, MRR 0.48 (old golden set) |
 
 **Read these numbers with care.** The golden set was corrected on 2026-12-18 after labelling
 answers from a hybrid run: two expected answers were wrong, and for six questions a second
@@ -38,10 +38,12 @@ statement of the same fact now counts. Before the correction the 250-word result
 and 78 (hybrid vs vector p=0.10). Those six were chosen *because hybrid answered them correctly
 while scoring a miss*, so the correction favours hybrid by construction: hybrid gained 6, the
 others 2. On 2026-12-28 all questions were audited without looking at retriever results and
-17 more facts accept a second statement (`data/sec-10k/README.md`); these figures predate that
-tune-free audit and have not been re-run. Do not treat the
-improved hybrid-vs-vector p-value (0.004) as established. Vector and hybrid at 120 words have
-not been re-run. **The analysis below was written on the figures from before the correction.**
+17 more facts accept a second statement (`data/sec-10k/README.md`). The 250-word figures in the
+table were re-measured after that audit (before it: 61, 72 and 84). The audit was done without
+looking at retriever results, so it does not favour any retriever; the six facts from 2026-12-18
+still do, so the hybrid-vs-vector gap (p=0.007) needs a held-out check. Vector and hybrid at
+120 words have not been re-run. **The analysis below was written on the earlier figures; where
+it quotes counts, the 250-word ones are before the audit.**
 
 Document-level hit (did any retrieved chunk come from the right filing) is 96-100% in every
 cell: finding the right company is solved; finding the right passage inside it is the work.
@@ -49,8 +51,8 @@ cell: finding the right company is solved; finding the right passage inside it i
 What the numbers say:
 
 - **At 250 words, hybrid > vector > BM25.** Hybrid vs BM25 is clear (hybrid alone hit 20
-  questions, BM25 alone 1, p<0.001). Vector vs BM25 (21 vs 10, p=0.07) and hybrid vs vector
-  (13 vs 5, p=0.10) point the same way but are not proven at n=100.
+  questions, BM25 alone 1, p<0.001). Vector vs BM25 (19 vs 10, p=0.14) is not proven at n=100; hybrid vs vector
+  (13 vs 2, p=0.007) is clearer.
 - **Smaller chunks hurt.** Every retriever loses
   points at 120 words; the loss is significant for vector (22 vs 9, p=0.03) and hybrid
   (23 vs 4, p<0.001), not for BM25 (14 vs 8, p=0.29). Table rows are the casualty: vector
@@ -61,8 +63,8 @@ What the numbers say:
   chunks. Do not read this as "250 is optimal": 400 words was not tried.
 - **At 120 words the three retrievers are indistinguishable** (all p>0.2): the ranking
   between retrievers depends on the chunk size.
-- **Generated questions are easier than everyday ones.** Hybrid at 250 words finds 66 of
-  79 generated questions (84%) and 12 of 21 hand-written ones (57%). The drafting model
+- **Generated questions are easier than everyday ones.** Hybrid at 250 words finds 69 of
+  79 generated questions (87%) and 15 of 21 hand-written ones (71%); BM25 finds 54 (68%) and 10 (48%). The drafting model
   copies the filing's wording, which favours keyword search.
 - **Multi-document questions fail by construction.** `multi_doc` is 0-1 of 5 everywhere:
   the metric needs 2-4 evidence strings from two filings all inside 5 chunks. Treat this as

@@ -70,16 +70,17 @@ chunks. 95% confidence intervals in brackets.
 
 | Retriever | 250-word chunks | 120-word chunks |
 |---|---|---|
-| BM25 | 61% (51-70), MRR 0.49 | 54% (44-63), MRR 0.41 |
-| Vector (`text-embedding-3-small`) | 72% (63-80), MRR 0.57 | 57%, MRR 0.43 * |
-| Hybrid (reciprocal rank fusion) | **84% (76-90), MRR 0.63** | 59%, MRR 0.48 * |
+| BM25 | 64% (54-73), MRR 0.52 | 54% (44-63), MRR 0.41 |
+| Vector (`text-embedding-3-small`) | 73% (64-81), MRR 0.61 | 57%, MRR 0.43 * |
+| Hybrid (reciprocal rank fusion) | **84% (76-90), MRR 0.65** | 59%, MRR 0.48 * |
 
-\* measured before the golden-set correction of 2026-12-18 and not re-run. That correction was
-prompted by a hybrid run and favours hybrid; see [docs/evaluation.md](docs/evaluation.md).
+250-word figures measured 2026-12-28 on the audited golden set. \* 120-word vector and hybrid
+were measured before the golden-set corrections of 2026-12-18 and 2026-12-28 and not re-run;
+see [docs/evaluation.md](docs/evaluation.md).
 
-- With 250-word chunks hybrid beats BM25 clearly (p<0.001). Its margin over vector is
-  suggestive, not proven (p=0.10 before the correction; the lower value after it is
-  biased). Finding the right filing is solved (96-100%); finding the right passage inside it is
+- With 250-word chunks hybrid beats BM25 clearly (p<0.001) and vector (13 vs 2, p=0.007).
+  Part of the vector gap may come from six facts corrected on 2026-12-18 because hybrid
+  answered them; a held-out split is needed to settle it. Finding the right filing is solved (96-100%); finding the right passage inside it is
   not.
 - Smaller chunks made things **worse**, mainly for table questions. The gap is partly
   confounded (half the text in the top 5, three questions that cannot fit in a small
