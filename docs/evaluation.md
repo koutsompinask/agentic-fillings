@@ -82,20 +82,26 @@ Generation is measured in section 2.
 
 Measured before any v0.3.0 change, 250-word chunks, top 5, with
 `uv run python -m evals --split development|held_out` (split rules: `evals/split.py`). Tune on
-development; use held-out only to decide whether a finished change stays.
+development; use held-out only to decide whether a finished change stays. The golden set grew
+from 100 to 279 retrievable questions the same day (187 hand-written, see
+`data/sec-10k/README.md`), so these figures replace the first baseline below.
 
-| | Development (69) | Held-out (31) |
+| | Development (192) | Held-out (87) |
 |---|---|---|
-| **BM25** | 47/69 (56-78%), MRR 0.54 | 17/31 (38-71%), MRR 0.46 |
-| **Vector** | 51/69 (62-83%), MRR 0.65 | 22/31 (53-84%), MRR 0.52 |
-| **Hybrid** | **59/69 (75-92%), MRR 0.68** | **25/31 (64-91%), MRR 0.58** |
+| **BM25** | 114/192 = 59% (52-66), MRR 0.45 | 49/87 = 56% (46-66), MRR 0.46 |
+| **Vector** | 121/192 = 63% (56-70), MRR 0.52 | 60/87 = 69% (59-78), MRR 0.54 |
+| **Hybrid** | **142/192 = 74% (67-80), MRR 0.57** | **65/87 = 75% (65-83), MRR 0.57** |
 
-Paired tests, only-first vs only-second: hybrid vs BM25 12 vs 0 on development (p<0.001) and
-9 vs 1 on held-out (p=0.021); hybrid vs vector 10 vs 2 (p=0.039) and 3 vs 0 (p=0.25); vector vs
-BM25 12 vs 8 (p=0.50) and 7 vs 2 (p=0.18). The ordering is the same on both parts. The
-held-out part is too small to separate vector from hybrid, and `multi_doc` and `reasoning` have
-only 2 held-out questions each, so it can catch large regressions only. Table questions show
-the largest gap (BM25 14 of 29 against 26-27 of 29), `multi_doc` is 0-1 of 5 everywhere.
+Paired tests, only-first vs only-second: hybrid vs BM25 31 vs 3 on development (p<0.001) and
+18 vs 2 on held-out (p<0.001); hybrid vs vector 26 vs 5 (p<0.001) and 6 vs 1 (p=0.125); vector
+vs BM25 30 vs 23 (p=0.41) and 16 vs 5 (p=0.027). Hybrid is first and BM25 last on both parts;
+whether vector beats BM25 differs between them, so that gap is not established. Hit@5 by type
+(development / held-out): lookup hybrid 103/129 and 45/57, table hybrid 23/32 and 15/17,
+reasoning 14/19 and 5/8, `multi_doc` 2/12 and 0/5. Everyday-wording prose questions are harder
+than the first 100 (hybrid 84% fell to 74-75%), and `multi_doc` fails everywhere.
+
+First baseline (100 questions, 69 development / 31 held-out): BM25 68% / 55%, vector 74% / 71%,
+hybrid 86% / 81%.
 
 ## 2. Answers and the judge (2026-12-21)
 

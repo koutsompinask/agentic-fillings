@@ -109,6 +109,26 @@ The labels cite chunk ids, which mean other text once the chunker changes. `labe
 saves the text of every cited chunk as it was labelled; the judge reads it from there
 (`uv run python -m evals.label_passages` regenerates it, only when the labels change).
 
+## Batches 2-6 (2026-12-28, draft)
+
+187 more hand-written questions (`h29`-`h215`, ids `s108`-`s294`), all on the existing ten
+filings, so the corpus and every earlier measurement stay comparable:
+
+- 30 everyday-wording questions built mostly on table rows (batch 2);
+- 120 prose questions from risk factors, MD&A and notes, 12 per company, written from
+  sentences sampled evenly through each filing (no retriever result was looked at);
+- 10 more table questions, 12 `reasoning` questions that need arithmetic over one or two
+  passages, 7 `multi_doc` questions, and 8 unanswerable questions, most with a distractor in the
+  text (the search for one found that ExxonMobil does state its retail fuel site count, so that
+  became an answerable table question instead).
+
+The build checks every evidence string verbatim and inside one chunk, recomputes every `calc`,
+and no evidence string occurs in another company's filing. Each figure's year column was read from
+the table header. Not yet reviewed by a human. The retrieval figures in the main README and
+`docs/evaluation.md` were measured on the first 100 retrievable questions; the set now has 279,
+and `split.yaml` gained 187 assignments by the same hash rule, so every baseline must be
+re-measured before it is compared.
+
 ## Development / held-out split
 
 `split.yaml` assigns every question to `development` (74, to look at failures and tune on) or

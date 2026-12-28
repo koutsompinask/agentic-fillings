@@ -181,3 +181,1667 @@
   type: unanswerable
   question: How many vehicles does Tesla plan to deliver in 2030?
   answer: Not stated. The year 2030 appears only in debt maturity tables. (Distractor.)
+
+# ---- batch 2 (2026-12-28): everyday wording, more companies per fact, more reasoning and multi_doc ----
+- id: h29
+  type: lookup
+  question: How many people does Apple employ?
+  answer: Approximately 167,000 full-time equivalent employees as of September 26, 2026.
+  sources:
+  - APPLE
+  evidence:
+  - approximately 167,000 full-time equivalent employees
+- id: h30
+  type: lookup
+  question: How many staff does Microsoft have worldwide?
+  answer: Approximately 223,000 people on a full-time basis as of June 30, 2026.
+  sources:
+  - MICROSOFT
+  evidence:
+  - we employed approximately 223,000 people on a full-time basis
+- id: h31
+  type: lookup
+  question: How many people work at JPMorgan?
+  answer: 318,512 employees globally as of December 31, 2025.
+  sources:
+  - JPMORGAN
+  evidence:
+  - JPMorganChase had 318,512 employees globally
+- id: h32
+  type: lookup
+  question: How many people work for Amazon?
+  answer: Approximately 1,576,000 full-time and part-time employees as of December 31, 2025.
+  sources:
+  - AMAZON
+  evidence:
+  - we employed approximately 1,576,000 full-time and part-time employees
+- id: h33
+  type: lookup
+  question: How big is Boeing's workforce?
+  answer: Approximately 182,000 people as of December 31, 2025.
+  sources:
+  - BOEING
+  evidence:
+  - Boeing’s total workforce was approximately 182,000
+- id: h34
+  type: table
+  question: How much did Apple sell of the iPhone in its latest fiscal year?
+  answer: $254,098 million.
+  sources:
+  - APPLE
+  evidence:
+  - iPhone | 254,098 | 21 | 209,586 | 4 | 201,183
+- id: h35
+  type: table
+  question: How much did Apple sell in China in its latest fiscal year?
+  answer: $82,378 million (Greater China net sales).
+  sources:
+  - APPLE
+  evidence:
+  - Greater China | 82,378 | 28 | 64,377 | (4) | 66,952
+- id: h36
+  type: lookup
+  question: How much money did Microsoft's cloud business bring in during fiscal 2026?
+  answer: $214.4 billion of Microsoft Cloud revenue, up 27%.
+  sources:
+  - MICROSOFT
+  evidence:
+  - Microsoft Cloud revenue increased 27% to $214.4 billion.
+- id: h37
+  type: table
+  question: How much revenue did Amazon's cloud computing arm bring in during 2025?
+  answer: $128,725 million (AWS net sales).
+  sources:
+  - AMAZON
+  evidence:
+  - AWS | 90,757 | 107,556 | 128,725
+- id: h38
+  type: table
+  question: How much did Amazon spend on buying equipment and buildings in 2025?
+  answer: $131,819 million (purchases of property and equipment).
+  sources:
+  - AMAZON
+  evidence:
+  - Purchases of property and equipment | ( 52,729 ) | ( 82,999 ) | ( 131,819 )
+- id: h39
+  type: table
+  question: How many barrels of oil and gas a day did ExxonMobil produce in 2025?
+  answer: 4,736 thousand oil-equivalent barrels per day.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Oil-equivalent production | 4,736 | 4,333 | 3,738
+- id: h40
+  type: table
+  question: How much cash did ExxonMobil's operations generate in 2025?
+  answer: $51,970 million (net cash provided by operating activities).
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Net cash provided by operating activities | 51,970 | 55,022 | 55,369
+- id: h41
+  type: table
+  question: How much did Pfizer spend on research and development in 2025?
+  answer: $10,437 million.
+  sources:
+  - PFIZER
+  evidence:
+  - Research and development expenses | 10,437 | 10,822 | 10,679
+- id: h42
+  type: lookup
+  question: How much did Pfizer's COVID vaccine bring in during 2025?
+  answer: $4,367 million of Comirnaty revenue, down 20% operationally.
+  sources:
+  - PFIZER
+  evidence:
+  - Comirnaty | $4,367 Down 20% (operationally)
+- id: h43
+  type: table
+  question: How many stores does Walmart operate around the world?
+  answer: 10,955 retail units as of January 31, 2026.
+  sources:
+  - WALMART
+  evidence:
+  - Total retail units | 5,678 | 5,277 | 10,955
+- id: h44
+  type: table
+  question: How big is Boeing's order backlog?
+  answer: $682,207 million in total backlog at December 31, 2025.
+  sources:
+  - BOEING
+  evidence:
+  - Total Backlog | $682,207 | $521,336
+- id: h45
+  type: table
+  question: How much did Coca-Cola pay out to its shareholders in 2025?
+  answer: $8,779 million of dividends.
+  sources:
+  - COCACOLA
+  evidence:
+  - Dividends | ( 8,779 ) | ( 8,359 ) | ( 7,952 )
+- id: h46
+  type: reasoning
+  question: How many more dollars of iPhones did Apple sell in fiscal 2026 than a year earlier?
+  answer: $44,512 million more ($254,098 million against $209,586 million).
+  sources:
+  - APPLE
+  evidence:
+  - iPhone | 254,098 | 21 | 209,586 | 4 | 201,183
+  calc:
+    expr: 254098 - 209586
+    value: 44512
+    digits: 0
+- id: h47
+  type: reasoning
+  question: By what percentage did Tesla's revenue change in 2025?
+  answer: About -2.9% (from $97,690 million to $94,827 million), a decline.
+  sources:
+  - TESLA
+  evidence:
+  - Total revenues | 94,827 | 97,690 | 96,773
+  calc:
+    expr: (94827 - 97690) / 97690 * 100
+    value: -2.9
+    digits: 1
+- id: h48
+  type: reasoning
+  question: What share of Amazon's sales came from its cloud business in 2025?
+  answer: About 18.0% ($128,725 million of $716,924 million).
+  sources:
+  - AMAZON
+  evidence:
+  - AWS | 90,757 | 107,556 | 128,725
+  - Consolidated | 574,785 | 637,959 | 716,924
+  calc:
+    expr: 128725 / 716924 * 100
+    value: 18.0
+    digits: 1
+- id: h49
+  type: reasoning
+  question: What portion of Walmart's stores are in the United States?
+  answer: About 42.1% (4,611 of 10,955 retail units).
+  sources:
+  - WALMART
+  evidence:
+  - Walmart U.S. retail units | 3,728 | 883 | 4,611
+  - Total retail units | 5,678 | 5,277 | 10,955
+  calc:
+    expr: 4611 / 10955 * 100
+    value: 42.1
+    digits: 1
+- id: h50
+  type: reasoning
+  question: By what percentage did ExxonMobil's oil and gas production grow in 2025?
+  answer: About 9.3% (from 4,333 to 4,736 thousand oil-equivalent barrels per day).
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Oil-equivalent production | 4,736 | 4,333 | 3,738
+  calc:
+    expr: (4736 - 4333) / 4333 * 100
+    value: 9.3
+    digits: 1
+- id: h51
+  type: reasoning
+  question: How fast did JPMorgan Chase's balance sheet grow in 2025?
+  answer: About 10.5% (total assets from $4,002,814 million to $4,424,900 million).
+  sources:
+  - JPMORGAN
+  evidence:
+  - Total assets | 4,424,900 | 4,002,814 | 3,875,393
+  calc:
+    expr: (4424900 - 4002814) / 4002814 * 100
+    value: 10.5
+    digits: 1
+- id: h52
+  type: reasoning
+  question: By how much did Amazon increase its spending on equipment and buildings from 2024 to 2025?
+  answer: $48,820 million more ($131,819 million against $82,999 million).
+  sources:
+  - AMAZON
+  evidence:
+  - Purchases of property and equipment | ( 52,729 ) | ( 82,999 ) | ( 131,819 )
+  calc:
+    expr: 131819 - 82999
+    value: 48820
+    digits: 0
+- id: h53
+  type: reasoning
+  question: By what percentage did Boeing's order backlog grow during 2025?
+  answer: About 30.9% (from $521,336 million to $682,207 million).
+  sources:
+  - BOEING
+  evidence:
+  - Total Backlog | $682,207 | $521,336
+  calc:
+    expr: (682207 - 521336) / 521336 * 100
+    value: 30.9
+    digits: 1
+- id: h54
+  type: multi_doc
+  question: Which employs more people, Apple or Microsoft, and by how many?
+  answer: Microsoft, by about 56,000 (223,000 full-time employees against Apple's 167,000 full-time equivalents).
+  sources:
+  - MICROSOFT
+  - APPLE
+  evidence:
+  - we employed approximately 223,000 people on a full-time basis
+  - approximately 167,000 full-time equivalent employees
+  calc:
+    expr: 223000 - 167000
+    value: 56000
+    digits: 0
+- id: h55
+  type: multi_doc
+  question: Which has more employees, Amazon or JPMorgan Chase, and by how many?
+  answer: Amazon, by about 1,257,488 (1,576,000 against 318,512).
+  sources:
+  - AMAZON
+  - JPMORGAN
+  evidence:
+  - we employed approximately 1,576,000 full-time and part-time employees
+  - JPMorganChase had 318,512 employees globally
+  calc:
+    expr: 1576000 - 318512
+    value: 1257488
+    digits: 0
+- id: h56
+  type: multi_doc
+  question: Whose operations generated more cash in 2025, ExxonMobil or Coca-Cola, and by how much?
+  answer: ExxonMobil, by $44,562 million ($51,970 million against $7,408 million).
+  sources:
+  - EXXONMOBIL
+  - COCACOLA
+  evidence:
+  - Net cash provided by operating activities | 51,970 | 55,022 | 55,369
+  - Net Cash Provided by Operating Activities | 7,408 | 6,805 | 11,599
+  calc:
+    expr: 51970 - 7408
+    value: 44562
+    digits: 0
+- id: h57
+  type: multi_doc
+  question: Which spent more on research and development in its latest year, Pfizer or Microsoft, and by how much?
+  answer: Microsoft, by $25,125 million ($35,562 million against $10,437 million).
+  sources:
+  - MICROSOFT
+  - PFIZER
+  evidence:
+  - Research and development | 35,562 | 32,488 | 29,510
+  - Research and development expenses | 10,437 | 10,822 | 10,679
+  calc:
+    expr: 35562 - 10437
+    value: 25125
+    digits: 0
+- id: h58
+  type: multi_doc
+  question: Whose revenue grew faster in its latest year, Apple or Tesla?
+  answer: Apple, up about 15.1% against a decline of about 2.9% for Tesla.
+  sources:
+  - APPLE
+  - TESLA
+  evidence:
+  - Total net sales | 478,834 | 15 | 416,161 | 6 | 391,035
+  - Total revenues | 94,827 | 97,690 | 96,773
+  calc:
+    expr: (478834 - 416161) / 416161 * 100
+    value: 15.1
+    digits: 1
+
+# ---- batches 3-6 (2026-12-28): prose, notes and risk text in everyday wording; more reasoning, multi_doc and unanswerable ----
+- id: h59
+  type: lookup
+  question: How much was Apple fined by the European Commission in April 2025?
+  answer: €500 million, in the Article 5(4) Digital Markets Act investigation.
+  sources:
+  - APPLE
+  evidence:
+  - the Commission fined the Company €500 million in the Article 5(4) Investigation
+- id: h60
+  type: lookup
+  question: What is the biggest penalty the EU could impose on Apple if it finds a violation in the Article 6(4) investigation?
+  answer: Fines of up to 10% of Apple's annual worldwide net sales.
+  sources:
+  - APPLE
+  evidence:
+  - may impose fines up to 10% of the Company’s annual worldwide net sales
+- id: h61
+  type: lookup
+  question: What average price per share did Apple pay in its May 2026 accelerated share repurchases?
+  answer: $305.29 per share, for 33 million shares delivered.
+  sources:
+  - APPLE
+  evidence:
+  - 33 million shares were delivered under the ASRs at an average repurchase price of $305.29 per share
+- id: h62
+  type: lookup
+  question: How big is the share buyback programme Apple announced in April 2026?
+  answer: Up to $100 billion.
+  sources:
+  - APPLE
+  evidence:
+  - announced a new share repurchase program of up to $100 billion
+- id: h63
+  type: lookup
+  question: How much did Apple raise its quarterly dividend per share in 2026?
+  answer: From $0.26 to $0.27 per share, beginning in May 2026.
+  sources:
+  - APPLE
+  evidence:
+  - raised its quarterly dividend from $0.26 to $0.27 per share beginning in May 2026
+- id: h64
+  type: lookup
+  question: How much room was left in Apple's May 2025 buyback programme at the end of fiscal 2026?
+  answer: $14.0 billion.
+  sources:
+  - APPLE
+  evidence:
+  - remaining availability under the May 2025 program was $14.0 billion
+- id: h65
+  type: lookup
+  question: How much interest will Apple owe in the future on its notes?
+  answer: $34.4 billion in future interest payments, $2.4 billion of it within 12 months.
+  sources:
+  - APPLE
+  evidence:
+  - Future interest payments associated with the Notes total $34.4 billion, with $2.4 billion payable within 12 months
+- id: h66
+  type: lookup
+  question: How much short-term commercial paper did Apple have outstanding at the end of fiscal 2026?
+  answer: $2.0 billion, payable within 12 months.
+  sources:
+  - APPLE
+  evidence:
+  - the Company had $2.0 billion of commercial paper outstanding, which was payable within 12 months
+- id: h67
+  type: lookup
+  question: What is the most Apple estimates it could lose in a single day from market-rate swings, at 95% confidence?
+  answer: A maximum one-day loss in fair value of $560 million as of September 26, 2026 ($590 million a year earlier).
+  sources:
+  - APPLE
+  evidence:
+  - a maximum one-day loss in fair value of $560 million and $590 million as of September 26, 2026 and September 27, 2025,
+    respectively
+- id: h68
+  type: lookup
+  question: What share of Apple's trade receivables was owed by cellular network carriers at the end of fiscal 2026?
+  answer: 33% (34% a year earlier).
+  sources:
+  - APPLE
+  evidence:
+  - third-party cellular network carriers accounted for 33% and 34% of total trade receivables as of September 26, 2026 and
+    September 27, 2025, respectively
+- id: h69
+  type: lookup
+  question: How did the renminbi's exchange rate affect Apple's sales in China in fiscal 2026?
+  answer: The strength of the renminbi against the U.S. dollar had a favorable year-over-year impact on Greater China net
+    sales.
+  sources:
+  - APPLE
+  evidence:
+  - The strength in the renminbi relative to the U.S. dollar had a favorable year-over-year impact on Greater China net sales
+    during 2026
+- id: h70
+  type: lookup
+  question: When will Apple start applying the new ASU 2024-03 accounting rule?
+  answer: In its fourth quarter of 2028, using a prospective transition method.
+  sources:
+  - APPLE
+  evidence:
+  - The Company will adopt ASU 2024-03 in its fourth quarter of 2028 using a prospective transition method
+- id: h71
+  type: lookup
+  question: How many Microsoft employees work in product research and development?
+  answer: 77,000 of its employees.
+  sources:
+  - MICROSOFT
+  evidence:
+  - 77,000 were in product research and development
+- id: h72
+  type: lookup
+  question: How much office space does Microsoft have in King County, Washington?
+  answer: Approximately 14 million square feet.
+  sources:
+  - MICROSOFT
+  evidence:
+  - approximately 14 million square feet of space located in King County, Washington
+- id: h73
+  type: lookup
+  question: When did Microsoft's partnership with OpenAI begin?
+  answer: It was originally established in 2019.
+  sources:
+  - MICROSOFT
+  evidence:
+  - long-term strategic partnership with OpenAI which was originally established in 2019
+- id: h74
+  type: lookup
+  question: How much did losses on OpenAI investments reduce Microsoft's net income in fiscal 2025?
+  answer: By $3.6 billion (and diluted EPS by $0.49).
+  sources:
+  - MICROSOFT
+  evidence:
+  - net losses from investments in OpenAI, which resulted in a decrease in net income and diluted EPS of $3.6 billion and
+    $0.49, respectively
+- id: h75
+  type: lookup
+  question: How much did Microsoft's Xbox revenue fall in fiscal 2026?
+  answer: $1.7 billion, or 7%.
+  sources:
+  - MICROSOFT
+  evidence:
+  - XBOX revenue decreased $1.7 billion or 7%
+- id: h76
+  type: lookup
+  question: How much extra tax is the IRS asking Microsoft to pay in its dispute over tax years 2004 to 2013?
+  answer: An additional $28.9 billion plus penalties and interest.
+  sources:
+  - MICROSOFT
+  evidence:
+  - the IRS is seeking an additional tax payment of $28.9 billion plus penalties and interest
+- id: h77
+  type: lookup
+  question: How much cash did Microsoft's operations generate in fiscal 2026, and how much was that up?
+  answer: $182.9 billion, an increase of $46.8 billion.
+  sources:
+  - MICROSOFT
+  evidence:
+  - Cash from operations increased $46.8 billion to $182.9 billion for fiscal year 2026
+- id: h78
+  type: lookup
+  question: What credit rating does Microsoft hold on its long-term unsecured debt?
+  answer: AAA.
+  sources:
+  - MICROSOFT
+  evidence:
+  - our long-term unsecured debt rating was AAA
+- id: h79
+  type: lookup
+  question: What was the fair value of Microsoft's long-term debt at the end of fiscal 2026?
+  answer: $36.5 billion (against $40.4 billion a year earlier).
+  sources:
+  - MICROSOFT
+  evidence:
+  - the estimated fair value of long-term debt, including the current portion, was $36.5 billion and $40.4 billion, respectively
+- id: h80
+  type: lookup
+  question: How large were Microsoft's unrecognized tax benefits at the end of fiscal 2026?
+  answer: $25.8 billion in gross unrecognized tax benefits.
+  sources:
+  - MICROSOFT
+  evidence:
+  - Gross unrecognized tax benefits related to uncertain tax positions as of June 30, 2026, 2025, and 2024, were $25.8 billion,
+    $24.7 billion, and $22.8 billion, respectively
+- id: h81
+  type: lookup
+  question: What was the average grant-date fair value of Microsoft's stock awards in fiscal 2026?
+  answer: $471.00 per award.
+  sources:
+  - MICROSOFT
+  evidence:
+  - The weighted average grant-date fair value of stock awards granted was $471.00, $413.90, and $339.46 for fiscal years
+    2026, 2025, and 2024, respectively
+- id: h82
+  type: lookup
+  question: How many shares does Microsoft have left to award under its stock plans?
+  answer: 292 million shares authorized for future grant.
+  sources:
+  - MICROSOFT
+  evidence:
+  - an aggregate of 292 million shares were authorized for future grant under our stock plans
+- id: h83
+  type: lookup
+  question: In how many U.S. states does JPMorgan Chase's main bank have branches?
+  answer: 48 states and Washington, D.C.
+  sources:
+  - JPMORGAN
+  evidence:
+  - with U.S. branches in 48 states and Washington, D.C.
+- id: h84
+  type: lookup
+  question: In how many countries does JPMorganChase have employees, and what share of them are in the U.S.?
+  answer: 66 countries, with 58% of employees in the U.S.
+  sources:
+  - JPMORGAN
+  evidence:
+  - employees are located in 66 countries, with 58% of the Firm’s employees located in the U.S.
+- id: h85
+  type: lookup
+  question: What deal did JPMorgan Chase agree to in December 2025 involving Apple, and when is it expected to close?
+  answer: A forward purchase commitment to acquire the Apple credit card portfolio, expected to close in approximately 24
+    months.
+  sources:
+  - JPMORGAN
+  evidence:
+  - entered into a forward purchase commitment on December 30, 2025 to acquire the Apple credit card portfolio, with an expected
+    closing in approximately 24 months
+- id: h86
+  type: lookup
+  question: How much did JPMorgan Chase pay in preferred stock dividends in 2025?
+  answer: $1.1 billion (against $1.3 billion in 2024).
+  sources:
+  - JPMORGAN
+  evidence:
+  - Preferred stock dividends were $1.1 billion, $1.3 billion, and $1.5 billion for the years ended December 31, 2025, 2024,
+    and 2023, respectively
+- id: h87
+  type: lookup
+  question: How much did JPMorgan Chase's criticized loan exposure fall in 2025?
+  answer: By $714 million, from $12.4 billion to $11.7 billion.
+  sources:
+  - JPMORGAN
+  evidence:
+  - Criticized exposure decreased by $714 million from $12.4 billion at December 31, 2024 to $11.7 billion at December 31,
+    2025
+- id: h88
+  type: lookup
+  question: How much of JPMorgan Chase's long-term debt and structured notes is guaranteed?
+  answer: $47.6 billion at December 31, 2025 ($41.2 billion a year earlier).
+  sources:
+  - JPMORGAN
+  evidence:
+  - The amount of such guaranteed long-term debt and structured notes was $47.6 billion and $41.2 billion at December 31,
+    2025 and 2024, respectively
+- id: h89
+  type: lookup
+  question: How much income tax did JPMorgan Chase actually pay in cash in 2025?
+  answer: $5.3 billion, net of refunds.
+  sources:
+  - JPMORGAN
+  evidence:
+  - Cash paid for income taxes, net of refunds, was $5.3 billion, $11.7 billion, and $9.9 billion for the years ended December
+    31, 2025, 2024 and 2023, respectively
+- id: h90
+  type: lookup
+  question: What share of credit losses does JPMorgan Chase's loss-sharing agreement on certain acquired loans cover?
+  answer: 80% of credit losses, over 5 years with a subsequent 3-year recovery period.
+  sources:
+  - JPMORGAN
+  evidence:
+  - The CSLA covers 80% of credit losses, on a pari passu basis, over 5 years with a subsequent 3-year recovery period
+- id: h91
+  type: lookup
+  question: When does the U.K. regulator plan to introduce the final Basel III rules?
+  answer: It intends to delay implementation until January 1, 2027, with a three-year transitional period for certain aspects.
+  sources:
+  - JPMORGAN
+  evidence:
+  - intends to delay the U.K.’s implementation of the final Basel III standards until January 1, 2027, with a three-year transitional
+    period for certain aspects
+- id: h92
+  type: lookup
+  question: What proportion of JPMorgan Chase's revolving home equity loans are first-lien?
+  answer: Approximately 37% of the total revolving loans are senior lien loans.
+  sources:
+  - JPMORGAN
+  evidence:
+  - Approximately 37% of the total revolving loans are senior lien loans
+- id: h93
+  type: lookup
+  question: How big is the Russian court claim against JPMorgan Chase whose enforcement was stayed pending appeal?
+  answer: One claim for $439 million.
+  sources:
+  - JPMORGAN
+  evidence:
+  - one claim for $439 million, for which the courts have stayed the enforcement of the judgment against the Firm's unprotected
+    assets in Russia pending the outcome of an appeal
+- id: h94
+  type: lookup
+  question: What value of U.S. state and municipal obligations did JPMorgan Chase transfer, and what loss did it book?
+  answer: Obligations with a carrying value of $7.1 billion, recognising $38 million of net pre-tax unrealized losses in AOCI.
+  sources:
+  - JPMORGAN
+  evidence:
+  - The Firm transferred obligations of U.S. states and municipalities with a carrying value of $7.1 billion resulting in
+    the recognition of $38 million net pre-tax unrealized losses in AOCI
+- id: h95
+  type: lookup
+  question: How many operating segments does Pfizer manage its commercial operations through, and what are they?
+  answer: 'Three: Biopharma, PC1 and Pfizer Ignite.'
+  sources:
+  - PFIZER
+  evidence:
+  - 'three operating segments, each led by a single manager: Biopharma, PC1 and Pfizer Ignite'
+- id: h96
+  type: lookup
+  question: How much R&D cost saving does Pfizer plan to reinvest in 2026?
+  answer: Approximately $500 million achieved in 2025 from its cost-realignment programme.
+  sources:
+  - PFIZER
+  evidence:
+  - approximately $500 million of R&D savings achieved from our ongoing realigning our cost base program in 2025 is expected
+    to be reinvested in R&D programs in 2026
+- id: h97
+  type: lookup
+  question: By what year does Pfizer aim to reach net-zero greenhouse gas emissions?
+  answer: 2040, under the Science Based Targets initiative's Net-Zero Standard.
+  sources:
+  - PFIZER
+  evidence:
+  - achieve the Science Based Target Initiative’s voluntary Net-Zero Standard by 2040
+- id: h98
+  type: lookup
+  question: How much laboratory space does Pfizer have for R&D in the U.S.?
+  answer: Approximately 7 million square feet, mostly owned by Pfizer.
+  sources:
+  - PFIZER
+  evidence:
+  - our R&D facilities contain an aggregate of approximately 7 million square feet
+- id: h99
+  type: lookup
+  question: When did the government-set price for Eliquis take effect?
+  answer: January 1, 2026 (the Maximum Fair Price, after CMS selected Eliquis in August 2023).
+  sources:
+  - PFIZER
+  evidence:
+  - In August 2023, CMS selected Eliquis for the MDPNP, and its government-set Maximum Fair Price became effective January
+    1, 2026
+- id: h100
+  type: lookup
+  question: By how much did Pfizer's amortization of intangible assets fall in 2025, and why?
+  answer: $413 million, mainly lower amortization related to Prevnar, fully amortized assets and asset impairments.
+  sources:
+  - PFIZER
+  evidence:
+  - Amortization of intangible assets decreased $413 million, primarily due to lower amortization related to Prevnar, fully
+    amortized assets and asset impairments
+- id: h101
+  type: lookup
+  question: What charge did Pfizer take in the third quarter of 2025 for an acquired in-process R&D deal?
+  answer: $1.35 billion, recorded in acquired in-process research and development expenses.
+  sources:
+  - PFIZER
+  evidence:
+  - we recorded a $1.35 billion charge in the third quarter of 2025 in Acquired in-process research and development expenses
+- id: h102
+  type: lookup
+  question: What is the most Pfizer could owe Blackstone in milestone payments after regulatory approval?
+  answer: Up to $897 million in total, over five to seven years.
+  sources:
+  - PFIZER
+  evidence:
+  - fixed milestone payments of up to $897 million in total based on achievement of certain levels of cumulative applicable
+    net sales
+- id: h103
+  type: lookup
+  question: How much additional credit does Pfizer have in lines of credit beyond its revolving facilities?
+  answer: $237 million, essentially all expiring within one year.
+  sources:
+  - PFIZER
+  evidence:
+  - our lenders have provided us an additional $237 million in lines of credit, essentially all expiring within one year
+- id: h104
+  type: lookup
+  question: What did Pfizer decide to do with Pfizer Ignite in 2025?
+  answer: It decided to discontinue Pfizer Ignite and is winding the business down.
+  sources:
+  - PFIZER
+  evidence:
+  - Pfizer made the decision to discontinue Pfizer Ignite and we are winding down this business
+- id: h105
+  type: lookup
+  question: How much did Pfizer gain from selling Haleon shares in 2024?
+  answer: Total gains of $945 million, recorded in other (income)/deductions, net.
+  sources:
+  - PFIZER
+  evidence:
+  - We recognized total gains on these sales of our Haleon shares of $945 million during 2024
+- id: h106
+  type: lookup
+  question: How many more Medicare Part D drugs did CMS pick for negotiated prices in January 2025, and when do those prices
+    apply?
+  answer: Another 15 drugs, with prices effective January 1, 2027.
+  sources:
+  - PFIZER
+  evidence:
+  - CMS announced the selection of another 15 drugs from Medicare Part D for the Maximum Fair Price, with prices to be set
+    and effective on January 1, 2027
+- id: h107
+  type: lookup
+  question: How many customers does Walmart serve each week, and in how many countries?
+  answer: Approximately 280 million customers each week, through more than 10,900 stores in 19 countries plus eCommerce.
+  sources:
+  - WALMART
+  evidence:
+  - we serve approximately 280 million customers who visit more than 10,900 stores in 19 countries
+- id: h108
+  type: lookup
+  question: How big were Walmart International's sales in fiscal 2026?
+  answer: $130.4 billion, about 19% of consolidated net sales.
+  sources:
+  - WALMART
+  evidence:
+  - Walmart International had net sales of $130.4 billion for fiscal 2026, representing 19% of our fiscal 2026 consolidated
+    net sales
+- id: h109
+  type: lookup
+  question: What share of Walmart's net sales comes from its U.S. stores and Sam's Club combined?
+  answer: Approximately 82% of consolidated net sales in fiscal 2026.
+  sources:
+  - WALMART
+  evidence:
+  - our Walmart U.S. and Sam's Club U.S. operating segments generated approximately 82% of our consolidated net sales
+- id: h110
+  type: lookup
+  question: What proportion of Walmart's U.S. salaried store, club and supply chain managers started in hourly jobs?
+  answer: Approximately 75%.
+  sources:
+  - WALMART
+  evidence:
+  - Approximately 75% of U.S. salaried store, club and supply chain management associates began their careers in hourly positions
+- id: h111
+  type: lookup
+  question: How much did Walmart's total revenue grow in fiscal 2026?
+  answer: $32.2 billion, or 4.7%.
+  sources:
+  - WALMART
+  evidence:
+  - Our total revenues increased $32.2 billion or 4.7% and $32.9 billion or 5.1% for fiscal 2026 and 2025, respectively
+- id: h112
+  type: lookup
+  question: How much net income did Walmart report for fiscal 2026, and how much was that up?
+  answer: $22.3 billion, an increase of $2.1 billion.
+  sources:
+  - WALMART
+  evidence:
+  - we reported $22.3 billion and $20.2 billion of consolidated net income for fiscal 2026 and 2025, respectively, which represent
+    increases of $2.1 billion and $3.9 billion
+- id: h113
+  type: lookup
+  question: How large is the new share buyback Walmart's board approved in February 2026?
+  answer: $30.0 billion, with no expiration date.
+  sources:
+  - WALMART
+  evidence:
+  - the Board of Directors approved a new $30.0 billion share repurchase authorization, which has no expiration date
+- id: h114
+  type: lookup
+  question: What fraction of Walmart's debt carries a variable interest rate?
+  answer: 27% of total short-term and long-term debt as of January 31, 2026.
+  sources:
+  - WALMART
+  evidence:
+  - our variable rate borrowings, including the effect of our commercial paper and interest rate swaps, represented 27% of
+    our total short-term and long-term debt
+- id: h115
+  type: lookup
+  question: How much did Walmart owe in short-term borrowings at the end of fiscal 2026?
+  answer: $6.6 billion (against $3.1 billion a year earlier), at a weighted-average rate of 4.0%.
+  sources:
+  - WALMART
+  evidence:
+  - Short-term borrowings as of January 31, 2026 and 2025 were $6.6 billion and $3.1 billion, respectively, with weighted-average
+    interest rates of 4.0% and 5.3%, respectively
+- id: h116
+  type: lookup
+  question: How much did Walmart receive from selling its JD.com stake in 2024?
+  answer: Net proceeds of approximately $3.6 billion, with a realized loss of $0.3 billion.
+  sources:
+  - WALMART
+  evidence:
+  - the Company sold its investment in JD.com for net proceeds of approximately $3.6 billion and recorded a realized loss
+    of $0.3 billion
+- id: h117
+  type: lookup
+  question: How much did Walmart set aside in fiscal 2023 for opioid settlements?
+  answer: Approximately $3.3 billion.
+  sources:
+  - WALMART
+  evidence:
+  - the Company accrued a liability of approximately $3.3 billion in fiscal year 2023 for certain opioid-related settlements
+- id: h118
+  type: lookup
+  question: How much did Walmart pay to buy VIZIO?
+  answer: Net consideration of $1.9 billion, in the prior year.
+  sources:
+  - WALMART
+  evidence:
+  - the acquisition of VIZIO for net consideration of $1.9 billion in the prior year
+- id: h119
+  type: lookup
+  question: How much synthetic crude oil does ExxonMobil produce from the Canadian oil sands?
+  answer: About 68 thousand barrels per day (the Company's share, Athabasca oil sands).
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - the Company’s share of net production of synthetic crude oil was about 68 thousand barrels per day
+- id: h120
+  type: lookup
+  question: How much did ExxonMobil produce in Canada in 2025?
+  answer: 519 thousand oil-equivalent barrels per day.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Total operations in Canada provided 519 thousand oil-equivalent barrels per day in net production
+- id: h121
+  type: lookup
+  question: How much oil and gas is ExxonMobil contractually committed to deliver from 2026 through 2028?
+  answer: About 73 million barrels of oil and 2.9 trillion cubic feet of natural gas.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - contractually committed to deliver approximately 73 million barrels of oil and 2.9 trillion cubic feet of natural gas
+    for the period from 2026 through 2028
+- id: h122
+  type: lookup
+  question: What share of world oil demand does ExxonMobil expect to come from non-OECD countries by 2050?
+  answer: About 70 percent of global liquid fuels demand.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - The non-OECD share of global liquid fuels demand is expected to increase to about 70 percent by 2050
+- id: h123
+  type: lookup
+  question: How much does ExxonMobil aim to cut its structural costs by 2030?
+  answer: $20 billion between 2019 and 2030.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - reduce our structural costs by $20 billion between 2019 and 2030
+- id: h124
+  type: lookup
+  question: How much did ExxonMobil earn from its Kazakhstan interests in 2025?
+  answer: Approximately $1.1 billion after tax, with about 320 thousand oil-equivalent barrels per day of production.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - after-tax earnings related to the Corporation’s interests in Kazakhstan in 2025 were approximately $1.1 billion
+- id: h125
+  type: lookup
+  question: What did ExxonMobil add to its Baytown plastics-recycling site in 2025?
+  answer: Two new advanced recycling units, tripling capacity at the site.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - the Company added two new advanced recycling units to the Baytown facility, tripling capacity at the site
+- id: h126
+  type: lookup
+  question: How much unused short-term credit did ExxonMobil have at the end of 2025?
+  answer: $7.3 billion of undrawn short-term committed lines of credit (plus $1.0 billion long-term).
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - undrawn short-term committed lines of credit of $7.3 billion and undrawn long-term lines of credit of $1.0 billion
+- id: h127
+  type: lookup
+  question: How much cash did ExxonMobil use in investing in 2025, and how did that compare with 2024?
+  answer: $25.9 billion, which was $6.0 billion higher than 2024.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Cash used in investing activities netted to $25.9 billion in 2025, $6.0 billion higher than 2024
+- id: h128
+  type: lookup
+  question: How much does ExxonMobil expect to spend on environmental protection each year in 2026 and 2027?
+  answer: Approximately $9 billion annually, about 44 percent of it capital expenditures.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - worldwide environmental expenditures are expected to increase to approximately $9 billion annually in 2026 and 2027
+- id: h129
+  type: lookup
+  question: How many shares did ExxonMobil issue to buy Denbury in 2023?
+  answer: 46 million shares, with a fair value of $4.8 billion.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - through the issuance of 46 million shares of ExxonMobil Corporation common stock having a fair value of $4.8 billion on
+    the acquisition date
+- id: h130
+  type: lookup
+  question: What price on CO2 emissions does ExxonMobil assume in its Outlook by 2050 for OECD countries?
+  answer: Up to $150 per metric ton (up to $100 for non-OECD nations).
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - reaches up to $150 per metric ton for OECD nations and up to $100 per metric ton for non-OECD nations
+- id: h131
+  type: lookup
+  question: How many shares of Tesla stock were outstanding in January 2026?
+  answer: 3,752,431,984 shares as of January 23, 2026.
+  sources:
+  - TESLA
+  evidence:
+  - there were 3,752,431,984 shares of the registrant’s common stock outstanding
+- id: h132
+  type: lookup
+  question: When did Tesla launch its Robotaxi service?
+  answer: June 2025.
+  sources:
+  - TESLA
+  evidence:
+  - Upon launching our Robotaxi service in June 2025
+- id: h133
+  type: lookup
+  question: Which new energy storage products did Tesla introduce in 2025?
+  answer: Megapack 3 and Megablock.
+  sources:
+  - TESLA
+  evidence:
+  - we introduced Megapack 3 and Megablock, our next-generation industrial storage product
+- id: h134
+  type: lookup
+  question: How did Tesla's gross margin on cars change in 2025?
+  answer: Total automotive gross margin fell from 18.4% to 17.8%, mainly on lower regulatory credits revenue.
+  sources:
+  - TESLA
+  evidence:
+  - Gross margin for total automotive decreased from 18.4% to 17.8% in the year ended December 31, 2025
+- id: h135
+  type: lookup
+  question: How much did Tesla's research and development spending rise in 2025?
+  answer: $1.87 billion, or 41%, driven by AI and other programs.
+  sources:
+  - TESLA
+  evidence:
+  - R&D expense increased $1.87 billion, or 41%, in the year ended December 31, 2025
+- id: h136
+  type: lookup
+  question: How much cash and short-term investments did Tesla hold at the end of 2025?
+  answer: $16.51 billion in cash and cash equivalents and $27.55 billion in short-term investments.
+  sources:
+  - TESLA
+  evidence:
+  - we had $16.51 billion and $27.55 billion of cash and cash equivalents and short-term investments, respectively
+- id: h137
+  type: lookup
+  question: How much of Tesla's deferred revenue will it recognise within the next year?
+  answer: $904 million.
+  sources:
+  - TESLA
+  evidence:
+  - we expect to recognize $904 million of revenue in the next 12 months
+- id: h138
+  type: lookup
+  question: How long can a customer lease a Tesla directly from the company?
+  answer: Up to 48 months.
+  sources:
+  - TESLA
+  evidence:
+  - Qualifying customers are permitted to lease a vehicle directly from Tesla for up to 48 months
+- id: h139
+  type: lookup
+  question: Over how many years does Tesla depreciate its energy generation and storage systems?
+  answer: The estimated useful lives are 15 to 35 years, straight-line.
+  sources:
+  - TESLA
+  evidence:
+  - Depreciation of energy generation and storage systems is calculated using the straight-line method over the estimated
+    useful lives of 15 to 35 years
+- id: h140
+  type: lookup
+  question: How much stock compensation expense has Tesla not recognised for the CEO award milestones judged unlikely?
+  answer: Unrecognized expense of $105.82 billion to $120.37 billion.
+  sources:
+  - TESLA
+  evidence:
+  - we had unrecognized stock-based compensation expense of $105.82 billion to $120.37 billion for the operational milestones
+    that were considered not probable of achievement
+- id: h141
+  type: lookup
+  question: How much in legal fees did the court award plaintiff's counsel in the January 2025 settlement approval?
+  answer: Approximately $176 million.
+  sources:
+  - TESLA
+  evidence:
+  - the Court approved the settlement and awarded Plaintiff’s counsel fees in the amount of approximately $176 million
+- id: h142
+  type: lookup
+  question: When is Tesla's contract manufacturing of its AI chips expected to begin?
+  answer: In 2027 or later, under a supply agreement entered in July 2025.
+  sources:
+  - TESLA
+  evidence:
+  - we entered into a supply agreement for semiconductor contract manufacturing of our AI chips, which is expected to commence
+    in 2027 or later
+- id: h143
+  type: lookup
+  question: What share of Coca-Cola's worldwide volume comes from the Coca-Cola brand itself?
+  answer: Trademark Coca-Cola accounted for 47% of worldwide unit case volume in 2025 and 2024.
+  sources:
+  - COCACOLA
+  evidence:
+  - Trademark Coca-Cola accounted for 47% of our worldwide unit case volume in both 2025 and 2024
+- id: h144
+  type: lookup
+  question: How much did Coca-Cola pay the IRS after the September 2024 invoices, and how much interest is it owed back?
+  answer: $6.0 billion paid, with an accrued interest receivable of $385 million at December 31, 2025.
+  sources:
+  - COCACOLA
+  evidence:
+  - the $6.0 billion it paid in response to the IRS invoices issued in September 2024 and the related accrued interest receivable
+    of $385 million as of December 31, 2025
+- id: h145
+  type: lookup
+  question: When does Coca-Cola's chief executive step down?
+  answer: Effective March 31, 2026, when he will transition to Executive Chairman.
+  sources:
+  - COCACOLA
+  evidence:
+  - He will step down as Chief Executive Officer effective March 31, 2026, on which date he will transition to Executive Chairman
+- id: h146
+  type: lookup
+  question: How much did Coca-Cola buy in investments in 2025, and how much came back from disposals?
+  answer: Purchases of $6,160 million and disposals of $4,665 million, a net outflow of $1,495 million.
+  sources:
+  - COCACOLA
+  evidence:
+  - purchases of investments were $6,160 million and proceeds from disposals of investments were $4,665 million, resulting
+    in a net cash outflow of $1,495 million
+- id: h147
+  type: lookup
+  question: How many of its own shares was Coca-Cola's 2019 buyback plan authorised to repurchase?
+  answer: Up to 150 million shares.
+  sources:
+  - COCACOLA
+  evidence:
+  - a share repurchase plan of up to 150 million shares of the Company’s common stock
+- id: h148
+  type: lookup
+  question: How big was Coca-Cola's accrued liability for pension and other retirement benefits at the end of 2025?
+  answer: $863 million.
+  sources:
+  - COCACOLA
+  evidence:
+  - The total accrued liability for pension and other postretirement benefit plans recognized as of December 31, 2025 was
+    $863 million
+- id: h149
+  type: lookup
+  question: How much would a weaker dollar cost Coca-Cola on its unhedged currency derivatives?
+  answer: A 10% weakening of the U.S. dollar would have decreased their fair value by $123 million.
+  sources:
+  - COCACOLA
+  evidence:
+  - a 10% weakening of the U.S. dollar would have resulted in a $123 million decrease in fair value
+- id: h150
+  type: lookup
+  question: How many Coca-Cola drinks are consumed each day compared with all beverages?
+  answer: 2.2 billion servings of an estimated 65 billion beverage servings consumed worldwide every day.
+  sources:
+  - COCACOLA
+  evidence:
+  - account for 2.2 billion of the estimated 65 billion servings of all beverages consumed worldwide every day
+- id: h151
+  type: lookup
+  question: How much did Coca-Cola receive for selling part of its CCEP stake in March 2025?
+  answer: Cash proceeds of $741 million, recognising a gain of $331 million.
+  sources:
+  - COCACOLA
+  evidence:
+  - we received cash proceeds of $741 million and recognized a gain of $331 million
+- id: h152
+  type: lookup
+  question: How much interest did Coca-Cola pay in cash in 2025?
+  answer: $1,724 million.
+  sources:
+  - COCACOLA
+  evidence:
+  - Total interest paid was $1,724 million, $1,669 million and $1,415 million in 2025, 2024 and 2023, respectively
+- id: h153
+  type: lookup
+  question: What was the accumulated benefit obligation of Coca-Cola's pension plans at the end of 2025?
+  answer: $6,187 million (against $6,008 million a year earlier).
+  sources:
+  - COCACOLA
+  evidence:
+  - The accumulated benefit obligation for our pension plans was $6,187 million and $6,008 million as of December 31, 2025
+    and 2024, respectively
+- id: h154
+  type: lookup
+  question: What are Coca-Cola's operating segments?
+  answer: 'Five: EMEA, Latin America, North America, Asia Pacific and Bottling Investments.'
+  sources:
+  - COCACOLA
+  evidence:
+  - 'five operating segments: EMEA, Latin America, North America, Asia Pacific, and Bottling Investments'
+- id: h155
+  type: lookup
+  question: How much did Amazon spend on capital expenditures in cash in 2025?
+  answer: $128.3 billion (against $77.7 billion in 2024).
+  sources:
+  - AMAZON
+  evidence:
+  - Cash capital expenditures were $77.7 billion, and $128.3 billion in 2024 and 2025
+- id: h156
+  type: lookup
+  question: How much had Amazon borrowed under its credit facilities and commercial paper at the end of 2025?
+  answer: 'Nothing: no borrowings outstanding under the two unsecured revolving credit facilities or the commercial paper
+    programs.'
+  sources:
+  - AMAZON
+  evidence:
+  - We had no borrowings outstanding under the two unsecured revolving credit facilities or the commercial paper programs
+    as of December 31, 2025
+- id: h157
+  type: lookup
+  question: How did exchange rates affect Amazon's operating income in 2025?
+  answer: They negatively impacted operating income by $341 million.
+  sources:
+  - AMAZON
+  evidence:
+  - Changes in foreign exchange rates negatively impacted operating income by $341 million in 2025
+- id: h158
+  type: lookup
+  question: How much were Amazon's equity and convertible investments in other companies worth at the end of 2025?
+  answer: $69.1 billion recorded value.
+  sources:
+  - AMAZON
+  evidence:
+  - our recorded value in equity, equity warrant, and convertible debt investments in public and private companies was $69.1
+    billion
+- id: h159
+  type: lookup
+  question: How much did Amazon set aside for tax contingencies at the end of 2025?
+  answer: Accrued liabilities of $6.6 billion.
+  sources:
+  - AMAZON
+  evidence:
+  - the Company reported accrued liabilities of $6.6 billion for various tax contingencies
+- id: h160
+  type: lookup
+  question: How much did Amazon pay to settle the Federal Trade Commission lawsuit in 2025?
+  answer: $2.5 billion of expense recorded in Q3 2025.
+  sources:
+  - AMAZON
+  evidence:
+  - During Q3 2025, we recorded $2.5 billion of expense related to the settlement of a lawsuit with the FTC
+- id: h161
+  type: lookup
+  question: How much did Amazon spend on advertising and promotion in 2025?
+  answer: $23.5 billion (against $21.4 billion in 2024).
+  sources:
+  - AMAZON
+  evidence:
+  - Advertising and other promotional costs to market our products and services are expensed as incurred and were $20.3 billion,
+    $21.4 billion, and $23.5 billion in 2023, 2024, and 2025
+- id: h162
+  type: lookup
+  question: How much did Amazon spend on video and music content in 2025?
+  answer: $22.4 billion (against $20.4 billion in 2024).
+  sources:
+  - AMAZON
+  evidence:
+  - Total video and music expense was $20.4 billion and $22.4 billion for the year ended December 31, 2024 and 2025
+- id: h163
+  type: lookup
+  question: What was the fair value of Amazon's convertible notes at the end of 2025?
+  answer: About $45.8 billion, with a pre-tax unrealized gain of $39.5 billion in accumulated other comprehensive income.
+  sources:
+  - AMAZON
+  evidence:
+  - the estimated fair value of our convertible notes recorded on our consolidated balance sheet was approximately $45.8 billion
+- id: h164
+  type: lookup
+  question: How much unearned revenue did Amazon have at the end of 2025?
+  answer: $25.0 billion (against $24.6 billion a year earlier).
+  sources:
+  - AMAZON
+  evidence:
+  - our total unearned revenue as of December 31, 2025 was $25.0 billion
+- id: h165
+  type: lookup
+  question: How large is Amazon's revolving credit facility and when does it run until?
+  answer: $15.0 billion, with a term extending to November 2028.
+  sources:
+  - AMAZON
+  evidence:
+  - We have a $15.0 billion unsecured revolving credit facility with a syndicate of lenders (the “Credit Agreement”), with
+    a term that extends to November 2028
+- id: h166
+  type: lookup
+  question: How much other income did Amazon record in 2025 compared with 2024?
+  answer: Other income, net of $15.2 billion in 2025, against an expense of $2.3 billion in 2024.
+  sources:
+  - AMAZON
+  evidence:
+  - Other income (expense), net was $(2.3) billion and $15.2 billion during 2024 and 2025
+- id: h167
+  type: lookup
+  question: How many hours of learning did Boeing employees complete in 2025?
+  answer: Approximately 5.8 million hours, and about 12,000 employees used the tuition assistance programme.
+  sources:
+  - BOEING
+  evidence:
+  - Boeing employees completed approximately 5.8 million hours of learning and approximately 12,000 Boeing employees leveraged
+    our tuition assistance program
+- id: h168
+  type: lookup
+  question: How long did the St. Louis machinists' strike at Boeing last in 2025?
+  answer: 101 days, by IAM District 837 (about 3,200 employees).
+  sources:
+  - BOEING
+  evidence:
+  - went out on strike for 101 days
+- id: h169
+  type: lookup
+  question: How much debt did Boeing have at the end of 2025?
+  answer: $54.1 billion, of which about $15.5 billion of principal is due over the next three years.
+  sources:
+  - BOEING
+  evidence:
+  - our debt totaled $54.1 billion, of which approximately $15.5 billion of principal payments on outstanding debt are scheduled
+    to become due over the next three years
+- id: h170
+  type: lookup
+  question: What one-off gain did Boeing book in 2025 from selling its Digital Aviation Solutions business?
+  answer: A gain of $9,566 million, which lifted BGS earnings from operations by $9,856 million.
+  sources:
+  - BOEING
+  evidence:
+  - a 2025 gain on the Digital Aviation Solutions Divestiture of $9,566 million
+- id: h171
+  type: lookup
+  question: How much did Boeing's working capital changes improve operating cash flow in 2025?
+  answer: By $7.8 billion compared with 2024, mainly from inventories ($10.9 billion) and accounts payable ($1.5 billion).
+  sources:
+  - BOEING
+  evidence:
+  - Changes in assets and liabilities for 2025 improved by $7.8 billion compared to 2024
+- id: h172
+  type: lookup
+  question: What are the sizes and expiry dates of Boeing's revolving credit agreements?
+  answer: A $3.0 billion agreement expiring August 2028 and a $4.0 billion agreement expiring May 2029.
+  sources:
+  - BOEING
+  evidence:
+  - $3.0 billion, five-year revolving credit agreement expiring in August 2028 and $4.0 billion, five-year revolving credit
+    agreement expiring in May 2029
+- id: h173
+  type: lookup
+  question: How big were the earnings charges on Boeing's 777X and 767 programs in 2025?
+  answer: $4,899 million on the 777X and $384 million on the 767.
+  sources:
+  - BOEING
+  evidence:
+  - The 777X and 767 programs recognized earnings charges totaling $4,899 million and $384 million
+- id: h174
+  type: lookup
+  question: How much does Boeing owe customers under trade-in commitments?
+  answer: $1,267 million of contractual trade-in commitments at December 31, 2025.
+  sources:
+  - BOEING
+  evidence:
+  - total contractual trade-in commitments were $1,267 and $1,393
+- id: h175
+  type: lookup
+  question: How much did Boeing increase the reach-forward loss on the T-7A Red Hawk trainer in 2024?
+  answer: $1,770 million, reflecting higher estimated supplier costs for future production lots.
+  sources:
+  - BOEING
+  evidence:
+  - we increased the reach-forward loss on the T-7A Red Hawk program by $1,770
+- id: h176
+  type: lookup
+  question: What did Boeing do with its pension plans at the end of 2025?
+  answer: On December 31, 2025 it merged seven pension plans to use the overfunding in certain plans, reducing future required
+    contributions.
+  sources:
+  - BOEING
+  evidence:
+  - we merged seven of our pension plans to make use of overfunding in certain plans, reducing future required pension plan
+    contributions
+- id: h177
+  type: lookup
+  question: How much did Boeing spend on its defined contribution retirement plans in 2025?
+  answer: $1,602 million.
+  sources:
+  - BOEING
+  evidence:
+  - The expense for these defined contribution plans was $1,602, $1,670 and $1,564 in 2025, 2024 and 2023, respectively
+- id: h178
+  type: lookup
+  question: Until when can Boeing claim cash grants for its operations in Queensland, Australia?
+  answer: Through 2032.
+  sources:
+  - BOEING
+  evidence:
+  - We are eligible to claim cash grants through 2032 related to operations in Queensland, Australia
+- id: h179
+  type: table
+  question: How many retail fuel sites does ExxonMobil have worldwide?
+  answer: 18,533 at year-end 2025 (525 owned or leased, 18,008 run by distributors and resellers).
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Worldwide | 525 | 18,008 | 18,533
+- id: h180
+  type: table
+  question: How many of ExxonMobil's fuel stations are in the United States?
+  answer: 10,206, all run by distributors and resellers.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - United States | — | 10,206 | 10,206
+- id: h181
+  type: table
+  question: How much total gross margin did Apple make in fiscal 2026?
+  answer: $233,602 million.
+  sources:
+  - APPLE
+  evidence:
+  - Total gross margin | 233,602 | 195,201 | 180,683
+- id: h182
+  type: table
+  question: What were Walmart's total revenues in fiscal 2026?
+  answer: $713,163 million.
+  sources:
+  - WALMART
+  evidence:
+  - Total revenues | 713,163 | 680,985 | 648,125
+- id: h183
+  type: table
+  question: How much revenue did Coca-Cola report for 2025?
+  answer: $47,941 million of net operating revenues.
+  sources:
+  - COCACOLA
+  evidence:
+  - Net Operating Revenues | 47,941 | 47,061 | 45,754
+- id: h184
+  type: table
+  question: How much profit did Tesla's common stockholders earn in 2025?
+  answer: $3,794 million of net income attributable to common stockholders.
+  sources:
+  - TESLA
+  evidence:
+  - Net income attributable to common stockholders | 3,794 | 7,091 | 14,997
+- id: h185
+  type: table
+  question: How much cash and short-term investments did Microsoft have on its balance sheet at June 30, 2026?
+  answer: $76,843 million.
+  sources:
+  - MICROSOFT
+  evidence:
+  - Total cash, cash equivalents, and short-term investments | 76,843 | 94,565
+- id: h186
+  type: table
+  question: How much did Pfizer spend on selling, informational and administrative costs in 2025?
+  answer: $13,794 million.
+  sources:
+  - PFIZER
+  evidence:
+  - Selling, informational and administrative expenses | 13,794 | 14,730 | 14,771
+- id: h187
+  type: table
+  question: How much long-term debt did JPMorgan Chase have at the end of 2025?
+  answer: $435,206 million.
+  sources:
+  - JPMORGAN
+  evidence:
+  - Long-term debt | 435,206 | 401,418 | 391,825
+- id: h188
+  type: table
+  question: How much other income did Boeing record in 2025?
+  answer: $1,125 million of other income, net.
+  sources:
+  - BOEING
+  evidence:
+  - Other income, net | 1,125 | 1,222 | 1,227
+- id: h189
+  type: reasoning
+  question: How much did Apple spend on the shares it bought back in its May 2026 accelerated repurchase?
+  answer: About $10,074.6 million (33 million shares at an average of $305.29).
+  sources:
+  - APPLE
+  evidence:
+  - 33 million shares were delivered under the ASRs at an average repurchase price of $305.29 per share
+  calc:
+    expr: 33 * 305.29
+    value: 10074.6
+    digits: 1
+- id: h190
+  type: reasoning
+  question: What was Microsoft's cash flow from operations in fiscal 2025?
+  answer: $136.1 billion ($182.9 billion in fiscal 2026 less the $46.8 billion increase).
+  sources:
+  - MICROSOFT
+  evidence:
+  - Cash from operations increased $46.8 billion to $182.9 billion for fiscal year 2026
+  calc:
+    expr: 182.9 - 46.8
+    value: 136.1
+    digits: 1
+- id: h191
+  type: reasoning
+  question: By what percentage did JPMorgan Chase's criticized exposure fall in 2025?
+  answer: About 5.6% (from $12.4 billion to $11.7 billion).
+  sources:
+  - JPMORGAN
+  evidence:
+  - Criticized exposure decreased by $714 million from $12.4 billion at December 31, 2024 to $11.7 billion at December 31,
+    2025
+  calc:
+    expr: (12.4 - 11.7) / 12.4 * 100
+    value: 5.6
+    digits: 1
+- id: h192
+  type: reasoning
+  question: By how much did Walmart's short-term borrowings increase during fiscal 2026?
+  answer: $3.5 billion (from $3.1 billion to $6.6 billion).
+  sources:
+  - WALMART
+  evidence:
+  - Short-term borrowings as of January 31, 2026 and 2025 were $6.6 billion and $3.1 billion, respectively, with weighted-average
+    interest rates of 4.0% and 5.3%, respectively
+  calc:
+    expr: 6.6 - 3.1
+    value: 3.5
+    digits: 1
+- id: h193
+  type: reasoning
+  question: How much liquidity in cash and short-term investments did Tesla have in total at the end of 2025?
+  answer: $44.06 billion ($16.51 billion of cash and equivalents plus $27.55 billion of short-term investments).
+  sources:
+  - TESLA
+  evidence:
+  - we had $16.51 billion and $27.55 billion of cash and cash equivalents and short-term investments, respectively
+  calc:
+    expr: 16.51 + 27.55
+    value: 44.06
+    digits: 2
+- id: h194
+  type: reasoning
+  question: How much did ExxonMobil use in investing activities in 2024?
+  answer: $19.9 billion ($25.9 billion in 2025, which was $6.0 billion higher).
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Cash used in investing activities netted to $25.9 billion in 2025, $6.0 billion higher than 2024
+  calc:
+    expr: 25.9 - 6.0
+    value: 19.9
+    digits: 1
+- id: h195
+  type: reasoning
+  question: By what percentage did Amazon's cash capital spending grow from 2024 to 2025?
+  answer: About 65.1% (from $77.7 billion to $128.3 billion).
+  sources:
+  - AMAZON
+  evidence:
+  - Cash capital expenditures were $77.7 billion, and $128.3 billion in 2024 and 2025
+  calc:
+    expr: (128.3 - 77.7) / 77.7 * 100
+    value: 65.1
+    digits: 1
+- id: h196
+  type: reasoning
+  question: What was Coca-Cola's net cash outflow from buying and selling investments in 2025?
+  answer: $1,495 million ($6,160 million of purchases less $4,665 million of disposals).
+  sources:
+  - COCACOLA
+  evidence:
+  - purchases of investments were $6,160 million and proceeds from disposals of investments were $4,665 million, resulting
+    in a net cash outflow of $1,495 million
+  calc:
+    expr: 6160 - 4665
+    value: 1495
+    digits: 0
+- id: h197
+  type: reasoning
+  question: What share of Boeing's debt falls due within three years?
+  answer: About 28.7% ($15.5 billion of $54.1 billion).
+  sources:
+  - BOEING
+  evidence:
+  - our debt totaled $54.1 billion, of which approximately $15.5 billion of principal payments on outstanding debt are scheduled
+    to become due over the next three years
+  calc:
+    expr: 15.5 / 54.1 * 100
+    value: 28.7
+    digits: 1
+- id: h198
+  type: reasoning
+  question: How much did Boeing's earnings charges on the 777X and 767 programs add up to in 2025?
+  answer: $5,283 million ($4,899 million plus $384 million).
+  sources:
+  - BOEING
+  evidence:
+  - The 777X and 767 programs recognized earnings charges totaling $4,899 million and $384 million
+  calc:
+    expr: 4899 + 384
+    value: 5283
+    digits: 0
+- id: h199
+  type: reasoning
+  question: How much did Microsoft's unrecognized tax benefits rise in fiscal 2026?
+  answer: $1.1 billion (from $24.7 billion to $25.8 billion).
+  sources:
+  - MICROSOFT
+  evidence:
+  - Gross unrecognized tax benefits related to uncertain tax positions as of June 30, 2026, 2025, and 2024, were $25.8 billion,
+    $24.7 billion, and $22.8 billion, respectively
+  calc:
+    expr: 25.8 - 24.7
+    value: 1.1
+    digits: 1
+- id: h200
+  type: reasoning
+  question: By how much did JPMorgan Chase's preferred stock dividends fall between 2023 and 2025?
+  answer: $0.4 billion (from $1.5 billion to $1.1 billion).
+  sources:
+  - JPMORGAN
+  evidence:
+  - Preferred stock dividends were $1.1 billion, $1.3 billion, and $1.5 billion for the years ended December 31, 2025, 2024,
+    and 2023, respectively
+  calc:
+    expr: 1.5 - 1.1
+    value: 0.4
+    digits: 1
+- id: h201
+  type: multi_doc
+  question: Which approved the bigger share buyback recently, Apple or Walmart, and by how much?
+  answer: Apple, by $70 billion ($100 billion against Walmart's $30.0 billion).
+  sources:
+  - APPLE
+  - WALMART
+  evidence:
+  - announced a new share repurchase program of up to $100 billion
+  - the Board of Directors approved a new $30.0 billion share repurchase authorization, which has no expiration date
+  calc:
+    expr: 100 - 30.0
+    value: 70.0
+    digits: 1
+- id: h202
+  type: multi_doc
+  question: Which had more cash and short-term investments at its latest year-end, Microsoft or Tesla, and by how much?
+  answer: Microsoft, by $32.74 billion ($76.8 billion against Tesla's $44.06 billion).
+  sources:
+  - MICROSOFT
+  - TESLA
+  evidence:
+  - Cash, cash equivalents, and short-term investments totaled $76.8 billion and $94.6 billion as of June 30, 2026 and 2025,
+    respectively
+  - we had $16.51 billion and $27.55 billion of cash and cash equivalents and short-term investments, respectively
+  calc:
+    expr: 76.8 - 16.51 - 27.55
+    value: 32.74
+    digits: 2
+- id: h203
+  type: multi_doc
+  question: Which employs more people, Walmart or Amazon?
+  answer: Walmart, with approximately 2.1 million associates against Amazon's approximately 1,576,000 employees.
+  sources:
+  - WALMART
+  - AMAZON
+  evidence:
+  - approximately 2.1 million associates as of January 31, 2026
+  - we employed approximately 1,576,000 full-time and part-time employees
+- id: h204
+  type: multi_doc
+  question: Which pays the higher quarterly dividend per share, Apple or Microsoft, and by how much?
+  answer: Microsoft, by $0.64 ($0.91 against Apple's $0.27 per share).
+  sources:
+  - MICROSOFT
+  - APPLE
+  evidence:
+  - June 10, 2026 | August 20, 2026 | September 10, 2026 | 0.91 | 6,759
+  - raised its quarterly dividend from $0.26 to $0.27 per share beginning in May 2026
+  calc:
+    expr: 0.91 - 0.27
+    value: 0.64
+    digits: 2
+- id: h205
+  type: multi_doc
+  question: Which company aims to reach net zero emissions earlier, Pfizer or ExxonMobil?
+  answer: Pfizer, by 2040 (its greenhouse gas goal), against ExxonMobil's ambition of 2050 for Scope 1 and 2 from operated
+    assets.
+  sources:
+  - PFIZER
+  - EXXONMOBIL
+  evidence:
+  - achieve the Science Based Target Initiative’s voluntary Net-Zero Standard by 2040
+  - ambitions to reach Scope 1 and Scope 2 net zero from operated assets by 2050
+- id: h206
+  type: multi_doc
+  question: Which had borrowings outstanding on its revolving credit at its latest year-end, Amazon or Walmart?
+  answer: Walmart had $6.6 billion of short-term borrowings; Amazon had no borrowings under its credit facilities or commercial
+    paper programs.
+  sources:
+  - AMAZON
+  - WALMART
+  evidence:
+  - We had no borrowings outstanding under the two unsecured revolving credit facilities or the commercial paper programs
+    as of December 31, 2025
+  - Short-term borrowings as of January 31, 2026 and 2025 were $6.6 billion and $3.1 billion, respectively, with weighted-average
+    interest rates of 4.0% and 5.3%, respectively
+- id: h207
+  type: multi_doc
+  question: Which has a bigger share of its workforce in the U.S., JPMorgan Chase or Boeing?
+  answer: 'Boeing: 14% of its workforce is outside the U.S. (so about 86% is in the U.S.), against 58% for JPMorgan Chase.'
+  sources:
+  - BOEING
+  - JPMORGAN
+  evidence:
+  - with 14% located outside of the U.S.
+  - with 58% of the Firm’s employees located in the U.S.
+- id: h208
+  type: unanswerable
+  question: When will Apple release its next iPhone?
+  answer: Not stated. The filing lists iPhone models but gives no release date for a future one.
+- id: h209
+  type: unanswerable
+  question: How many Cybercab vehicles did Tesla produce in 2025?
+  answer: Not stated. Cybercab is mentioned only as a planned product. (Distractor.)
+- id: h210
+  type: unanswerable
+  question: How much advertising revenue did Walmart earn in fiscal 2026?
+  answer: Not stated. The filing gives no advertising revenue figure.
+- id: h211
+  type: unanswerable
+  question: What is Coca-Cola's share of the soft drink market in China?
+  answer: Not stated. China appears only among four countries that make up 33% of unit case volume. (Distractor.)
+- id: h212
+  type: unanswerable
+  question: What was Amazon's chief executive paid in 2025?
+  answer: Not stated. Executive pay is not in the filing.
+- id: h213
+  type: unanswerable
+  question: How many 737 airplanes does Boeing plan to deliver in 2026?
+  answer: 'Not stated. The filing gives no delivery target. (Distractor: it expects to deliver the last 737-8 aircraft built
+    before 2023.)'
+- id: h214
+  type: unanswerable
+  question: What was JPMorgan Chase's net income in the first quarter of 2025?
+  answer: Not stated. The filing reports annual figures; the first quarter is mentioned only for a gain. (Distractor.)
+- id: h215
+  type: unanswerable
+  question: What share of the cloud computing market does Microsoft hold?
+  answer: Not stated. Market share appears only as a risk to adoption. (Distractor.)
