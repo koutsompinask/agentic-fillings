@@ -182,6 +182,25 @@ Retrieval is unchanged, as expected, not significantly different from headers al
 
 s023, s044, s312 are now grounded. The two left are s077 (a sentence in prose, so by design no unit is added) and s306 (the model cited the wrong row). A caveat for later: the unit is "the nearest above", not always the right one, and a wrong one would make an answer look grounded in an unsupported unit; no case was seen in these 18, and the full-set effect on correctness is untested (the golden set has mostly dollar tables). Decision: keep as an option, default off; whether to switch both options on by default and re-index is a decision for after the `multi_doc` work, with one full answer run on development.
 
+### Experiments 3 and 4 on the full development answer run (2026-12-28)
+
+All 215 development questions, hybrid, answers and judge (about $0.17 for both runs). Plain chunks vs carried headers and units:
+
+| | Plain | Headers + units |
+|---|---|---|
+| Correct | 184/215 | 186/215 |
+| Grounded (of those answered) | 178/184 | 182/187 |
+| Wrong because of generation | 4 (s043, s181, s236, s307) | 1 (s181) |
+| Table questions correct | 36/46 | 42/46 |
+| Lookup / reasoning / multi_doc correct | 118+17+4 | 114+17+4 |
+| Not grounded | 6 | 5 |
+
+Paired on correctness: 3 questions only with the options, 2 only without (p=1.0); on grounding 5 vs 3 (p=0.73). **Not a significant difference over the whole set**; the gain is in table questions (+6, four of them the header questions written to show it), the lookup number moved down by 4 (s173 and s188 are the two answers that only the plain run got right; their causes are not units). No wrong unit or year was found in any answer. Judge caveat: one earlier judge pass cost $0.028 for nothing because it was run without the carry settings and (correctly) refused 47 answers whose chunks had changed; the judge must run with the same chunk settings as the answer run.
+
+Held-out, once, the same comparison (91 questions, hybrid, about $0.075 for both): plain 81/97 correct (97 = 91 plus the 6 unanswerable counted by the judge), headers + units **83/97**; grounded 81 of 82 vs 83 of 83; wrong because of generation 3 (s056, s253, s268) vs 2 (s253, s268); table questions 18/21 vs 19/21; retrieval hit@5 74/91 vs 75/91. The direction is the same as on development and the size is just as small: **taken together (development + held-out) 269 vs 265 correct of 312, no significant difference, no harm seen, fewer generation errors (7 vs 3)**.
+
+**Decision (2026-12-28): both options are now the default** (`CHUNK_CARRY_HEADERS=true`, `CHUNK_CARRY_UNITS=true`); the main Elasticsearch index and `chunks` table hold the carried version (4,580 chunks; development hit@5 BM25 117, vector 165, hybrid 167; held-out hybrid 75/91). The gain is small and not significant overall (269 vs 265 of 312 answers correct, 3 vs 7 generation errors), so the reason is consistency across both parts and no harm seen, not a proven improvement. Carried lines are added on top of the 250-word limit, so a table chunk can be longer by up to about 40 words. The plain chunks are `CHUNK_CARRY_HEADERS=false CHUNK_CARRY_UNITS=false` with their own `ES_INDEX` and `VECTOR_TABLE`.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

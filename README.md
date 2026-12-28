@@ -78,10 +78,12 @@ chunks. 95% confidence intervals in brackets.
 were measured before the golden-set corrections of 2026-12-18 and 2026-12-28 and not re-run;
 see [docs/evaluation.md](docs/evaluation.md).
 
-- With 250-word chunks hybrid beats BM25 clearly (p<0.001) and vector (13 vs 2, p=0.007).
-  Part of the vector gap may come from six facts corrected on 2026-12-18 because hybrid
-  answered them; a held-out split is needed to settle it. Finding the right filing is solved (96-100%); finding the right passage inside it is
-  not.
+- Hybrid and vector beat BM25 clearly (p<0.001). With the document title and section embedded
+  with each chunk, vector and hybrid are tied (hybrid does not beat vector). Table headers
+  and units are now carried into table chunks: a small, not significant gain (269 vs 265 of
+  312 answers correct), no harm seen. Finding the right filing is solved (99-100%); finding
+  the right passage inside it is not, and questions that need several companies
+  (`multi_doc`) are the weakest group.
 - Smaller chunks made things **worse**, mainly for table questions. The gap is partly
   confounded (half the text in the top 5, three questions that cannot fit in a small
   chunk).

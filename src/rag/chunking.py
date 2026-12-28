@@ -6,12 +6,14 @@ Strategy: pack whole lines into chunks of up to MAX_WORDS words.
   one topic and normally starts at its heading. No overlap across a heading.
 - When a chunk ends because it is full (mid-section), the next one repeats the
   last few lines (overlap) so a fact split across the boundary stays whole.
-- Optionally (`carry_headers`), a chunk that starts inside a table repeats the table's header
-  line(s) at its top, because the years, units and column names are often only in the first
-  chunk of a long table, and a row without them cannot be read.
-- Optionally (`carry_units`), a chunk of table rows that does not state its unit gets the
-  nearest unit statement above it, e.g. "(in millions)", worded as coming from earlier in the
-  filing, because a row cannot be read as dollars without it.
+- Optionally (`carry_headers`; on in the app), a chunk that starts inside a table repeats
+  the table's header line(s) at its top, because the years, units and column names are
+  often only in the first chunk of a long table, and a row without them cannot be read.
+- Optionally (`carry_units`; on in the app), a chunk of table rows that does not state its
+  unit gets the nearest unit statement above it, e.g. "(in millions)", worded as coming
+  from earlier in the filing, because a row cannot be read as dollars without it.
+- Carried lines are added on top of MAX_WORDS, so such a chunk can be longer (by up to about
+  40 words). They are copies: the same line stays in the chunk that has it.
 - Each chunk is labelled with the heading in force at its first new line, because
   section numbers were lost in extraction and the heading is our best citation.
 """

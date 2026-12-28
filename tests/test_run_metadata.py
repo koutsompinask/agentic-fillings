@@ -79,8 +79,8 @@ def test_metadata_records_the_setup_and_the_dataset_hash(settings: Settings) -> 
         "max_words": 100,
         "overlap": 10,
         "min_words": 20,
-        "carry_headers": False,
-        "carry_units": False,
+        "carry_headers": True,
+        "carry_units": True,
     }
     assert meta["qa_sha256"] == metadata.file_sha256(settings.dataset_dir / "qa.yaml")
     assert meta["index_matches_settings"] is True

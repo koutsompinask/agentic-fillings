@@ -78,6 +78,8 @@ def test_index_command_uses_the_configured_chunk_size(
         monkeypatch.setattr(cli, "build_retriever", lambda settings, f=fake: f)
         monkeypatch.setenv("CHUNK_MAX_WORDS", max_words)
         monkeypatch.setenv("CHUNK_MIN_WORDS", "40")
+        monkeypatch.setenv("CHUNK_CARRY_HEADERS", "false")  # carried lines are added on top of
+        monkeypatch.setenv("CHUNK_CARRY_UNITS", "false")  # the size limit; this test is about it
         cli.cmd_index(Settings(_env_file=None), argparse.Namespace())
         sizes[max_words] = len(fake.chunks)
         assert all(len(c.text.split()) <= int(max_words) for c in fake.chunks.values())

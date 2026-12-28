@@ -51,10 +51,12 @@ class Settings(BaseSettings):
     chunk_max_words: int = Field(default=250, ge=20)
     chunk_overlap_words: int = Field(default=40, ge=0)
     chunk_min_words: int = Field(default=80, ge=1)
-    # Experiment (v0.3.0): repeat a table's header lines at the top of each of its chunks.
-    chunk_carry_headers: bool = False
-    # Experiment (v0.3.0): put the nearest unit statement ("(in millions)") on table chunks.
-    chunk_carry_units: bool = False
+    # Repeat a table's header lines at the top of each of its chunks, and put the nearest unit
+    # statement ("(in millions)") on table chunks without one. On by default since 2026-12-28:
+    # small, consistent gain on tables, no harm seen (docs/evaluation.md, experiments 3 and 4).
+    # False gives the plain chunks; use its own ES_INDEX and VECTOR_TABLE for an ablation.
+    chunk_carry_headers: bool = True
+    chunk_carry_units: bool = True
 
     openai_api_key: SecretStr | None = None  # needed only for generation
     openai_model: str = "gpt-6-luna"
