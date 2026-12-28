@@ -12,7 +12,6 @@ from evals.judge_report import judge_answer_row, summarize_run
 from rag.chunking import Chunk
 from rag.config import Settings
 from tests.fakes import FakeResponsesClient
-from tests.markers import requires_dataset
 
 YES = Verdict(grounded_reasoning="g", grounded=True, correct_reasoning="c", correct=True)
 
@@ -30,7 +29,6 @@ def test_score_separates_bad_answers_caught_from_good_ones_failed() -> None:
     }
 
 
-@requires_dataset
 def test_an_always_yes_judge_catches_nothing(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
@@ -48,7 +46,6 @@ def test_an_always_yes_judge_catches_nothing(
     assert judge_report.score(rows, "grounded")["caught"] == (0, 17)
 
 
-@requires_dataset
 def test_a_failed_call_is_recorded_and_the_run_carries_on() -> None:
     rows = judge_report.judge_labels(
         FakeResponsesClient(parsed=False),  # type: ignore[arg-type]
@@ -109,7 +106,6 @@ def test_summary_attributes_wrong_answers_by_whether_retrieval_hit() -> None:
     assert "wrong, generation: 1  b" in report
 
 
-@requires_dataset
 def test_a_new_report_archives_the_previous_one_of_the_same_configuration(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

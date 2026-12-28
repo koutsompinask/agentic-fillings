@@ -1,0 +1,954 @@
+# Text of every chunk cited by the labelled answers (labels.yaml, labels_synthetic.yaml),
+# as chunked when they were produced. Generated: uv run python -m evals.label_passages
+# Chunks the chunker produces today may differ; these are the ones the labels refer to.
+amazon#246:
+  doc_id: amazon
+  doc_code: AMAZON
+  doc_title: AMAZON COM INC - Form 10-K, fiscal year ended 2025-12-31
+  section: AWS
+  index: 246
+  text: 'AWS
+
+    Net sales | 90,757 | 107,556 | 128,725
+
+    Operating expenses | 66,126 | 67,722 | 83,119
+
+    Operating income | 24,631 | 39,834 | 45,606
+
+    Consolidated
+
+    Net sales | 574,785 | 637,959 | 716,924
+
+    Operating expenses | 537,933 | 569,366 | 636,949
+
+    Operating income | 36,852 | 68,593 | 79,975
+
+    Total non-operating income | 705 | 21 | 17,336
+
+    Provision for income taxes | ( 7,120 ) | ( 9,265 ) | ( 19,087 )
+
+    Equity-method investment activity, net of tax | ( 12 ) | ( 101 ) | ( 554 )
+
+    Net income | 30,425 | 59,248 | 77,670
+
+    Net sales by groups of similar products and services, which also have similar economic characteristics,
+    is as follows (in millions):
+
+    Year Ended December 31,
+
+    2023 | 2024 | 2025
+
+    Net Sales:
+
+    Online stores (1) | 231,872 | 247,029 | 269,287
+
+    Physical stores (2) | 20,030 | 21,215 | 22,561
+
+    Third-party seller services (3) | 140,053 | 156,146 | 172,162
+
+    Advertising services (4) | 46,906 | 56,214 | 68,635
+
+    Subscription services (5) | 40,209 | 44,374 | 49,619
+
+    AWS | 90,757 | 107,556 | 128,725
+
+    Other (6) | 4,958 | 5,425 | 5,935
+
+    Consolidated | 574,785 | 637,959 | 716,924'
+  id: amazon#246
+apple#145:
+  doc_id: apple
+  doc_code: APPLE
+  doc_title: Apple Inc. - Form 10-K, fiscal year ended 2026-09-26
+  section: Foreign Exchange Rate Risk
+  index: 145
+  text: 'Apple Inc. | 2026 Form 10-K | 30
+
+    Item 8. Financial Statements and Supplementary Data
+
+    Index to Consolidated Financial Statements | Page
+
+    Consolidated Statements of Operations for the years ended September 26, 2026, September 27, 2025 and
+    September 28, 2024 | 32
+
+    Consolidated Statements of Comprehensive Income for the years ended September 26, 2026, September
+    27, 2025 and September 28, 2024 | 33
+
+    Consolidated Balance Sheets as of September 26, 2026 and September 27, 2025 | 34
+
+    Consolidated Statements of Shareholders’ Equity for the years ended September 26, 2026, September
+    27, 2025 and September 28, 2024 | 35
+
+    Consolidated Statements of Cash Flows for the years ended September 26, 2026, September 27, 2025 and
+    September 28, 2024 | 36
+
+    Notes to Consolidated Financial Statements | 37
+
+    Reports of Independent Registered Public Accounting Firm | 54
+
+    All financial statement schedules have been omitted, since the required information is not applicable
+    or is not present in amounts sufficient to require submission of the schedule, or because the information
+    required is included in the consolidated financial statements and accompanying notes.
+
+    Apple Inc. | 2026 Form 10-K | 31
+
+    Apple Inc.'
+  id: apple#145
+apple#146:
+  doc_id: apple
+  doc_code: APPLE
+  doc_title: Apple Inc. - Form 10-K, fiscal year ended 2026-09-26
+  section: CONSOLIDATED STATEMENTS OF OPERATIONS
+  index: 146
+  text: 'CONSOLIDATED STATEMENTS OF OPERATIONS
+
+    (In millions, except number of shares, which are reflected in thousands, and per-share amounts)
+
+    Years Ended
+
+    September 26, 2026 | September 27, 2025 | September 28, 2024
+
+    Net sales:
+
+    Products | 355,533 | 307,003 | 294,866
+
+    Services | 123,301 | 109,158 | 96,169
+
+    Total net sales | 478,834 | 416,161 | 391,035
+
+    Cost of sales:
+
+    Products | 215,874 | 194,116 | 185,233
+
+    Services | 29,358 | 26,844 | 25,119
+
+    Total cost of sales | 245,232 | 220,960 | 210,352
+
+    Gross margin | 233,602 | 195,201 | 180,683
+
+    Operating expenses:
+
+    Research and development | 45,765 | 34,550 | 31,370
+
+    Selling, general and administrative | 29,774 | 27,601 | 26,097
+
+    Total operating expenses | 75,539 | 62,151 | 57,467
+
+    Operating income | 158,063 | 133,050 | 123,216
+
+    Other income/(expense), net | 1,174 | ( 321 ) | 269
+
+    Income before provision for income taxes | 159,237 | 132,729 | 123,485
+
+    Provision for income taxes | 27,062 | 20,719 | 29,749
+
+    Net income | 132,175 | 112,010 | 93,736
+
+    Earnings per share:
+
+    Basic | 9.01 | 7.49 | 6.11
+
+    Diluted | 8.98 | 7.46 | 6.08
+
+    Shares used in computing earnings per share:
+
+    Basic | 14,661,935 | 14,948,500 | 15,343,783
+
+    Diluted | 14,720,306 | 15,004,697 | 15,408,095
+
+    See accompanying Notes to Consolidated Financial Statements.
+
+    Apple Inc. | 2026 Form 10-K | 32
+
+    Apple Inc.'
+  id: apple#146
+apple#147:
+  doc_id: apple
+  doc_code: APPLE
+  doc_title: Apple Inc. - Form 10-K, fiscal year ended 2026-09-26
+  section: CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+  index: 147
+  text: 'CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+
+    (In millions)
+
+    Years Ended
+
+    September 26, 2026 | September 27, 2025 | September 28, 2024
+
+    Net income | 132,175 | 112,010 | 93,736
+
+    Other comprehensive income/(loss):
+
+    Change in foreign currency translation, net of tax | 12 | ( 267 ) | 395
+
+    Change in unrealized gains/losses on derivative instruments, net of tax:
+
+    Change in fair value of derivative instruments | 539 | 849 | ( 832 )
+
+    Adjustment for net (gains)/losses realized and included in net income | 5 | ( 212 ) | ( 1,337 )
+
+    Total change in unrealized gains/losses on derivative instruments | 544 | 637 | ( 2,169 )
+
+    Change in unrealized gains/losses on marketable debt securities, net of tax:
+
+    Change in fair value of marketable debt securities | ( 1,464 ) | 817 | 5,850
+
+    Adjustment for net (gains)/losses realized and included in net income | 57 | 414 | 204
+
+    Total change in unrealized gains/losses on marketable debt securities | ( 1,407 ) | 1,231 | 6,054
+
+    Total other comprehensive income/(loss) | ( 851 ) | 1,601 | 4,280
+
+    Total comprehensive income | 131,324 | 113,611 | 98,016
+
+    See accompanying Notes to Consolidated Financial Statements.
+
+    Apple Inc. | 2026 Form 10-K | 33
+
+    Apple Inc.'
+  id: apple#147
+apple#150:
+  doc_id: apple
+  doc_code: APPLE
+  doc_title: Apple Inc. - Form 10-K, fiscal year ended 2026-09-26
+  section: CONSOLIDATED STATEMENTS OF SHAREHOLDERS’ EQUITY
+  index: 150
+  text: 'CONSOLIDATED STATEMENTS OF SHAREHOLDERS’ EQUITY
+
+    (In millions, except per-share amounts)
+
+    Years Ended
+
+    September 26, 2026 | September 27, 2025 | September 28, 2024
+
+    Total shareholders’ equity, beginning balances | 73,733 | 56,950 | 62,146
+
+    Common stock and additional paid-in capital:
+
+    Beginning balances | 93,568 | 83,276 | 73,812
+
+    Common stock issued | 1,603 | 1,498 | 1,423
+
+    Common stock withheld related to net share settlement of equity awards | ( 4,918 ) | ( 4,452 ) | (
+    3,993 )
+
+    Share-based compensation | 14,562 | 13,246 | 12,034
+
+    Ending balances | 104,815 | 93,568 | 83,276
+
+    Retained earnings/(Accumulated deficit):
+
+    Beginning balances | ( 14,264 ) | ( 19,154 ) | ( 214 )
+
+    Net income | 132,175 | 112,010 | 93,736
+
+    Dividends and dividend equivalents declared | ( 15,704 ) | ( 15,413 ) | ( 15,218 )
+
+    Common stock withheld related to net share settlement of equity awards | ( 2,022 ) | ( 1,655 ) | (
+    1,612 )
+
+    Common stock repurchased | ( 86,485 ) | ( 90,052 ) | ( 95,846 )
+
+    Ending balances | 13,700 | ( 14,264 ) | ( 19,154 )
+
+    Accumulated other comprehensive loss:
+
+    Beginning balances | ( 5,571 ) | ( 7,172 ) | ( 11,452 )
+
+    Other comprehensive income/(loss) | ( 851 ) | 1,601 | 4,280
+
+    Ending balances | ( 6,422 ) | ( 5,571 ) | ( 7,172 )
+
+    Total shareholders’ equity, ending balances | 112,093 | 73,733 | 56,950'
+  id: apple#150
+apple#183:
+  doc_id: apple
+  doc_code: APPLE
+  doc_title: Apple Inc. - Form 10-K, fiscal year ended 2026-09-26
+  section: Note 9 – Leases
+  index: 183
+  text: 'The following table shows ROU assets and lease liabilities, and the associated financial statement
+    line items, as of September 26, 2026 and September 27, 2025 (in millions):
+
+    Lease-Related Assets and Liabilities | Financial Statement Line Items | 2026 | 2025
+
+    Right-of-use assets:
+
+    Operating leases | Other non-current assets | 11,636 | 11,205
+
+    Finance leases | Property, plant and equipment, net | 1,179 | 1,033
+
+    Total right-of-use assets | 12,815 | 12,238
+
+    Lease liabilities:
+
+    Operating leases | Other current liabilities | 1,554 | 1,579
+
+    Other non-current liabilities | 11,358 | 10,911
+
+    Finance leases | Other current liabilities | 700 | 538
+
+    Other non-current liabilities | 756 | 692
+
+    Total lease liabilities | 14,368 | 13,720
+
+    Apple Inc. | 2026 Form 10-K | 47
+
+    Lease liability maturities as of September 26, 2026, are as follows (in millions):
+
+    Operating Leases | Finance Leases | Total
+
+    2027 | 1,980 | 725 | 2,705
+
+    2028 | 2,053 | 69 | 2,122
+
+    2029 | 1,921 | 125 | 2,046
+
+    2030 | 1,617 | 56 | 1,673
+
+    2031 | 1,410 | 47 | 1,457
+
+    Thereafter | 6,362 | 764 | 7,126
+
+    Total undiscounted liabilities | 15,343 | 1,786 | 17,129
+
+    Less: Imputed interest | ( 2,431 ) | ( 330 ) | ( 2,761 )
+
+    Total lease liabilities | 12,912 | 1,456 | 14,368'
+  id: apple#183
+apple#184:
+  doc_id: apple
+  doc_code: APPLE
+  doc_title: Apple Inc. - Form 10-K, fiscal year ended 2026-09-26
+  section: Note 9 – Leases
+  index: 184
+  text: 'Thereafter | 6,362 | 764 | 7,126
+
+    Total undiscounted liabilities | 15,343 | 1,786 | 17,129
+
+    Less: Imputed interest | ( 2,431 ) | ( 330 ) | ( 2,761 )
+
+    Total lease liabilities | 12,912 | 1,456 | 14,368
+
+    The weighted-average remaining lease term related to the Company’s lease liabilities as of September
+    26, 2026 and September 27, 2025 was 9.7 years and 9.8 years, respectively. The discount rate related
+    to the Company’s lease liabilities as of September 26, 2026 and September 27, 2025 was 3.6% and 3.4%,
+    respectively. The discount rates related to the Company’s lease liabilities are generally based on
+    estimates of the Company’s incremental borrowing rate, as the discount rates implicit in the Company’s
+    leases cannot be readily determined.
+
+    As of September 26, 2026, the Company had $644 million of fixed payment obligations under additional
+    leases, primarily for corporate facilities and retail space, that had not yet commenced. These leases
+    are expected to commence between 2027 and 2029, with lease terms ranging from 1 year to 20 years.'
+  id: apple#184
+boeing#173:
+  doc_id: boeing
+  doc_code: BOEING
+  doc_title: BOEING CO - Form 10-K, fiscal year ended 2025-12-31
+  section: The Boeing Company and Subsidiaries
+  index: 173
+  text: 'The Boeing Company and Subsidiaries
+
+    Consolidated Statements of Financial Position
+
+    (Dollars in millions, except per share data)
+
+    December 31, | 2025 | 2024
+
+    Assets
+
+    Cash and cash equivalents | $ 10,921 | $ 13,801
+
+    Short-term and other investments | 18,479 | 12,481
+
+    Accounts receivable, net | 2,921 | 2,631
+
+    Unbilled receivables, net | 9,158 | 8,363
+
+    Current portion of financing receivables, net | 207
+
+    Inventories | 84,679 | 87,550
+
+    Other current assets, net | 2,301 | 2,965
+
+    Total current assets | 128,459 | 127,998
+
+    Financing receivables and operating lease equipment, net | 241 | 314
+
+    Property, plant and equipment, net | 15,361 | 11,412
+
+    Goodwill | 17,275 | 8,084
+
+    Acquired intangible assets, net | 1,567 | 1,957
+
+    Deferred income taxes | 107 | 185
+
+    Investments | 1,048 | 999
+
+    Other assets, net of accumulated amortization of $ 1,014 and $ 1,085 | 4,177 | 5,414
+
+    Total assets | $ 168,235 | $ 156,363'
+  id: boeing#173
+boeing#196:
+  doc_id: boeing
+  doc_code: BOEING
+  doc_title: BOEING CO - Form 10-K, fiscal year ended 2025-12-31
+  section: Research and Development
+  index: 196
+  text: 'Research and Development
+
+    Research and development includes costs incurred for experimentation, design and testing, as well
+    as bid and proposal efforts related to government products and services, which are expensed as incurred
+    unless the costs are related to certain contractual arrangements with customers. Costs that are incurred
+    pursuant to such contractual arrangements are recorded over the period that revenue is recognized,
+    consistent with our long-term contract accounting policy. We have certain research and development
+    arrangements with customers that meet the conditions for best efforts research and development accounting.
+    Accordingly, the amounts funded by the customer are recognized as an offset to our research and development
+    expense rather than as contract revenues. Research and development expense, net included bid and proposal
+    costs of $161, $179 and $188 in 2025, 2024 and 2023, respectively.'
+  id: boeing#196
+boeing#337:
+  doc_id: boeing
+  doc_code: BOEING
+  doc_title: BOEING CO - Form 10-K, fiscal year ended 2025-12-31
+  section: For the year ended December 31, 2025
+  index: 337
+  text: 'United States | 48,083 | 36,171 | 45,380
+
+    Estimated potential concessions and other considerations to 737 MAX customers, net of insurance recoveries
+    | ( 443 ) | 27
+
+    Total revenues | $ 89,463 | $ 66,517 | $ 77,794
+
+    Revenues from the U.S. government (including FMS), primarily recorded at BDS and BGS, represented
+    35%, 42% and 37% of consolidated revenues for 2025, 2024 and 2023, respectively. Approximately 4%
+    and 3% of operating assets were located outside the United States as of December 31, 2025 and 2024.
+
+    The following tables present BCA, BDS and BGS revenues from contracts with customers disaggregated
+    in a number of ways, such as geographic location, contract type and the method of revenue recognition.
+    We believe these best depict how the nature, amount, timing and uncertainty of our revenues and cash
+    flows are affected by economic factors.
+
+    BCA revenues by customer location consisted of the following:
+
+    Years ended December 31, | 2025 | 2024 | 2023
+
+    Revenue from contracts with customers:
+
+    Asia | $ 11,733 | $ 8,060 | $ 6,328
+
+    Europe | 6,536 | 3,956 | 6,172
+
+    Middle East | 4,202 | 2,012 | 4,311
+
+    Other non-U.S. | 2,504 | 1,815 | 2,431
+
+    Total non-U.S. revenues | 24,975 | 15,843 | 19,242
+
+    United States | 16,357 | 7,326 | 14,501
+
+    Estimated potential concessions and other considerations to 737 MAX customers, net of insurance recoveries
+    | ( 443 ) | 27
+
+    Total revenues from contracts with customers | 41,332 | 22,726 | 33,770'
+  id: boeing#337
+cocacola#256:
+  doc_id: cocacola
+  doc_code: COCACOLA
+  doc_title: COCA COLA CO - Form 10-K, fiscal year ended 2025-12-31
+  section: Cash Flows from Operating Activities
+  index: 256
+  text: 'Cash Flows from Operating Activities
+
+    Net cash provided by operating activities for the years ended December 31, 2025 and 2024 was $7,408
+    million and $6,805 million, respectively, an increase of $603 million, or 9%. This increase was primarily
+    driven by strong cash operating results, lower tax payments, the timing of changes in working capital
+    and lower contributions to The Coca-Cola Foundation compared to the prior year. These items were partially
+    offset by the prior year benefit of the trade accounts receivable factoring program and higher transfers
+    of surplus non-U.S. plan assets from pension trusts to general assets of the Company in the prior
+    year. The increase was also partially offset by unfavorable hedging activity, higher marketing payments,
+    tax deposits related to Israel and Vietnam, and higher net interest payments.
+
+    Additionally, the activity in 2025 included $6.1 billion of the $6.2 billion final milestone payment
+    for fairlife. The activity in 2024 included the $6.0 billion IRS Tax Litigation Deposit.
+
+    Refer to Note 12 of Notes to Consolidated Financial Statements for additional information on the tax
+    payment to the IRS. Refer to Note 14 of Notes to Consolidated Financial Statements for additional
+    information on the pension transfer. Refer to Note 18 of Notes to Consolidated Financial Statements
+    for additional information on our milestone payment for fairlife.'
+  id: cocacola#256
+cocacola#289:
+  doc_id: cocacola
+  doc_code: COCACOLA
+  doc_title: COCA COLA CO - Form 10-K, fiscal year ended 2025-12-31
+  section: THE COCA-COLA COMPANY AND SUBSIDIARIES
+  index: 289
+  text: 'THE COCA-COLA COMPANY AND SUBSIDIARIES
+
+    CONSOLIDATED STATEMENTS OF CASH FLOWS
+
+    (In millions)
+
+    Year Ended December 31, | 2025 | 2024 | 2023
+
+    Operating Activities
+
+    Consolidated net income | 13,137 | 10,649 | 10,703
+
+    Adjustments to reconcile consolidated net income to net cash provided by operating activities:
+
+    Depreciation and amortization | 1,050 | 1,075 | 1,128
+
+    Stock-based compensation expense | 279 | 286 | 254
+
+    Deferred income taxes | 517 | ( 11 ) | ( 2 )
+
+    Equity (income) loss — net of dividends | ( 1,038 ) | ( 802 ) | ( 1,019 )
+
+    Foreign currency adjustments | 191 | ( 110 ) | 175
+
+    Significant (gains) losses — net | ( 713 ) | ( 1,737 ) | ( 492 )
+
+    Other operating charges | 1,052 | 4,000 | 1,741
+
+    Other items | 141 | ( 311 ) | ( 43 )
+
+    Net change in operating assets and liabilities | ( 7,208 ) | ( 6,234 ) | ( 846 )
+
+    Net Cash Provided by Operating Activities | 7,408 | 6,805 | 11,599'
+  id: cocacola#289
+exxonmobil#117:
+  doc_id: exxonmobil
+  doc_code: EXXONMOBIL
+  doc_title: EXXON MOBIL CORP - Form 10-K, fiscal year ended 2025-12-31
+  section: FREQUENTLY USED TERMS
+  index: 117
+  text: 'FREQUENTLY USED TERMS
+
+    Return on Average Capital Employed (Non-GAAP)
+
+    Return on average capital employed (ROCE) is a performance measure ratio. From the perspective of
+    the business segments, ROCE is annual business segment earnings divided by average business segment
+    capital employed (average of beginning and end-of-year amounts). These segment earnings include ExxonMobil’s
+    share of segment earnings of equity companies, consistent with our capital employed definition, and
+    exclude the cost of financing. The Corporation’s total ROCE is net income attributable to ExxonMobil
+    excluding the after-tax cost of financing, divided by total corporate average capital employed. The
+    Corporation has consistently applied its ROCE definition for many years and views it as one of the
+    best measures of historical capital productivity in our capital-intensive, long-term industry. Additional
+    measures, which are more cash flow based, are used to make investment decisions.
+
+    Return on Average Capital Employed (millions of dollars) | 2025 | 2024 | 2023
+
+    Net income (loss) attributable to ExxonMobil | 28,844 | 33,680 | 36,010'
+  id: exxonmobil#117
+jpmorgan#536:
+  doc_id: jpmorgan
+  doc_code: JPMORGAN
+  doc_title: JPMORGAN CHASE & CO - Form 10-K, fiscal year ended 2025-12-31
+  section: Noninterest expense
+  index: 536
+  text: 'Noninterest expense
+
+    Compensation expense | 54,487 | 51,357 | 46,465
+
+    Occupancy expense | 5,461 | 5,026 | 4,590
+
+    Technology, communications and equipment expense | 11,029 | 9,831 | 9,246
+
+    Professional and outside services | 12,356 | 11,057 | 10,235
+
+    Marketing | 5,531 | 4,974 | 4,591
+
+    Other expense | 6,776 | 9,552 | 12,045
+
+    Total noninterest expense | 95,640 | 91,797 | 87,172
+
+    Income before income tax expense | 72,595 | 75,081 | 61,612
+
+    Income tax expense | 15,547 | 16,610 | 12,060
+
+    Net income | 57,048 | 58,471 | 49,552
+
+    Net income applicable to common stockholders | 55,681 | 56,868 | 47,760
+
+    Net income per common share data
+
+    Basic earnings per share | 20.05 | 19.79 | 16.25
+
+    Diluted earnings per share | 20.02 | 19.75 | 16.23
+
+    Weighted-average basic shares | 2,776.5 | 2,873.9 | 2,938.6
+
+    Weighted-average diluted shares | 2,781.5 | 2,879.0 | 2,943.1
+
+    The Notes to Consolidated Financial Statements are an integral part of these statements.
+
+    JPMorgan Chase & Co./2025 Form 10-K | 165
+
+    JPMorgan Chase & Co.
+
+    Consolidated statements of comprehensive income
+
+    Year ended December 31, (in millions) | 2025 | 2024 | 2023
+
+    Net income | 57,048 | 58,471 | 49,552
+
+    Other comprehensive income/(loss), after–tax
+
+    Unrealized gains/(losses) on investment securities | 3,569 | ( 87 ) | 5,381
+
+    Translation adjustments, net of hedges | 1,339 | ( 858 ) | 329
+
+    Fair value hedges | 64 | ( 87 ) | ( 101 )'
+  id: jpmorgan#536
+jpmorgan#676:
+  doc_id: jpmorgan
+  doc_code: JPMORGAN
+  doc_title: JPMORGAN CHASE & CO - Form 10-K, fiscal year ended 2025-12-31
+  section: Derivatives netting
+  index: 676
+  text: 'Derivatives netting
+
+    The following tables present, as of December 31, 2025 and 2024, gross and net derivative receivables
+    and payables by contract and settlement type. Derivative receivables and payables, as well as the
+    related cash collateral from the same counterparty, have been netted on the Consolidated balance sheets
+    where the Firm has obtained an appropriate legal opinion with respect to the master netting agreement.
+    Where such a legal opinion has not been either sought or obtained, amounts are not eligible for netting
+    on the Consolidated balance sheets, and those derivative receivables and payables are shown separately
+    in the tables.
+
+    In addition to the cash collateral received and transferred that is presented on a net basis with
+    derivative receivables and payables, the Firm receives and transfers additional collateral (financial
+    instruments and cash). These amounts mitigate counterparty credit risk associated with the Firm’s
+    derivative instruments, but are not eligible for net presentation:
+
+    •collateral that consists of liquid securities and other cash collateral held at third-party custodians,
+    which are shown separately as "Collateral not nettable on the Consolidated balance sheets" in the
+    tables, up to the fair value exposure amount. For the purpose of this disclosure, the definition of
+    liquid securities is consistent with the definition of high quality liquid assets as defined in the
+    LCR rule;
+
+    •the amount of collateral held or transferred that exceeds the fair value exposure at the individual
+    counterparty level, as of the date presented, which is excluded from the tables; and'
+  id: jpmorgan#676
+microsoft#283:
+  doc_id: microsoft
+  doc_code: MICROSOFT
+  doc_title: MICROSOFT CORP - Form 10-K, fiscal year ended 2026-06-30
+  section: PART II
+  index: 283
+  text: 'PART II
+
+    Item 8
+
+    Activity for All Stock Plans
+
+    The fair value of stock awards was estimated on the date of grant using the following assumptions:
+
+    Year Ended June 30, | 2026 | 2025 | 2024
+
+    Dividends per share (quarterly amounts) | 0.83 – 0.91 | 0.75 – 0.83 | 0.68 – 0.75
+
+    Interest rates | 3.4 % – 4.5 % | 3.4 % – 5.5 % | 3.8 % – 5.6 %
+
+    During fiscal year 2026, the following activity occurred under our stock plans:
+
+    Shares | Weighted Average Grant-Date Fair Value'
+  id: microsoft#283
+microsoft#43:
+  doc_id: microsoft
+  doc_code: MICROSOFT
+  doc_title: MICROSOFT CORP - Form 10-K, fiscal year ended 2026-06-30
+  section: INFORMATION ABOUT OUR EXECUTIVE OFFICERS
+  index: 43
+  text: 'Mr. Althoff was appointed Chief Executive Officer, Microsoft Commercial Business in October 2025.
+    He previously served as Executive Vice President and Chief Commercial Officer since July 2021. He
+    served as Executive Vice President, Worldwide Commercial Business from July 2017 until July 2021.
+    Prior to that, Mr. Althoff served as the President of Microsoft North America. Mr. Althoff joined
+    Microsoft in March 2013 as President of Microsoft North America. Mr. Althoff also serves on the Board
+    of Directors of Ecolab Inc. and General Electric Company, operating as GE Aerospace.
+
+    Ms. Coleman was appointed Executive Vice President and Chief Human Resources Officer in March 2025.
+    She previously served as Corporate Vice President, Human Resources and Corporation Functions since
+    January 2021. Prior to that, Ms. Coleman served as Vice President Human Resources and Corporate Functions
+    since September 2020. Since joining Microsoft in 2009, Ms. Coleman has held various positions of increasing
+    authority.
+
+    Ms. Hood was appointed Executive Vice President and Chief Financial Officer in July 2013, subsequent
+    to her appointment as Chief Financial Officer in May 2013. From 2010 to 2013, Ms. Hood was Chief Financial
+    Officer of the Microsoft Business Division. Since joining Microsoft in 2002, Ms. Hood has also held
+    finance-related positions in the Server and Tools Business and the corporate finance organization.'
+  id: microsoft#43
+microsoft#44:
+  doc_id: microsoft
+  doc_code: MICROSOFT
+  doc_title: MICROSOFT CORP - Form 10-K, fiscal year ended 2026-06-30
+  section: INFORMATION ABOUT OUR EXECUTIVE OFFICERS
+  index: 44
+  text: 'Mr. Numoto was appointed Executive Vice President and Chief Marketing Officer in October 2023.
+    He served as Executive Vice President and Commercial Chief Marketing Officer from March 2020. Mr.
+    Numoto served as a Corporate Vice President, Cloud Marketing from January 2012. Prior to that, Mr.
+    Numoto served as a Corporate Vice President for Office 365 Marketing from 2004, where he led the transformation
+    from traditional on-premises packaged software to the introduction of Office 365. Since joining Microsoft
+    in 1997, Mr. Numoto has held multiple roles in Windows Program Management and Office Marketing.
+
+    Mr. Smith was appointed Vice Chair and President in September 2021. Prior to that, he served as President
+    and Chief Legal Officer since September 2015. He served as Executive Vice President, General Counsel,
+    and Secretary from 2011 to 2015, and served as Senior Vice President, General Counsel, and Secretary
+    from 2001 to 2011. Mr. Smith was also named Chief Compliance Officer in 2002. Since joining Microsoft
+    in 1993, he was Deputy General Counsel for Worldwide Sales and previously was responsible for managing
+    the European Law and Corporate Affairs Group, based in Paris. Mr. Smith also serves on the Board of
+    Directors of Netflix, Inc.'
+  id: microsoft#44
+pfizer#148:
+  doc_id: pfizer
+  doc_code: PFIZER
+  doc_title: PFIZER INC - Form 10-K, fiscal year ended 2025-12-31
+  section: DEVELOPMENT, REGULATORY APPROVAL AND MARKETING OF PRODUCTS
+  index: 148
+  text: 'DEVELOPMENT, REGULATORY APPROVAL AND MARKETING OF PRODUCTS
+
+    The discovery and development of drugs, vaccines and biological products are time consuming, costly
+    and unpredictable. The outcome is inherently uncertain and involves a high degree of risk due to the
+    following factors, among others:
+
+    Pfizer Inc. | 2025 Form 10-K | 20
+
+    •The process from early discovery to design and adequate implementation of clinical trials to regulatory
+    approval can take many years and have high costs.
+
+    •We may have difficulties recruiting and enrolling patients for clinical trials on a consistent basis.
+
+    •Product candidates can and do fail at any stage of the process, including as the result of unfavorable
+    pre-clinical and clinical trial results, or unfavorable new pre-clinical or clinical data and further
+    analyses of existing pre-clinical or clinical data, including results that may not support further
+    clinical development of the product candidate or indication.
+
+    •Regulatory decisions or feedback could impact the future development of our product candidates, including
+    our vaccine candidates such as our next generation pneumococcal conjugate vaccine candidate.
+
+    •We may need to amend our clinical trial protocols or conduct additional clinical trials under certain
+    circumstances, for example, to further assess appropriate dosage or collect additional safety data.
+
+    •We may not be able to meet anticipated pre-clinical or clinical endpoints, commencement and/or completion
+    dates for our pre-clinical or clinical trials, regulatory submission dates, regulatory approval dates
+    and/or launch dates.'
+  id: pfizer#148
+pfizer#248:
+  doc_id: pfizer
+  doc_code: PFIZER
+  doc_title: PFIZER INC - Form 10-K, fiscal year ended 2025-12-31
+  section: Revenue
+  index: 248
+  text: 'Int’l. | — | — | — | —
+
+    Worldwide | 2,194 | 2,039 | 8 | 8
+
+    Padcev | $1,940 Up 22% (operationally) | U.S. | 1,902 | 1,561 | 22 | Growth primarily driven by increased
+    market share in first line locally advanced or metastatic urothelial cancer (la/mUC), as well as by
+    a one-time favorable impact associated with transition to a wholesaler distribution model in the U.S.
+
+    Int’l. | 38 | 27 | 42 | 43
+
+    Worldwide | 1,940 | 1,588 | 22 | 22
+
+    Nurtec ODT/Vydura | $1,424 Up 13% (operationally) | U.S. | 1,322 | 1,193 | 11 | Growth primarily driven
+    by strong demand in the U.S. and recent launches in certain international markets, partially offset
+    by lower net price in the U.S. mainly due to unfavorable changes in channel mix.
+
+    Int’l. | 102 | 69 | 46 | 44
+
+    Worldwide | 1,424 | 1,263 | 13 | 13
+
+    Pfizer Inc. | 2025 Form 10-K | 38'
+  id: pfizer#248
+pfizer#306:
+  doc_id: pfizer
+  doc_code: PFIZER
+  doc_title: PFIZER INC - Form 10-K, fiscal year ended 2025-12-31
+  section: Consolidated Balance Sheets
+  index: 306
+  text: 'Consolidated Balance Sheets
+
+    Pfizer Inc. and Subsidiary Companies
+
+    As of December 31,
+
+    (MILLIONS, EXCEPT PER SHARE DATA) | 2025 | 2024
+
+    Assets
+
+    Cash and cash equivalents | 1,142 | 1,043
+
+    Short-term investments | 12,454 | 19,434
+
+    Trade accounts receivable, net of allowance for doubtful accounts: 2025—$ 427 ; 2024—$ 438 | 11,874
+    | 11,463
+
+    Inventories | 10,654 | 10,851
+
+    Current tax assets | 3,967 | 3,314
+
+    Other current assets | 2,808 | 4,253
+
+    Total current assets | 42,898 | 50,358
+
+    Long-term investments | 1,621 | 2,228
+
+    Property, plant and equipment, net | 19,317 | 18,393
+
+    Identifiable intangible assets, net | 53,731 | 55,411
+
+    Goodwill | 71,264 | 68,527
+
+    Noncurrent deferred tax assets and other noncurrent tax assets | 9,699 | 8,662
+
+    Other noncurrent assets | 9,631 | 9,817
+
+    Total assets | 208,160 | 213,396'
+  id: pfizer#306
+pfizer#402:
+  doc_id: pfizer
+  doc_code: PFIZER
+  doc_title: PFIZER INC - Form 10-K, fiscal year ended 2025-12-31
+  section: Uncertain Tax Positions
+  index: 402
+  text: '•The majority of these unrecognized tax benefits, if recognized, would impact our effective income
+    tax rate.
+
+    The reconciliation of the beginning and ending amounts of gross unrecognized tax benefits follows:
+
+    (MILLIONS) | 2025 | 2024 | 2023
+
+    Balance, beginning | ( 4,530 ) | ( 4,802 ) | ( 4,494 )
+
+    Acquisitions | ( 4 ) | 8 | ( 46 )
+
+    Increases based on tax positions taken during a prior period (a), (b) | ( 298 ) | ( 934 ) | ( 158
+    )
+
+    Decreases based on tax positions taken during a prior period (a), (c) | 197 | 599 | 310
+
+    Decreases based on settlements for a prior period (c), (d) | 112 | 911 | 85
+
+    Increases based on tax positions taken during the current period (a) | ( 375 ) | ( 433 ) | ( 515 )
+
+    Impact of foreign exchange | ( 54 ) | 52 | ( 44 )
+
+    Other, net (a), (e) | 206 | 70 | 58
+
+    Balance, ending (f) | ( 4,746 ) | ( 4,530 ) | ( 4,802 )
+
+    (a)Primarily included in Provision/(benefit) for taxes on income.
+
+    (b)In 2024, the amount includes a gross unrecognized tax benefit associated with the filing of an
+    amended income tax return related to the Transition Tax liability under the TCJA.
+
+    (c)In 2024, the amount primarily related to effectively settling certain issues with the U.S. and
+    foreign tax authorities. See Note 5A.
+
+    (d)Primarily related to cash payments and reductions of tax attributes.'
+  id: pfizer#402
+tesla#200:
+  doc_id: tesla
+  doc_code: TESLA
+  doc_title: Tesla, Inc. - Form 10-K, fiscal year ended 2025-12-31
+  section: Equity
+  index: 200
+  text: 'Equity
+
+    Stockholders’ equity
+
+    Preferred stock; $ 0.001 par value; 100 shares authorized; no shares issued and outstanding | — |
+    —
+
+    Common stock; $ 0.001 par value; 6,000 shares authorized; 3,751 and 3,216 shares issued and outstanding
+    as of December 31, 2025 and 2024, respectively | 3 | 3
+
+    Additional paid-in capital | 42,770 | 38,371
+
+    Accumulated other comprehensive income (loss) | 361 | ( 670 )
+
+    Retained earnings | 39,003 | 35,209
+
+    Total stockholders’ equity | 82,137 | 72,913
+
+    Noncontrolling interests in subsidiaries | 670 | 704
+
+    Total liabilities and equity | 137,806 | 122,070
+
+    The accompanying notes are an integral part of these consolidated financial statements.
+
+    Tesla, Inc.'
+  id: tesla#200
+tesla#256:
+  doc_id: tesla
+  doc_code: TESLA
+  doc_title: Tesla, Inc. - Form 10-K, fiscal year ended 2025-12-31
+  section: Inventory Valuation
+  index: 256
+  text: 'Should our estimates of future selling prices or production costs change, additional and potentially
+    material write-downs may be required. A small change in our estimates may result in a material charge
+    to our reported financial results.
+
+    Operating Lease Vehicles
+
+    Vehicles that are leased as part of our direct vehicle leasing program are classified as operating
+    lease vehicles at cost less accumulated depreciation. We generally depreciate their cost, less residual
+    value, using the straight-line-method to cost of automotive leasing revenue over the contractual period.
+    The gross cost of operating lease vehicles as of December 31, 2025 and 2024 was $6.12 billion and
+    $7.03 billion, respectively. Operating lease vehicles on the consolidated balance sheets are presented
+    net of accumulated depreciation of $1.21 billion and $1.45 billion as of December 31, 2025 and 2024,
+    respectively.'
+  id: tesla#256
+walmart#170:
+  doc_id: walmart
+  doc_code: WALMART
+  doc_title: Walmart Inc. - Form 10-K, fiscal year ended 2026-01-31
+  section: Net Cash Provided by Operating Activities
+  index: 170
+  text: 'Net Cash Provided by Operating Activities
+
+    Fiscal Years Ended January 31,
+
+    (Amounts in millions) | 2026 | 2025 | 2024
+
+    Net cash provided by operating activities | 41,565 | 36,443 | 35,726
+
+    Net cash provided by operating activities increased $5.1 billion for fiscal 2026 when compared to
+    the previous fiscal year. The increase is primarily due to an increase in cash provided by operating
+    income, lower cash tax payments and timing of certain payments. The increase in net cash provided
+    by operating activities for fiscal 2025, when compared to the previous fiscal year, was primarily
+    due to an increase in cash provided by operating income and lapping the payment of accrued opioid
+    legal charges in the prior year, partially offset by increased inventory purchases.'
+  id: walmart#170
+walmart#36:
+  doc_id: walmart
+  doc_code: WALMART
+  doc_title: Walmart Inc. - Form 10-K, fiscal year ended 2026-01-31
+  section: Human Capital Management
+  index: 36
+  text: 'Human Capital Management
+
+    As Walmart grows, the way we attract, develop and reward talent – and design how work gets done –
+    evolves alongside our business. Our business is focused on serving people and this is delivered by
+    our approximately 2.1 million associates around the world with approximately 1.6 million associates
+    in the U.S. and approximately 0.5 million associates internationally. In the U.S., approximately 92%
+    of our associates are hourly and approximately 68% of our associates are full-time. Our workforce
+    strategy reflects our commitment to creating a future-ready workforce, supporting associate growth,
+    and fostering a culture where associates can thrive.
+
+    Workforce Strategy and Enablement. Our workforce strategy focuses on aligning our organizational structure,
+    talent capabilities and technology investments with the evolving needs of the business, including
+    development of a digitally skilled, AI-enabled workforce. This includes preparing associates for new
+    roles, technologies and ways of working, as well as deploying digital tools that support associate
+    effectiveness, engagement and performance. As part of this effort, we are making everyday work simpler
+    and more meaningful by reshaping roles to emphasize uniquely human strengths such as creativity and
+    leadership and identifying areas where AI can automate repetitive tasks.
+
+    We are committed to maintaining fair and competitive workforce practices as we evolve how work gets
+    done. We regularly review our workforce practices to support consistency, accountability and long-term
+    sustainability, and we maintain a performance-based culture where associates are rewarded based on
+    meaningful factors such as qualifications, experience, performance and the work they do.'
+  id: walmart#36

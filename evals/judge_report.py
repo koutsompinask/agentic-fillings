@@ -34,6 +34,7 @@ from evals import archive
 from evals.checks import UNANSWERABLE
 from evals.compare import load_metadata
 from evals.judge import JudgeError, Verdict, judge, load_chunks
+from evals.label_passages import load_passages
 from evals.metadata import file_sha256, git_state
 from rag.chunking import Chunk
 from rag.config import PROJECT_DIR, Settings, load_settings_or_exit
@@ -97,7 +98,7 @@ def try_judge(
 
 
 def judge_labels(client: OpenAI, settings: Settings) -> list[dict[str, Any]]:
-    chunks = load_chunks(settings)
+    chunks = load_passages(settings.dataset_dir)  # as labelled, whatever the chunker does now
     return [
         {
             "id": row["id"],
@@ -318,7 +319,9 @@ def report_labels(client: OpenAI, settings: Settings) -> Path:
     metadata = run_metadata(settings)
     results = judge_labels(client, settings)
     summary = summarize_labels(results)
-    return write_report("judge-labels", metadata, results, load_chunks(settings), summary)
+    return write_report(
+        "judge-labels", metadata, results, load_passages(settings.dataset_dir), summary
+    )
 
 
 def report_run(client: OpenAI, settings: Settings, answers: Path) -> Path:

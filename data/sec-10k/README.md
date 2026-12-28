@@ -97,6 +97,10 @@ been audited for second statements, so retrieval hit rates are likely understate
 **The labels in `labels.yaml` were made by Claude, not by a human**; see the file header and
 `labels-rubric.md`.
 
+The labels cite chunk ids, which mean other text once the chunker changes. `labels_passages.yaml`
+saves the text of every cited chunk as it was labelled; the judge reads it from there
+(`uv run python -m evals.label_passages` regenerates it, only when the labels change).
+
 ## Known issues
 
 - Table rows lose their column headers in extraction (`Total net sales | 478,834 | 15 |
