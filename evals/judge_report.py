@@ -73,6 +73,7 @@ def run_metadata(settings: Settings) -> dict[str, Any]:
             "max_words": settings.chunk_max_words,
             "overlap": settings.chunk_overlap_words,
             "min_words": settings.chunk_min_words,
+            "carry_headers": settings.chunk_carry_headers,
         },
         "git": git_state(),
     }

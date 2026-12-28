@@ -97,3 +97,9 @@ def test_an_archived_file_is_never_overwritten(tmp_path: Path) -> None:
 def test_a_hand_picked_subset_is_its_own_configuration() -> None:
     assert config_folder(meta(ids=None)) == config_folder(meta())
     assert config_folder(meta(ids=["h216"])) == Path("bm25/w250-o40-m80-k5-subset")
+
+
+def test_carried_headers_are_their_own_configuration() -> None:
+    plain = meta()
+    carried = meta(chunk={**plain["chunk"], "carry_headers": True})
+    assert config_folder(carried) == Path("bm25/w250-o40-m80-k5-hdr")

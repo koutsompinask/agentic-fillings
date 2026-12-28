@@ -51,6 +51,8 @@ class Settings(BaseSettings):
     chunk_max_words: int = Field(default=250, ge=20)
     chunk_overlap_words: int = Field(default=40, ge=0)
     chunk_min_words: int = Field(default=80, ge=1)
+    # Experiment (v0.3.0): repeat a table's header lines at the top of each of its chunks.
+    chunk_carry_headers: bool = False
 
     openai_api_key: SecretStr | None = None  # needed only for generation
     openai_model: str = "gpt-6-luna"

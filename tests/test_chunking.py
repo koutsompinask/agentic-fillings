@@ -1,4 +1,4 @@
-from rag.chunking import Document, chunk_document, is_heading, load_documents
+from rag.chunking import Document, chunk_document, is_heading, is_table_header, load_documents
 from rag.config import DEFAULT_DATASET_DIR
 from tests.markers import requires_dataset
 
@@ -74,3 +74,49 @@ def test_chunk_starts_at_heading_and_is_labelled_with_it() -> None:
 def test_small_sections_are_merged_until_min_words() -> None:
     chunks = chunk_document(doc("One\nshort text here.\nTwo\nmore short text."), min_words=80)
     assert len(chunks) == 1
+
+
+TABLE = (
+    "The following table shows liabilities at year end:\n"
+    "(in millions) | December 31, 2025 | December 31, 2024\n"
+    "Accounts payable | 13,371 | 12,474\n"
+    "Accrued liabilities | 13,279 | 10,723\n"
+    "Deferred revenue | 3,424 | 3,168\n"
+    "Total current liabilities | 31,714 | 28,821\n"
+)
+
+
+def test_header_lines_are_recognised() -> None:
+    assert is_table_header("(in millions) | December 31, 2025 | December 31, 2024")
+    assert is_table_header("2025 | 2024 | 2023")
+    assert is_table_header("EMEA | Latin America | North America")
+    assert not is_table_header("Accounts payable | 13,371 | 12,474")
+    assert not is_table_header("Total | $ 1,014 | 2025")
+    assert not is_table_header("10.16 | " + "A long description of an exhibit " * 3 + "2024, 2025")
+    assert not is_table_header("Not a table row 2025 2024")
+
+
+def test_a_chunk_that_starts_inside_a_table_gets_the_header_on_top() -> None:
+    chunks = chunk_document(
+        doc(TABLE), max_words=22, overlap_words=0, min_words=5, carry_headers=True
+    )
+    assert len(chunks) > 1
+    header = "(in millions) | December 31, 2025 | December 31, 2024"
+    assert chunks[0].text.count(header) == 1  # the first chunk already has it
+    assert all(c.text.startswith(header) for c in chunks[1:])
+    plain = chunk_document(doc(TABLE), max_words=22, overlap_words=0, min_words=5)
+    assert [c.id for c in chunks] == [c.id for c in plain]
+    assert not plain[1].text.startswith(header)  # off by default
+
+
+def test_a_header_is_not_carried_past_prose_or_into_prose() -> None:
+    text = (
+        TABLE
+        + "The company "
+        + "reports every figure in this section in full detail " * 3
+        + "\nMore prose here.\n"
+    )
+    chunks = chunk_document(
+        doc(text), max_words=22, overlap_words=0, min_words=5, carry_headers=True
+    )
+    assert not chunks[-1].text.startswith("(in millions)")

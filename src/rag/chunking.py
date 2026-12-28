@@ -6,10 +6,14 @@ Strategy: pack whole lines into chunks of up to MAX_WORDS words.
   one topic and normally starts at its heading. No overlap across a heading.
 - When a chunk ends because it is full (mid-section), the next one repeats the
   last few lines (overlap) so a fact split across the boundary stays whole.
+- Optionally (`carry_headers`), a chunk that starts inside a table repeats the table's header
+  line(s) at its top, because the years, units and column names are often only in the first
+  chunk of a long table, and a row without them cannot be read.
 - Each chunk is labelled with the heading in force at its first new line, because
   section numbers were lost in extraction and the heading is our best citation.
 """
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -79,6 +83,63 @@ def is_heading(line: str) -> bool:
     return len(words) <= 3 or capitalised / len(significant) >= 0.6
 
 
+_YEAR = re.compile(r"\b20\d\d\b")
+_UNITS = re.compile(
+    r"\b(?:in|of) (?:millions|thousands|billions)\b|\b(?:dollars|amounts) in\b", re.I
+)
+_AMOUNT = re.compile(r"^[$(\s]*\d{1,3}(?:,\d{3})+")  # a data cell such as "13,371" or "$ 1,014"
+MAX_HEADER_LINES = 3  # JPMorgan stacks up to three header lines over one table
+
+
+def is_table_header(line: str) -> bool:
+    """Guess whether a table row names the columns rather than holding data.
+
+    A header has years ("2025 | 2024"), a unit ("(in millions)"), or at least three short
+    cells without digits ("EMEA | Latin America | North America"), and no amounts.
+    """
+    cells = [c.strip() for c in line.split("|")]
+    if len(cells) < 2 or any(_AMOUNT.match(c) or len(c.split()) > 14 for c in cells):
+        return False  # a long cell is a description (an exhibit list), not a column name
+    if len(_YEAR.findall(line)) >= 2 or _UNITS.search(line):
+        return True
+    return len(cells) >= 3 and all(
+        c and len(c.split()) <= 6 and not re.search(r"\d", c) for c in cells
+    )
+
+
+def _header_in_force(lines: list[tuple[str, str, bool]]) -> list[list[str]]:
+    """For each line, the table header line(s) that apply to it, empty outside a table.
+
+    A header stays in force over data rows and short headings ("Liabilities" in the middle of
+    a balance sheet); a prose line (no "|", 15+ words) means the table is over.
+    """
+    in_force: list[list[str]] = []
+    current: list[str] = []
+    previous_was_header = False
+    for text, _, _ in lines:
+        in_force.append(list(current))
+        if "|" in text and is_table_header(text):
+            current = [*current, text][-MAX_HEADER_LINES:] if previous_was_header else [text]
+            previous_was_header = True
+            continue
+        previous_was_header = False
+        if "|" not in text and len(text.split()) >= 15:
+            current = []
+    return in_force
+
+
+def _with_carried_header(
+    lines: list[tuple[str, str, bool]], in_force: list[list[str]], start: int, end: int
+) -> list[str]:
+    """The chunk's lines, with the header of the table it starts in put on top if missing."""
+    body = [text for text, _, _ in lines[start:end]]
+    first_row = next((i for i in range(start, end) if "|" in lines[i][0]), None)
+    if first_row is None or is_table_header(lines[first_row][0]):
+        return body
+    missing = [h for h in in_force[first_row] if h not in body]
+    return [*missing, *body]
+
+
 def _split_long_line(line: str, max_words: int) -> list[str]:
     """A single paragraph longer than max_words is cut into word windows."""
     words = line.split()
@@ -90,6 +151,7 @@ def chunk_document(
     max_words: int = MAX_WORDS,
     overlap_words: int = OVERLAP_WORDS,
     min_words: int = MIN_WORDS,
+    carry_headers: bool = False,
 ) -> list[Chunk]:
     # Each line: (text, heading in force at that point, is it a heading itself).
     lines: list[tuple[str, str, bool]] = []
@@ -102,6 +164,8 @@ def chunk_document(
             section = raw.strip()
         for piece in _split_long_line(raw.strip(), max_words):
             lines.append((piece, section, heading))
+
+    in_force = _header_in_force(lines) if carry_headers else []
 
     def n_words(i: int) -> int:
         return len(lines[i][0].split())
@@ -126,7 +190,11 @@ def chunk_document(
                 doc_title=doc.title,
                 section=lines[fresh][1],
                 index=n,
-                text="\n".join(text for text, _, _ in lines[start:end]),
+                text="\n".join(
+                    _with_carried_header(lines, in_force, start, end)
+                    if carry_headers
+                    else [text for text, _, _ in lines[start:end]]
+                ),
             )
         )
         if end >= len(lines):

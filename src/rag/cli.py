@@ -32,6 +32,7 @@ def cmd_index(settings: Settings, args: argparse.Namespace) -> int:
             max_words=settings.chunk_max_words,
             overlap_words=settings.chunk_overlap_words,
             min_words=settings.chunk_min_words,
+            carry_headers=settings.chunk_carry_headers,
         )
         total += retriever.add(chunks)
         print(f"{doc.id:<38} {len(chunks):>3} chunks")

@@ -150,6 +150,24 @@ tool, not in the app.
 
 Answer baseline on development (hybrid, 18 questions = these 14 plus the four answers flagged earlier: s023, s043, s044, s077; $0.004 answers + $0.004 judge): **14/18 correct, 10/14 grounded, 4 refused** (the evidence chunk was not retrieved for any of the four, s299, s306, s308, s310). Nothing the judge found wrong was a wrong number; the four ungrounded answers are exactly the header problem: s302 (the passage does not label the year columns), s307 (it does not name the Asia column), s043 and s077 (the passage does not say "millions"). The four answers flagged earlier as wrong on units or years (s023, s043, s044, s077) are now correct: embedding the section changed which chunks are retrieved. So the case for table-aware chunking is now **retrieval of the header-less chunks (8 of 18 missed) and groundedness (4 of 14)**, not wrong numbers. Judge the chunker on those two, on the full development number, then on held-out once; drop it if neither improves.
 
+### Experiment 3: carry table headers into chunks (2026-12-28, no reliable gain; option kept, default off)
+
+`CHUNK_CARRY_HEADERS` puts the header line(s) of a table at the top of each chunk that starts inside it (578 of 4,580 chunks change; ids and counts do not). Separate indexes (`chunks_hdr`), re-embedded once (about $0.025).
+
+| hit@5 | Plain | Carried headers |
+|---|---|---|
+| BM25 development (206) | 116 (table 18/46) | 117 (table 21/46) |
+| Vector development | 163 (table 32/46) | 167 (table 37/46) |
+| Hybrid development | 168 (table 32/46) | 168 (table 34/46) |
+| Vector held-out (91) | 75 | 75 |
+| Hybrid held-out (91) | 74 | 73 |
+
+Paired on development: vector 5 vs 1 questions (p=0.22), hybrid 2 vs 2. Held-out showed no gain. **Retrieval: no reliable improvement.**
+
+Answers and judge on the 18 development questions (hybrid; before vs after): correct 14 -> 17, refused 4 -> 0 (the header-less chunks are now retrieved), grounded 10 of 14 answered -> 14 of 18. The year and column groundedness failures (s302, s307) are fixed. The four remaining ungrounded answers (s023, s044, s312, s306) are missing units ("millions" is not in any chunk the model cited) or a wrong row (s306), which a header line cannot fix when the unit is stated elsewhere in the filing. This 18-question set was written to expose the header problem, so its gain is the best case; it is small and not tested for significance.
+
+Decision: keep the code as an option, leave it off by default, and do not claim a retrieval gain. Next candidates for the units problem: carry the unit statement of the section into the chunk, or tell the model the table scale in the prompt.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

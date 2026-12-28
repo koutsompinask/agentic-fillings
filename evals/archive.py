@@ -23,6 +23,8 @@ STALE = "stale"
 def config_folder(metadata: dict[str, Any]) -> Path:
     chunk = metadata["chunk"]
     name = f"w{chunk['max_words']}-o{chunk['overlap']}-m{chunk['min_words']}-k{metadata['top_k']}"
+    if chunk.get("carry_headers"):  # the chunk texts differ, so the results do too
+        name += "-hdr"
     if metadata.get("embed_context"):  # the vectors differ, so the results do too
         name += "-ctx"
     split = metadata.get("split", "all")

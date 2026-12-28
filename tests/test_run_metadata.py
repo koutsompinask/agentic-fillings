@@ -50,6 +50,7 @@ def index_fully(retriever: FakeRetriever, settings: Settings) -> int:
                 max_words=settings.chunk_max_words,
                 overlap_words=settings.chunk_overlap_words,
                 min_words=settings.chunk_min_words,
+                carry_headers=settings.chunk_carry_headers,
             )
         )
     return retriever.count()
@@ -73,7 +74,12 @@ def test_matching_counts_give_no_warning_and_different_counts_do() -> None:
 def test_metadata_records_the_setup_and_the_dataset_hash(settings: Settings) -> None:
     meta = metadata.run_metadata(settings, live_chunks=4, expected_chunks=4)
     assert meta["retriever"] == "bm25" and meta["top_k"] == 5
-    assert meta["chunk"] == {"max_words": 100, "overlap": 10, "min_words": 20}
+    assert meta["chunk"] == {
+        "max_words": 100,
+        "overlap": 10,
+        "min_words": 20,
+        "carry_headers": False,
+    }
     assert meta["qa_sha256"] == metadata.file_sha256(settings.dataset_dir / "qa.yaml")
     assert meta["index_matches_settings"] is True
     assert meta["embed_context"] is True

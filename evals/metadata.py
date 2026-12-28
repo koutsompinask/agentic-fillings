@@ -46,6 +46,7 @@ def expected_chunk_count(settings: Settings) -> int:
                 max_words=settings.chunk_max_words,
                 overlap_words=settings.chunk_overlap_words,
                 min_words=settings.chunk_min_words,
+                carry_headers=settings.chunk_carry_headers,
             )
         )
         for doc in chunking.load_documents(settings.dataset_dir)
@@ -99,6 +100,7 @@ def run_metadata(
             "max_words": settings.chunk_max_words,
             "overlap": settings.chunk_overlap_words,
             "min_words": settings.chunk_min_words,
+            "carry_headers": settings.chunk_carry_headers,
         },
         "es_index_name": settings.es_index,
         "postgres_table_name": settings.vector_table,
