@@ -237,6 +237,10 @@ Answers and judge, development, hybrid with the re-ranker (215 questions; judge 
 
 **Decision (2026-12-28): `RERANK` is now the default**, because both parts improved (hit@5 174 -> 192 development, 76 -> 83 held-out), answers improved, and the cost is about $0.001 and 1.5 s per question. Without `OPENAI_API_KEY` it is skipped with a logged warning, so the free retrieval-only eval still runs (and is archived as its own configuration, without `-rerank`). `RERANK=false` gives the plain pipeline. It adds a second paid model call, from the same model that answers, to the retrieval path: it is an operating cost and a point of failure for Phase 4 (6-8 fallbacks per 230 calls were seen).
 
+### Regression check (2026-12-28)
+
+`uv run python -m evals.regression` runs BM25 over the held-out questions (91 retrievable; free, no API key, deterministic for an index) and compares the hit@5 with `data/sec-10k/regression.yaml`: recorded 47/91 under the final chunk settings, per-company search, top 5 and the current golden-set, split and document hashes. Exit 0 same or better, 1 worse (names the newly missed questions), 2 when the baseline was recorded under other conditions or the index is stale. It sees chunking, dataset, golden-set and index changes; it does **not** see the vector side, the re-ranker or answers, so a change there still needs the full eval. `--update` records a new baseline and is committed with the change that caused it.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

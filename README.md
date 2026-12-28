@@ -135,6 +135,7 @@ uv run python -m evals --split development              # only the questions to 
 uv run python -m evals --answers                         # plus generated answers
 uv run python -m evals.judge_report run results/eval-<stamp>.jsonl   # judge them (costs tokens)
 uv run python -m evals.judge_report labels               # check the judge against the labels
+uv run python -m evals.regression                     # free check: held-out BM25 hit@5 must not drop
 docker compose down
 ```
 
