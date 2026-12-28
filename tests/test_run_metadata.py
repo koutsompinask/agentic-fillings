@@ -87,11 +87,51 @@ def test_the_dataset_hash_changes_when_the_questions_change(settings: Settings) 
 
 
 def run_with(
-    fake: FakeRetriever, settings: Settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    fake: FakeRetriever,
+    settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    split: str = "all",
 ) -> Path:
     monkeypatch.setattr(runner, "build_retriever", lambda s: fake)
     monkeypatch.setattr(runner, "PROJECT_DIR", tmp_path)  # results/ goes to the temp dir
-    return runner.run(settings, with_answers=False)
+    return runner.run(settings, with_answers=False, split=split)
+
+
+def two_question_dataset(settings: Settings) -> None:
+    qa_file = settings.dataset_dir / "qa.yaml"
+    first = yaml.safe_load(qa_file.read_text())[0]
+    qa_file.write_text(yaml.safe_dump([first, first | {"id": "s002"}]))
+    split = {"development": ["s001"], "held_out": ["s002"]}
+    (settings.dataset_dir / "split.yaml").write_text(yaml.safe_dump(split))
+
+
+def test_a_run_covers_only_the_requested_part_and_says_so(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    two_question_dataset(settings)
+    fake = FakeRetriever()
+    index_fully(fake, settings)
+
+    held_out = run_with(fake, settings, monkeypatch, tmp_path, split="held_out")
+    meta = load_metadata(held_out)
+    assert set(load_hits(held_out)) == {"s002"}
+    assert (meta["split"], meta["questions"]) == ("held_out", 1)
+    assert meta["split_sha256"] == metadata.file_sha256(settings.dataset_dir / "split.yaml")
+
+    everything = run_with(fake, settings, monkeypatch, tmp_path)
+    assert set(load_hits(everything)) == {"s001", "s002"}
+    assert load_metadata(everything)["split_sha256"] is None
+    assert held_out.exists()  # a part never displaces the full run
+
+
+def test_an_unknown_split_is_refused_before_any_search(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    fake = FakeRetriever()
+    index_fully(fake, settings)
+    with pytest.raises(ValueError, match="unknown split"):
+        run_with(fake, settings, monkeypatch, tmp_path, split="dev")
 
 
 def test_a_run_writes_its_metadata_first_and_the_loaders_cope(

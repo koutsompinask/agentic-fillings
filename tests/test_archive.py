@@ -35,6 +35,11 @@ def test_folder_is_named_by_retriever_chunking_and_top_k() -> None:
     assert config_folder(meta(retriever="hybrid")) == Path("hybrid/w250-o40-m80-k5")
 
 
+def test_a_part_of_the_golden_set_is_its_own_configuration() -> None:
+    assert config_folder(meta(split="all")) == config_folder(meta())  # old runs have no split
+    assert config_folder(meta(split="held_out")) == Path("bm25/w250-o40-m80-k5-split-held_out")
+
+
 def test_an_older_run_of_the_same_configuration_is_archived_with_its_markdown(
     tmp_path: Path,
 ) -> None:

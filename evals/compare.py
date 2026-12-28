@@ -88,6 +88,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     shas = {load_metadata(p).get("qa_sha256") for p in paths}
     if len(shas) > 1:
         print("WARNING: these runs used different versions of qa.yaml (or predate the metadata)\n")
+    splits = {load_metadata(p).get("split", "all") for p in paths}
+    if len(splits) > 1:
+        print(f"WARNING: these runs cover different parts of the golden set: {sorted(splits)}\n")
     stale = [p.stem for p in paths if load_metadata(p).get("index_matches_settings") is False]
     if stale:
         print(f"WARNING: the index did not match the settings for: {', '.join(stale)}\n")

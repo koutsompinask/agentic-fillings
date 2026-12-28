@@ -125,6 +125,7 @@ uv run rag ask "How many employees does Walmart have?"       # cited answer, cos
 uv run rag ask --retriever vector "What were Apple's total net sales in fiscal 2026?"
 uv run python -m evals                                   # retrieval metrics on qa.yaml: BM25 is free, vector and hybrid embed the questions (<$0.001)
 uv run python -m evals.compare results/a.jsonl results/b.jsonl   # intervals and paired test
+uv run python -m evals --split development              # only the questions to tune on (or held_out; default all)
 uv run python -m evals --answers                         # plus generated answers
 uv run python -m evals.judge_report run results/eval-<stamp>.jsonl   # judge them (costs tokens)
 uv run python -m evals.judge_report labels               # check the judge against the labels

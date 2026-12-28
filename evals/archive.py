@@ -23,6 +23,9 @@ STALE = "stale"
 def config_folder(metadata: dict[str, Any]) -> Path:
     chunk = metadata["chunk"]
     name = f"w{chunk['max_words']}-o{chunk['overlap']}-m{chunk['min_words']}-k{metadata['top_k']}"
+    split = metadata.get("split", "all")
+    if split != "all":  # a part of the set is not comparable with the whole, or with the other part
+        name += f"-split-{split}"
     generation = metadata.get("generation")
     if generation:  # paid answer runs are their own configuration: a free run never hides them
         name += f"-answers-{generation['model']}-{generation['prompt_version']}"

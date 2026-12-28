@@ -109,6 +109,17 @@ The labels cite chunk ids, which mean other text once the chunker changes. `labe
 saves the text of every cited chunk as it was labelled; the judge reads it from there
 (`uv run python -m evals.label_passages` regenerates it, only when the labels change).
 
+## Development / held-out split
+
+`split.yaml` assigns every question to `development` (74, to look at failures and tune on) or
+`held_out` (33, looked at only to decide whether a finished change stays). Assignment is a
+hash of the question id, stratified by type, and frozen: it never looked at a retriever
+result, and later questions are added without moving existing ones
+(`uv run python -m evals.split`). `uv run python -m evals --split development|held_out|all`
+runs one part; a run records its split, and results for a part are archived separately from
+the full set. The numbers in this README use all 100 retrievable questions and were measured
+before the split existed. Per-type held-out counts are small (`multi_doc` 2, `reasoning` 2).
+
 ## Known issues
 
 - Table rows lose their column headers in extraction (`Total net sales | 478,834 | 15 |

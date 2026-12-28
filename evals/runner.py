@@ -18,6 +18,7 @@ from openai import OpenAI, OpenAIError
 
 from evals import archive, checks
 from evals import metadata as metadata_
+from evals import split as split_
 from evals.metrics import RETRIEVAL_TYPES, doc_metrics, evidence_metrics, expected_codes
 from rag import generate
 from rag.config import PROJECT_DIR, Settings
@@ -27,13 +28,19 @@ from rag.retrieval import SearchHit, build_retriever
 log = logging.getLogger(__name__)
 
 
-def run(settings: Settings, with_answers: bool) -> Path:
-    qa = yaml.safe_load((settings.dataset_dir / "qa.yaml").read_text(encoding="utf-8"))
+def run(settings: Settings, with_answers: bool, split: str = "all") -> Path:
+    """Run the eval on one part of the golden set: `development` (to tune on), `held_out`
+    (to decide whether a finished change stays) or `all` (see evals/split.py)."""
+    qa = split_.select(
+        yaml.safe_load((settings.dataset_dir / "qa.yaml").read_text(encoding="utf-8")),
+        split,
+        settings.dataset_dir,
+    )
     client = make_client(settings) if with_answers else None
 
     retriever = build_retriever(settings)
     live, expected = retriever.count(), metadata_.expected_chunk_count(settings)
-    metadata = metadata_.run_metadata(settings, live, expected, with_answers)
+    metadata = metadata_.run_metadata(settings, live, expected, with_answers, split, len(qa))
     warning = metadata_.stale_index_warning(live, expected)
     if warning:
         log.warning(warning)

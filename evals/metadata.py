@@ -77,9 +77,18 @@ def generation_metadata(settings: Settings) -> dict[str, Any]:
 
 
 def run_metadata(
-    settings: Settings, live_chunks: int, expected_chunks: int, with_answers: bool = False
+    settings: Settings,
+    live_chunks: int,
+    expected_chunks: int,
+    with_answers: bool = False,
+    split: str = "all",
+    questions: int | None = None,
 ) -> dict[str, Any]:
+    split_file = settings.dataset_dir / "split.yaml"
     return {
+        "split": split,
+        "split_sha256": file_sha256(split_file) if split != "all" else None,
+        "questions": questions,
         "generation": generation_metadata(settings) if with_answers else None,
         "retriever": settings.retriever,
         "top_k": settings.top_k,
