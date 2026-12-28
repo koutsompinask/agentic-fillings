@@ -78,6 +78,25 @@ $0.022.
 
 Generation is measured in section 2.
 
+### Baseline on the development / held-out split (2026-12-28)
+
+Measured before any v0.3.0 change, 250-word chunks, top 5, with
+`uv run python -m evals --split development|held_out` (split rules: `evals/split.py`). Tune on
+development; use held-out only to decide whether a finished change stays.
+
+| | Development (69) | Held-out (31) |
+|---|---|---|
+| **BM25** | 47/69 (56-78%), MRR 0.54 | 17/31 (38-71%), MRR 0.46 |
+| **Vector** | 51/69 (62-83%), MRR 0.65 | 22/31 (53-84%), MRR 0.52 |
+| **Hybrid** | **59/69 (75-92%), MRR 0.68** | **25/31 (64-91%), MRR 0.58** |
+
+Paired tests, only-first vs only-second: hybrid vs BM25 12 vs 0 on development (p<0.001) and
+9 vs 1 on held-out (p=0.021); hybrid vs vector 10 vs 2 (p=0.039) and 3 vs 0 (p=0.25); vector vs
+BM25 12 vs 8 (p=0.50) and 7 vs 2 (p=0.18). The ordering is the same on both parts. The
+held-out part is too small to separate vector from hybrid, and `multi_doc` and `reasoning` have
+only 2 held-out questions each, so it can catch large regressions only. Table questions show
+the largest gap (BM25 14 of 29 against 26-27 of 29), `multi_doc` is 0-1 of 5 everywhere.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),
