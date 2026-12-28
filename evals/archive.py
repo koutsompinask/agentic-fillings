@@ -27,6 +27,8 @@ def config_folder(metadata: dict[str, Any]) -> Path:
         name += "-hdr"
     if chunk.get("carry_units"):
         name += "-unit"
+    if metadata.get("rerank"):  # a paid step that changes the ranking
+        name += "-rerank"
     if metadata.get("per_company_search"):  # the ranking is built differently
         name += "-pc"
     if metadata.get("embed_context"):  # the vectors differ, so the results do too

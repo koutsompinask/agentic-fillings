@@ -110,6 +110,16 @@ def run_metadata(
         "embedding_model": settings.embedding_model,
         "embed_context": settings.embed_context,
         "per_company_search": settings.per_company_search,
+        "rerank": (
+            {
+                "model": settings.rerank_model,
+                "candidates": settings.rerank_candidates,
+                "prompt_version": settings.rerank_prompt_version,
+                "prompt_sha256": load_prompt("rerank", settings.rerank_prompt_version).sha256,
+            }
+            if settings.rerank
+            else None
+        ),
         "qa_sha256": file_sha256(settings.dataset_dir / "qa.yaml"),
         "live_chunks": live_chunks,
         "expected_chunks": expected_chunks,

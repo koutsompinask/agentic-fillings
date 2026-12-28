@@ -8,6 +8,7 @@ from rag.retrieval.base import Retriever
 from rag.retrieval.bm25 import Bm25Retriever, connect
 from rag.retrieval.hybrid import HybridRetriever
 from rag.retrieval.per_company import PerCompanyRetriever
+from rag.retrieval.rerank import RerankingRetriever
 from rag.retrieval.vector import VectorRetriever
 
 
@@ -31,8 +32,13 @@ def _vector(settings: Settings) -> VectorRetriever:
 def build_retriever(settings: Settings) -> Retriever:
     """Construction never contacts a service; connections happen on first use."""
     retriever = _build(settings)
+    if settings.rerank:
+        retriever = RerankingRetriever(retriever, make_client(settings), settings)
     if settings.per_company_search:
-        return PerCompanyRetriever(retriever, load_documents(settings.dataset_dir))
+        # A re-ranker already picks the best k of its candidates, so no overfetching here.
+        return PerCompanyRetriever(
+            retriever, load_documents(settings.dataset_dir), overfetch=not settings.rerank
+        )
     return retriever
 
 

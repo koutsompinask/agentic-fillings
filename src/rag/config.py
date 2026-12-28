@@ -65,6 +65,11 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-6-luna"
     answer_prompt_version: str = Field(default="v1", pattern=r"^v\d+$")
     judge_model: str = "gpt-6-luna"
+    # Experiment (v0.3.0): a model picks the best `top_k` of the retriever's top candidates.
+    rerank: bool = False
+    rerank_model: str = "gpt-6-luna"
+    rerank_candidates: int = Field(default=20, ge=5, le=50)
+    rerank_prompt_version: str = Field(default="v1", pattern=r"^v\d+$")
     judge_prompt_version: str = Field(default="v1", pattern=r"^v\d+$")
     openai_price_input: float | None = Field(default=None, ge=0)  # USD per 1M input tokens
     openai_price_output: float | None = Field(default=None, ge=0)  # USD per 1M output tokens

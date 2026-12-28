@@ -40,8 +40,11 @@ def company_pattern(title: str) -> re.Pattern[str]:
 class PerCompanyRetriever:
     """Wraps a retriever; see the module docstring."""
 
-    def __init__(self, inner: Retriever, documents: Sequence[Document]) -> None:
+    def __init__(
+        self, inner: Retriever, documents: Sequence[Document], overfetch: bool = True
+    ) -> None:
         self._inner = inner
+        self._overfetch = overfetch
         self._patterns = {doc.code: company_pattern(doc.title) for doc in documents}
         self.name = inner.name
 
@@ -77,7 +80,7 @@ class PerCompanyRetriever:
             narrowed = question
             for pattern in others:
                 narrowed = pattern.sub("", narrowed)
-            hits = self._inner.search(narrowed, max(DEPTH_PER_COMPANY, k))
+            hits = self._inner.search(narrowed, max(DEPTH_PER_COMPANY, k) if self._overfetch else k)
             rankings.append([h for h in hits if h.chunk.doc_code == code])
         merged: list[SearchHit] = []
         for rank in range(max(map(len, rankings))):

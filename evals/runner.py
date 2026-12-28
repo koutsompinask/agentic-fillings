@@ -24,7 +24,8 @@ from evals.metrics import RETRIEVAL_TYPES, doc_metrics, evidence_metrics, expect
 from rag import generate
 from rag.config import PROJECT_DIR, Settings
 from rag.openai_client import make_client
-from rag.retrieval import SearchHit, build_retriever
+from rag.retrieval import Retriever, SearchHit, build_retriever
+from rag.retrieval.rerank import RerankingRetriever
 
 log = logging.getLogger(__name__)
 
@@ -84,6 +85,15 @@ def run(
         rows.append(row)
         log.info("%s done", item["id"])
 
+    reranker = find_reranker(retriever)
+    if reranker is not None:
+        metadata["rerank_usage"] = {
+            "calls": reranker.calls,
+            "fallbacks": reranker.fallbacks,
+            "input_tokens": reranker.input_tokens,
+            "output_tokens": reranker.output_tokens,
+            "cost_usd": reranker.cost_usd(),
+        }
     out_dir = PROJECT_DIR / "results"
     out_dir.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")  # unique even back to back
@@ -93,7 +103,20 @@ def run(
     jsonl.write_text("\n".join(lines) + "\n", encoding="utf-8")
     (out_dir / f"eval-{stamp}.md").write_text(markdown(rows, label), encoding="utf-8")
     print(summary(rows, label))
+    if reranker is not None:
+        print(f"Re-ranking: {metadata['rerank_usage']}")
     return archive.archive_previous(out_dir, jsonl)
+
+
+def find_reranker(retriever: Retriever) -> RerankingRetriever | None:
+    """The re-ranking step inside a (possibly wrapped) retriever, for its token counts."""
+    while True:
+        if isinstance(retriever, RerankingRetriever):
+            return retriever
+        inner = getattr(retriever, "inner", None)
+        if inner is None:
+            return None
+        retriever = inner
 
 
 def answer_row(

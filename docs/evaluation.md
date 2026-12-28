@@ -220,6 +220,19 @@ Answers and judge on the 12 development `multi_doc` questions (hybrid, $0.015 fo
 
 **Decision (2026-12-28): `PER_COMPANY_SEARCH` is now the default.** Held-out evidence is thin (5 questions), so the reason is the development result, the answer check, and no cost for other questions, not a proven size. `PER_COMPANY_SEARCH=false` gives plain search.
 
+### Experiment 6: LLM re-ranker (2026-12-28, option; judge result below when recorded)
+
+The near-miss analysis (hybrid, development, 206 questions) found hit at depth 5/10/20/50 = 165/174/192/203 (the 165 counts the interleaved multi-company list as one ranking): the right passage was in the top 20 for 27 of the 41 misses. `RERANK=true` (`src/rag/retrieval/rerank.py`, prompt `rerank_v1.md`): the retriever returns its top 20; one structured call to `gpt-6-luna` sees the question and the 20 numbered passages (with their header and unit lines) and returns the numbers of the best 5, best first; invalid numbers are dropped and an API error or an unusable reply falls back to the retriever's order and is counted. Rule fixed beforehand: keep only if it adds at least 8 hits at 5 on development (the free `TOP_K=10` gain is 9), then one held-out check.
+
+| Development, hybrid | Hit@5 | MRR | multi_doc | table | lookup |
+|---|---|---|---|---|---|
+| Per-company, no re-ranker | 174/206 | 0.64 | 9/12 | 35/46 | 114/129 |
+| **With the re-ranker** | **192/206** | **0.85** | 10/12 | 42/46 | 123/129 |
+
+19 questions only with it, 1 only without (s099; p<0.001). 228 calls (multi-company questions need one per company), 8 fell back to the retriever's order, 1.45M input and 26k output tokens: **$0.158 for the 206 questions (about $0.0008 per question), roughly 1.5 s added per call.** Still missed (14): s040, s085, s087, s099, s117, s120, s121, s124, s131, s166, s188, s270, s284, s297. The same model decides relevance here and answers later, so the answer run below is the real check.
+
+Held-out, once: hit@5 **83/91** (76 without), MRR 0.89, `multi_doc` 3/5 (1/5 without); 102 calls, 6 fell back, $0.069. The direction and the rule hold (+7 against +18 on development). The development answer run used the same re-ranker: hit@5 190/206 (192 in the first run: the model's choices vary slightly from run to run), 3 answerable questions refused, 9/9 unanswerable refused, answers $0.050, re-ranking $0.158.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

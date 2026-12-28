@@ -108,3 +108,8 @@ def test_carried_headers_are_their_own_configuration() -> None:
 def test_per_company_search_is_its_own_configuration() -> None:
     assert config_folder(meta(per_company_search=False)) == config_folder(meta())
     assert config_folder(meta(per_company_search=True)) == Path("bm25/w250-o40-m80-k5-pc")
+
+
+def test_a_reranked_run_is_its_own_configuration() -> None:
+    assert config_folder(meta(rerank=None)) == config_folder(meta())
+    assert config_folder(meta(rerank={"model": "m"})) == Path("bm25/w250-o40-m80-k5-rerank")
