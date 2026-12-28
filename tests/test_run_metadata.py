@@ -51,6 +51,7 @@ def index_fully(retriever: FakeRetriever, settings: Settings) -> int:
                 overlap_words=settings.chunk_overlap_words,
                 min_words=settings.chunk_min_words,
                 carry_headers=settings.chunk_carry_headers,
+                carry_units=settings.chunk_carry_units,
             )
         )
     return retriever.count()
@@ -79,6 +80,7 @@ def test_metadata_records_the_setup_and_the_dataset_hash(settings: Settings) -> 
         "overlap": 10,
         "min_words": 20,
         "carry_headers": False,
+        "carry_units": False,
     }
     assert meta["qa_sha256"] == metadata.file_sha256(settings.dataset_dir / "qa.yaml")
     assert meta["index_matches_settings"] is True

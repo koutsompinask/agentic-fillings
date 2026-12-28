@@ -9,6 +9,9 @@ Strategy: pack whole lines into chunks of up to MAX_WORDS words.
 - Optionally (`carry_headers`), a chunk that starts inside a table repeats the table's header
   line(s) at its top, because the years, units and column names are often only in the first
   chunk of a long table, and a row without them cannot be read.
+- Optionally (`carry_units`), a chunk of table rows that does not state its unit gets the
+  nearest unit statement above it, e.g. "(in millions)", worded as coming from earlier in the
+  filing, because a row cannot be read as dollars without it.
 - Each chunk is labelled with the heading in force at its first new line, because
   section numbers were lost in extraction and the heading is our best citation.
 """
@@ -88,6 +91,12 @@ _UNITS = re.compile(
     r"\b(?:in|of) (?:millions|thousands|billions)\b|\b(?:dollars|amounts) in\b", re.I
 )
 _AMOUNT = re.compile(r"^[$(\s]*\d{1,3}(?:,\d{3})+")  # a data cell such as "13,371" or "$ 1,014"
+# A parenthetical such as "(in millions)", "(Dollars in millions, except per share data)",
+# "(MILLIONS)" or "(millions of dollars)".
+_UNIT = re.compile(r"\([^()|]*\b(?:millions|thousands|billions)\b[^()|]*\)", re.I)
+# Units of other things must not replace the dollar unit: "(Shares in millions)", barrels.
+_NOT_DOLLARS = re.compile(r"\bshares in\b|\bbarrels\b|\bunits\b|\bcubic\b|\bdaily\b", re.I)
+MIN_TABLE_ROWS = 3  # a chunk with fewer rows is mostly prose, where a unit would mislead
 MAX_HEADER_LINES = 3  # JPMorgan stacks up to three header lines over one table
 
 
@@ -128,6 +137,26 @@ def _header_in_force(lines: list[tuple[str, str, bool]]) -> list[list[str]]:
     return in_force
 
 
+def _unit_in_force(lines: list[tuple[str, str, bool]]) -> list[str]:
+    """For each line, the last unit statement above it ("" before the first one)."""
+    in_force: list[str] = []
+    current = ""
+    for text, _, _ in lines:
+        in_force.append(current)
+        found = [u for u in _UNIT.findall(text) if not _NOT_DOLLARS.search(u)]
+        if found:
+            current = found[-1]
+    return in_force
+
+
+def _with_carried_unit(body: list[str], unit: str) -> list[str]:
+    """Put the unit on top of a table chunk that does not state one itself."""
+    rows = sum(1 for t in body if "|" in t and re.search(r"\d", t))
+    if not unit or rows < MIN_TABLE_ROWS or any(_UNIT.search(t) for t in body):
+        return body
+    return [f"Unit stated earlier in this filing: {unit}", *body]
+
+
 def _with_carried_header(
     lines: list[tuple[str, str, bool]], in_force: list[list[str]], start: int, end: int
 ) -> list[str]:
@@ -146,12 +175,28 @@ def _split_long_line(line: str, max_words: int) -> list[str]:
     return [" ".join(words[i : i + max_words]) for i in range(0, len(words), max_words)]
 
 
+def _body(
+    lines: list[tuple[str, str, bool]],
+    headers: list[list[str]],
+    units: list[str],
+    start: int,
+    end: int,
+) -> list[str]:
+    body = (
+        _with_carried_header(lines, headers, start, end)
+        if headers
+        else [text for text, _, _ in lines[start:end]]
+    )
+    return _with_carried_unit(body, units[start]) if units else body
+
+
 def chunk_document(
     doc: Document,
     max_words: int = MAX_WORDS,
     overlap_words: int = OVERLAP_WORDS,
     min_words: int = MIN_WORDS,
     carry_headers: bool = False,
+    carry_units: bool = False,
 ) -> list[Chunk]:
     # Each line: (text, heading in force at that point, is it a heading itself).
     lines: list[tuple[str, str, bool]] = []
@@ -166,6 +211,7 @@ def chunk_document(
             lines.append((piece, section, heading))
 
     in_force = _header_in_force(lines) if carry_headers else []
+    units = _unit_in_force(lines) if carry_units else []
 
     def n_words(i: int) -> int:
         return len(lines[i][0].split())
@@ -190,11 +236,7 @@ def chunk_document(
                 doc_title=doc.title,
                 section=lines[fresh][1],
                 index=n,
-                text="\n".join(
-                    _with_carried_header(lines, in_force, start, end)
-                    if carry_headers
-                    else [text for text, _, _ in lines[start:end]]
-                ),
+                text="\n".join(_body(lines, in_force, units, start, end)),
             )
         )
         if end >= len(lines):

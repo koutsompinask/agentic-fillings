@@ -168,6 +168,20 @@ Answers and judge on the 18 development questions (hybrid; before vs after): cor
 
 Decision: keep the code as an option, leave it off by default, and do not claim a retrieval gain. Next candidates for the units problem: carry the unit statement of the section into the chunk, or tell the model the table scale in the prompt.
 
+### Experiment 4: carry the unit statement into table chunks (2026-12-28, groundedness gain, option kept)
+
+The remaining ungrounded answers of experiment 3 lacked the unit ("millions"), which sits 9-36 lines above the table. `CHUNK_CARRY_UNITS` (on top of carried headers) puts `Unit stated earlier in this filing: (in millions)` at the top of a chunk with at least 3 numeric table rows and no unit of its own: the nearest parenthetical above it, ignoring share, barrel, cubic-feet and daily units (so "(Shares in millions)" never replaces the dollar unit). 514 of 4,580 chunks change. Separate indexes (`chunks_unit`), about $0.025.
+
+Retrieval is unchanged, as expected, not significantly different from headers alone: development hit@5 BM25 117, vector 165 (headers only: 167), hybrid 167 (168), so no held-out check was needed. Answers and judge, the same 18 development questions (hybrid):
+
+| | Plain | Headers | Headers + units |
+|---|---|---|---|
+| Correct | 14 | 17 | 17 |
+| Refused | 4 | 0 | 0 |
+| Grounded (of 18) | 10 of 14 answered | 14 | **16** |
+
+s023, s044, s312 are now grounded. The two left are s077 (a sentence in prose, so by design no unit is added) and s306 (the model cited the wrong row). A caveat for later: the unit is "the nearest above", not always the right one, and a wrong one would make an answer look grounded in an unsupported unit; no case was seen in these 18, and the full-set effect on correctness is untested (the golden set has mostly dollar tables). Decision: keep as an option, default off; whether to switch both options on by default and re-index is a decision for after the `multi_doc` work, with one full answer run on development.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

@@ -120,3 +120,41 @@ def test_a_header_is_not_carried_past_prose_or_into_prose() -> None:
         doc(text), max_words=22, overlap_words=0, min_words=5, carry_headers=True
     )
     assert not chunks[-1].text.startswith("(in millions)")
+
+
+UNIT_DOC = (
+    "Consolidated Balance Sheets\n"
+    "(in millions, except per share data)\n"
+    "Cash | 1,000 | 900\nReceivables | 2,000 | 1,800\nInventory | 3,000 | 2,700\n"
+    "Payables | 4,000 | 3,600\n"
+    "Accruals | 5,000 | 4,500\nDebt | 6,000 | 5,400\nEquity | 7,000 | 6,300\n"
+)
+
+
+def test_a_table_chunk_without_a_unit_gets_the_unit_stated_above() -> None:
+    chunks = chunk_document(
+        doc(UNIT_DOC), max_words=22, overlap_words=0, min_words=5, carry_units=True
+    )
+    assert len(chunks) > 1
+    assert "(in millions" in chunks[0].text and "Unit stated earlier" not in chunks[0].text
+    unit = "Unit stated earlier in this filing: (in millions, except per share data)"
+    assert chunks[1].text.startswith(unit)
+    assert "Unit stated" not in chunks[-1].text  # one row: too little to be a table
+    plain = chunk_document(doc(UNIT_DOC), max_words=22, overlap_words=0, min_words=5)
+    assert [c.id for c in plain] == [c.id for c in chunks]
+    assert all("Unit stated" not in c.text for c in plain)
+
+
+def test_prose_and_tiny_tables_do_not_get_a_unit() -> None:
+    text = "(in millions)\n" + "Revenue grew because customers bought more of our products. " * 3
+    text += "\nWe had 164,000 employees at year end.\nShort | 1 | 2\n"
+    chunks = chunk_document(doc(text), max_words=30, overlap_words=0, min_words=5, carry_units=True)
+    assert not any("Unit stated" in c.text for c in chunks)
+
+
+def test_a_share_or_barrel_unit_does_not_replace_the_dollar_unit() -> None:
+    rows = "".join(f"Row {n} | {n},000 | {n},500\n" for n in range(1, 13))
+    text = "(in millions)\n" + rows + "(Shares in millions)\n" + rows
+    chunks = chunk_document(doc(text), max_words=25, overlap_words=0, min_words=5, carry_units=True)
+    carried = [c.text.splitlines()[0] for c in chunks if c.text.startswith("Unit stated")]
+    assert carried and all(line.endswith("(in millions)") for line in carried)

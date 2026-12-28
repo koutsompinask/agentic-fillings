@@ -62,6 +62,7 @@ def load_chunks(settings: Settings) -> dict[str, Chunk]:
             overlap_words=settings.chunk_overlap_words,
             min_words=settings.chunk_min_words,
             carry_headers=settings.chunk_carry_headers,
+            carry_units=settings.chunk_carry_units,
         )
     }
 
