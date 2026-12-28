@@ -12,20 +12,39 @@ from rag.retrieval import Retriever, build_retriever
 from rag.retrieval.bm25 import Bm25Retriever
 from rag.retrieval.hybrid import HybridRetriever
 from rag.retrieval.per_company import PerCompanyRetriever
+from rag.retrieval.rerank import RerankingRetriever
 from rag.retrieval.vector import VectorRetriever
 from tests.fakes import FakeRetriever
 from tests.markers import requires_dataset
 
 
 def built(settings: Settings) -> Retriever:
-    """The configured retriever, without the per-company wrapper that is on by default."""
+    """The configured retriever, without the wrappers that are on by default."""
     retriever = build_retriever(settings)
     assert isinstance(retriever, PerCompanyRetriever)
-    return retriever.inner
+    inner = retriever.inner
+    return inner.inner if isinstance(inner, RerankingRetriever) else inner
 
 
 def test_factory_wraps_the_retriever_in_per_company_search_by_default() -> None:
     assert isinstance(build_retriever(Settings(_env_file=None)), PerCompanyRetriever)
+
+
+def test_reranking_is_on_with_an_api_key_and_skipped_without_one(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    without = build_retriever(Settings(_env_file=None))
+    assert isinstance(without, PerCompanyRetriever)
+    assert not isinstance(without.inner, RerankingRetriever)
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
+    with_key = build_retriever(Settings(_env_file=None))
+    assert isinstance(with_key, PerCompanyRetriever)
+    assert isinstance(with_key.inner, RerankingRetriever)
+    monkeypatch.setenv("RERANK", "false")
+    off = build_retriever(Settings(_env_file=None))
+    assert isinstance(off, PerCompanyRetriever)
+    assert not isinstance(off.inner, RerankingRetriever)
 
 
 def test_per_company_search_can_be_turned_off(monkeypatch: pytest.MonkeyPatch) -> None:

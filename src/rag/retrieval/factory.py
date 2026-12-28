@@ -1,5 +1,7 @@
 """Build the configured retriever from settings."""
 
+import logging
+
 from rag.chunking import load_documents
 from rag.config import Settings
 from rag.embeddings import OpenAIEmbedder
@@ -10,6 +12,8 @@ from rag.retrieval.hybrid import HybridRetriever
 from rag.retrieval.per_company import PerCompanyRetriever
 from rag.retrieval.rerank import RerankingRetriever
 from rag.retrieval.vector import VectorRetriever
+
+log = logging.getLogger(__name__)
 
 
 def _bm25(settings: Settings) -> Bm25Retriever:
@@ -32,12 +36,14 @@ def _vector(settings: Settings) -> VectorRetriever:
 def build_retriever(settings: Settings) -> Retriever:
     """Construction never contacts a service; connections happen on first use."""
     retriever = _build(settings)
-    if settings.rerank:
+    if settings.rerank and not settings.reranking:
+        log.warning("RERANK is on but OPENAI_API_KEY is not set: searching without re-ranking")
+    if settings.reranking:
         retriever = RerankingRetriever(retriever, make_client(settings), settings)
     if settings.per_company_search:
         # A re-ranker already picks the best k of its candidates, so no overfetching here.
         return PerCompanyRetriever(
-            retriever, load_documents(settings.dataset_dir), overfetch=not settings.rerank
+            retriever, load_documents(settings.dataset_dir), overfetch=not settings.reranking
         )
     return retriever
 

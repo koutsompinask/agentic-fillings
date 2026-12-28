@@ -117,7 +117,7 @@ def run_metadata(
                 "prompt_version": settings.rerank_prompt_version,
                 "prompt_sha256": load_prompt("rerank", settings.rerank_prompt_version).sha256,
             }
-            if settings.rerank
+            if settings.reranking
             else None
         ),
         "qa_sha256": file_sha256(settings.dataset_dir / "qa.yaml"),

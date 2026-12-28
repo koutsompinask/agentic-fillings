@@ -85,6 +85,9 @@ see [docs/evaluation.md](docs/evaluation.md).
   the right passage inside it is not. Questions naming several companies are searched once
   per company (k chunks each): `multi_doc` retrieval went from 2/12 to 9/12 on development
   (held-out has only 5 such questions: 0 to 1), and 4/12 to 9/12 correct answers.
+  A model re-ranks the top 20 candidates down to 5 (on by default with an API key, about
+  $0.001 per question): hit@5 174 to 192 of 206 on development and 76 to 83 of 91 on held-out;
+  203 of 215 development answers correct as judged.
 - Smaller chunks made things **worse**, mainly for table questions. The gap is partly
   confounded (half the text in the top 5, three questions that cannot fit in a small
   chunk).
