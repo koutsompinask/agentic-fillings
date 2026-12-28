@@ -28,6 +28,8 @@ def config_folder(metadata: dict[str, Any]) -> Path:
     split = metadata.get("split", "all")
     if split != "all":  # a part of the set is not comparable with the whole, or with the other part
         name += f"-split-{split}"
+    if metadata.get("ids"):  # a hand-picked list of questions is its own configuration
+        name += "-subset"
     generation = metadata.get("generation")
     if generation:  # paid answer runs are their own configuration: a free run never hides them
         name += f"-answers-{generation['model']}-{generation['prompt_version']}"

@@ -2940,3 +2940,170 @@
   origin: hand-written by Claude
   question: What share of the cloud computing market does Microsoft hold?
   answer: Not stated. Market share appears only as a risk to adoption. (Distractor.)
+- id: s295
+  type: table
+  origin: hand-written by Claude
+  question: How much did Tesla owe to suppliers (accounts payable) at the end of 2024?
+  answer: $12,474 million.
+  sources:
+  - TESLA
+  evidence:
+  - Accounts payable | 13,371 | 12,474
+- id: s296
+  type: table
+  origin: hand-written by Claude
+  question: What were Tesla's accrued liabilities and other at the end of 2024?
+  answer: $10,723 million.
+  sources:
+  - TESLA
+  evidence:
+  - Accrued liabilities and other | 13,279 | 10,723
+- id: s297
+  type: table
+  origin: hand-written by Claude
+  question: How much did Boeing hold in advances and progress billings at the end of 2024?
+  answer: $60,333 million.
+  sources:
+  - BOEING
+  evidence:
+  - Advances and progress billings | 59,404 | 60,333
+- id: s298
+  type: table
+  origin: hand-written by Claude
+  question: What was Boeing's short-term debt and current portion of long-term debt at the end of 2025?
+  answer: $8,461 million.
+  sources:
+  - BOEING
+  evidence:
+  - Short-term debt and current portion of long-term debt | 8,461 | 1,278
+- id: s299
+  type: table
+  origin: hand-written by Claude
+  question: What were Walmart's accounts payable at the end of fiscal 2025, the year before its latest?
+  answer: $58,666 million.
+  sources:
+  - WALMART
+  evidence:
+  - Accounts payable | 63,061 | 58,666
+- id: s300
+  type: table
+  origin: hand-written by Claude
+  question: How much short-term borrowing did Walmart have at the end of fiscal 2026?
+  answer: $6,596 million.
+  sources:
+  - WALMART
+  evidence:
+  - Short-term borrowings | 6,596 | 3,068
+- id: s301
+  type: table
+  origin: hand-written by Claude
+  question: How much were ExxonMobil's notes and loans payable at the end of 2025?
+  answer: $9,296 million. (The first number in that row, 10, is the note reference.)
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Notes and loans payable | 10 | 9,296 | 4,955
+- id: s302
+  type: table
+  origin: hand-written by Claude
+  question: What were ExxonMobil's accounts payable and accrued liabilities at the end of 2024?
+  answer: $61,297 million. (The first number in that row, 10, is the note reference.)
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Accounts payable and accrued liabilities | 10 | 60,911 | 61,297
+- id: s303
+  type: table
+  origin: hand-written by Claude
+  question: How much income tax did ExxonMobil owe (income taxes payable) at the end of 2024?
+  answer: $4,055 million.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Income taxes payable | 2,123 | 4,055
+- id: s304
+  type: table
+  origin: hand-written by Claude
+  question: How much interest income did JPMorgan Chase earn on loans in 2024?
+  answer: $92,353 million.
+  sources:
+  - JPMORGAN
+  evidence:
+  - Loans (a) | 93,843 | 92,353 | 83,384
+- id: s305
+  type: table
+  origin: hand-written by Claude
+  question: How much interest income did JPMorgan Chase earn on taxable securities in 2023?
+  answer: $17,390 million.
+  sources:
+  - JPMORGAN
+  evidence:
+  - Taxable securities | 26,903 | 21,947 | 17,390
+- id: s306
+  type: table
+  origin: hand-written by Claude
+  question: How much of JPMorgan Chase's trading debt instruments (total) were valued at Level 2 of the
+    fair value hierarchy at December 31, 2025?
+  answer: $295,751 million.
+  sources:
+  - JPMORGAN
+  evidence:
+  - Total debt instruments | 302,640 | 295,751 | 2,182 | — | 600,573
+- id: s307
+  type: table
+  origin: hand-written by Claude
+  question: In ExxonMobil's 2024 results of operations for consolidated subsidiaries, how much were sales
+    to third parties in Asia?
+  answer: $2,473 million.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Sales to third parties | 13,036 | 5,774 | 986 | 425 | 2,473 | 3,790 | 26,484
+- id: s308
+  type: table
+  origin: hand-written by Claude
+  question: In ExxonMobil's 2024 results of operations for consolidated subsidiaries, how much revenue
+    came from Africa?
+  answer: $6,189 million.
+  sources:
+  - EXXONMOBIL
+  evidence:
+  - Revenue | 26,781 | 18,914 | 1,029 | 6,189 | 13,298 | 4,607 | 70,818
+- id: s309
+  type: table
+  origin: hand-written by Claude
+  question: How much third-party net operating revenue did Coca-Cola's Asia Pacific segment have in 2025?
+  answer: $5,328 million.
+  sources:
+  - COCACOLA
+  evidence:
+  - Third party | 10,833 | 6,331 | 19,579 | 5,328 | 5,726 | 47,797 | 144 | — | 47,941
+- id: s310
+  type: table
+  origin: hand-written by Claude
+  question: How much third-party net operating revenue did Coca-Cola's Bottling Investments segment have
+    in 2025?
+  answer: $5,726 million.
+  sources:
+  - COCACOLA
+  evidence:
+  - Third party | 10,833 | 6,331 | 19,579 | 5,328 | 5,726 | 47,797 | 144 | — | 47,941
+- id: s311
+  type: table
+  origin: hand-written by Claude
+  question: How much of Microsoft's commercial paper was held as short-term investments at June 30, 2025?
+  answer: $941 million.
+  sources:
+  - MICROSOFT
+  evidence:
+  - Commercial paper | Level 2 | 10,880 | 0 | 0 | 10,880 | 9,939 | 941 | 0
+- id: s312
+  type: table
+  origin: hand-written by Claude
+  question: What were the gross unrealized losses on Amazon's corporate debt securities at December 31,
+    2024?
+  answer: $50 million.
+  sources:
+  - AMAZON
+  evidence:
+  - Corporate debt securities | 50,959 | 3 | ( 50 ) | 50,912

@@ -30,13 +30,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="part of the golden set: tune on `development`, check a finished change on "
         "`held_out`, `all` for the full set (default; see evals/split.py)",
     )
+    parser.add_argument(
+        "--ids", help="only these question ids, comma-separated (for a paid answer run on a few)"
+    )
     args = parser.parse_args(argv)
 
     configure_logging()
     settings = load_settings_or_exit()
     if args.retriever:
         settings = settings.model_copy(update={"retriever": args.retriever})
-    path = runner.run(settings, with_answers=args.answers, split=args.split)
+    ids = [i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else None
+    path = runner.run(settings, with_answers=args.answers, split=args.split, ids=ids)
     print(f"Results: {path} (and .md for reading)")
     return 0
 

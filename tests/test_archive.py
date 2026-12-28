@@ -92,3 +92,8 @@ def test_an_archived_file_is_never_overwritten(tmp_path: Path) -> None:
     with pytest.raises(FileExistsError):
         archive_previous(tmp_path, write_run(tmp_path, "2", meta()))
     assert old.exists() and (folder / "eval-1.md").read_text() == "earlier"
+
+
+def test_a_hand_picked_subset_is_its_own_configuration() -> None:
+    assert config_folder(meta(ids=None)) == config_folder(meta())
+    assert config_folder(meta(ids=["h216"])) == Path("bm25/w250-o40-m80-k5-subset")

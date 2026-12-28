@@ -9,6 +9,7 @@ import json
 import logging
 import time
 from collections import defaultdict
+from collections.abc import Sequence
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -28,19 +29,30 @@ from rag.retrieval import SearchHit, build_retriever
 log = logging.getLogger(__name__)
 
 
-def run(settings: Settings, with_answers: bool, split: str = "all") -> Path:
+def run(
+    settings: Settings,
+    with_answers: bool,
+    split: str = "all",
+    ids: Sequence[str] | None = None,
+) -> Path:
     """Run the eval on one part of the golden set: `development` (to tune on), `held_out`
-    (to decide whether a finished change stays) or `all` (see evals/split.py)."""
+    (to decide whether a finished change stays) or `all` (see evals/split.py). `ids` keeps
+    only those questions (for a paid answer run on a few; unknown ids are an error)."""
     qa = split_.select(
         yaml.safe_load((settings.dataset_dir / "qa.yaml").read_text(encoding="utf-8")),
         split,
         settings.dataset_dir,
     )
+    if ids:
+        unknown = sorted(set(ids) - {q["id"] for q in qa})
+        if unknown:
+            raise ValueError(f"not in the {split} part of the golden set: {', '.join(unknown)}")
+        qa = [q for q in qa if q["id"] in set(ids)]
     client = make_client(settings) if with_answers else None
 
     retriever = build_retriever(settings)
     live, expected = retriever.count(), metadata_.expected_chunk_count(settings)
-    metadata = metadata_.run_metadata(settings, live, expected, with_answers, split, len(qa))
+    metadata = metadata_.run_metadata(settings, live, expected, with_answers, split, len(qa), ids)
     warning = metadata_.stale_index_warning(live, expected)
     if warning:
         log.warning(warning)

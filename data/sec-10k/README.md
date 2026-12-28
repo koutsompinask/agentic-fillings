@@ -152,3 +152,7 @@ before the split existed. Per-type held-out counts are small (`multi_doc` 2, `re
 - The generated questions copy the filing's own words, so they are easier for keyword
   search than real questions: on the hand-written set BM25 finds about half as many.
 - 107 questions bound the precision: about plus or minus 9 points at 70% (95% interval).
+
+## Batch 7: header-dependent table questions
+
+`s295`-`s312` (hand-written ids `h216`-`h233`) ask for a table value whose year, unit or column name is in the previous chunk, not in the chunk that holds the row. They are the test for table-aware chunking (see docs/evaluation.md). Written by Claude, not human-reviewed.

@@ -144,6 +144,12 @@ hybrid beats vector alone; on both parts it ties. Fusion is a dead end for now; 
 misses are mostly `multi_doc` (2/12 and 0/5) and prose. Weighted fusion is only in the sweep
 tool, not in the app.
 
+### Header-dependent questions: the baseline for table-aware chunking (2026-12-28)
+
+322 table-like chunks have no header line at all (most in JPMorgan and ExxonMobil): the years, units or column names are in the previous chunk. Eighteen questions (`s295`-`s312`, hand-written by Claude, 14 development / 4 held-out) ask for a value whose year or column is only in that header: prior-year balance sheet rows, one segment's column in a multi-column table, a row with a note-reference column in front (ExxonMobil). They joined the golden set (312 questions, 297 retrievable) and the split by the usual hash rule, so the earlier baselines moved: hit@5 development / held-out is now vector 163/206 (79%) / 75/91 (82%), hybrid 168/206 (82%) / 74/91 (81%).
+
+Answer baseline on development (hybrid, 18 questions = these 14 plus the four answers flagged earlier: s023, s043, s044, s077; $0.004 answers + $0.004 judge): **14/18 correct, 10/14 grounded, 4 refused** (the evidence chunk was not retrieved for any of the four, s299, s306, s308, s310). Nothing the judge found wrong was a wrong number; the four ungrounded answers are exactly the header problem: s302 (the passage does not label the year columns), s307 (it does not name the Asia column), s043 and s077 (the passage does not say "millions"). The four answers flagged earlier as wrong on units or years (s023, s043, s044, s077) are now correct: embedding the section changed which chunks are retrieved. So the case for table-aware chunking is now **retrieval of the header-less chunks (8 of 18 missed) and groundedness (4 of 14)**, not wrong numbers. Judge the chunker on those two, on the full development number, then on held-out once; drop it if neither improves.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

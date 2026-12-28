@@ -7,6 +7,7 @@ setup nobody wrote down. This module records the setup and checks the index agai
 
 import hashlib
 import subprocess
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -83,12 +84,14 @@ def run_metadata(
     with_answers: bool = False,
     split: str = "all",
     questions: int | None = None,
+    ids: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     split_file = settings.dataset_dir / "split.yaml"
     return {
         "split": split,
         "split_sha256": file_sha256(split_file) if split != "all" else None,
         "questions": questions,
+        "ids": list(ids) if ids else None,  # a hand-picked subset, not a part of the split
         "generation": generation_metadata(settings) if with_answers else None,
         "retriever": settings.retriever,
         "top_k": settings.top_k,
