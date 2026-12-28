@@ -74,7 +74,7 @@ chunks. 95% confidence intervals in brackets.
 | Vector (`text-embedding-3-small`) | 73% (64-81), MRR 0.61 | 57%, MRR 0.43 * |
 | Hybrid (reciprocal rank fusion) | **84% (76-90), MRR 0.65** | 59%, MRR 0.48 * |
 
-250-word figures measured 2026-12-28 on the audited golden set of its first 100 retrievable questions; on the grown set of 279 (development / held-out) hybrid scores 74% / 75%, vector 63% / 69%, BM25 59% / 56% (see [docs/evaluation.md](docs/evaluation.md)). \* 120-word vector and hybrid
+250-word figures measured 2026-12-28 on the audited golden set of its first 100 retrievable questions; on the grown set of 279 (development / held-out) hybrid scores 74% / 75%, vector 63% / 69%, BM25 59% / 56% (see [docs/evaluation.md](docs/evaluation.md)). Since then, embedding the document title and section with each chunk (now the default) lifted vector to 82% / 84% and hybrid to 80% / 84% (development / held-out) on the grown set, and hybrid no longer beats vector. \* 120-word vector and hybrid
 were measured before the golden-set corrections of 2026-12-18 and 2026-12-28 and not re-run;
 see [docs/evaluation.md](docs/evaluation.md).
 

@@ -103,6 +103,31 @@ than the first 100 (hybrid 84% fell to 74-75%), and `multi_doc` fails everywhere
 First baseline (100 questions, 69 development / 31 held-out): BM25 68% / 55%, vector 74% / 71%,
 hybrid 86% / 81%.
 
+### Experiment 1: embed the document title and section with each chunk (2026-12-28, kept)
+
+v0.3.0 failure analysis of the 9 table questions hybrid missed on development showed that
+several chunks never say which company they belong to (`Total (1) | 3,940 | ...`), and the
+vector retriever embedded only the chunk text, while BM25 already indexed title and section. The
+change (`embedding_text()` in `src/rag/retrieval/vector.py`, setting `EMBED_CONTEXT`) puts
+`<document title> | <section>` in front of each chunk before embedding. Questions are embedded as
+they are. Same chunks, same 250-word settings, re-indexed once (about $0.025).
+
+| hit@5 | Development (192) | Held-out (87) |
+|---|---|---|
+| Vector, plain | 121 = 63% | 60 = 69% |
+| **Vector, with context** | **157 = 82% (76-87), MRR 0.69** | **73 = 84% (75-90), MRR 0.71** |
+| Hybrid, plain | 142 = 74% | 65 = 75% |
+| **Hybrid, with context** | **154 = 80% (74-85), MRR 0.66** | **73 = 84% (75-90), MRR 0.72** |
+
+Paired tests, only-with-context vs only-plain: vector 40 vs 4 (development, p<0.001) and 13 vs 0
+(held-out, p<0.001); hybrid 14 vs 2 (p=0.004) and 8 vs 0 (p=0.008). Document-level hit is
+100% for vector and hybrid on both parts. Hybrid with context vs vector with context: 12 vs 9
+(p=0.66) on development and 3 vs 3 on held-out, so **hybrid no longer beats vector**: its earlier
+lead came largely from BM25 already seeing the company. Held-out was used once, to decide to
+keep the change. `multi_doc` is unchanged (1/12 and 0/5). Kept as the default; the plain index is
+`EMBED_CONTEXT=false` with its own `VECTOR_TABLE`. Next: re-test hybrid against vector and tune
+RRF on development only, then table-aware chunking on top of this.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

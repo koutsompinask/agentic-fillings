@@ -14,6 +14,21 @@ from rag.retrieval.base import SearchHit
 _COLUMNS = ("id", "doc_id", "doc_code", "doc_title", "section", "chunk_index", "text")
 
 
+def embedding_text(chunk: Chunk, with_context: bool) -> str:
+    """The text that is embedded for a chunk.
+
+    A chunk's own words often do not say which filing they come from ("Total (1) | 3,940 |
+    4,343 ..."), so the vectors of two companies' lease notes look alike. With
+    `with_context` the document title and section heading are put in front, which is what BM25
+    already indexes. Questions are always embedded as they are. Measured: +19 points of hit@5
+    on the development questions (docs/evaluation.md).
+    """
+    if not with_context:
+        return chunk.text
+    heading = f"{chunk.doc_title} | {chunk.section}" if chunk.section else chunk.doc_title
+    return f"{heading}\n{chunk.text}"
+
+
 class VectorRetriever:
     """Nearest-neighbour search by cosine distance over OpenAI embeddings.
 
@@ -30,7 +45,15 @@ class VectorRetriever:
 
     name = "vector"
 
-    def __init__(self, dsn: str, embedder: Embedder, table: str, dimensions: int) -> None:
+    def __init__(
+        self,
+        dsn: str,
+        embedder: Embedder,
+        table: str,
+        dimensions: int,
+        embed_context: bool = False,
+    ) -> None:
+        self.embed_context = embed_context
         self._dsn = dsn
         self._embedder = embedder
         self._table = sql.Identifier(table)  # table names cannot be bound parameters
@@ -64,7 +87,7 @@ class VectorRetriever:
         if not chunks:
             return 0
         # Embed first: if the API fails, nothing has been written.
-        vectors = self._embedder.embed([c.text for c in chunks])
+        vectors = self._embedder.embed([embedding_text(c, self.embed_context) for c in chunks])
         rows = [
             (c.id, c.doc_id, c.doc_code, c.doc_title, c.section, c.index, c.text, Vector(v))
             for c, v in zip(chunks, vectors, strict=True)

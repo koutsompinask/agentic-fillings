@@ -76,6 +76,7 @@ def test_metadata_records_the_setup_and_the_dataset_hash(settings: Settings) -> 
     assert meta["chunk"] == {"max_words": 100, "overlap": 10, "min_words": 20}
     assert meta["qa_sha256"] == metadata.file_sha256(settings.dataset_dir / "qa.yaml")
     assert meta["index_matches_settings"] is True
+    assert meta["embed_context"] is True
     assert set(meta["git"]) == {"commit", "dirty"}
 
 

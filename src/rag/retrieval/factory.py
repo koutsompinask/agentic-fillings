@@ -22,6 +22,7 @@ def _vector(settings: Settings) -> VectorRetriever:
         embedder,
         settings.vector_table,
         settings.embedding_dimensions,
+        embed_context=settings.embed_context,
     )
 
 

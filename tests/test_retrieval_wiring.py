@@ -30,6 +30,18 @@ def test_factory_builds_the_vector_retriever_when_configured(
     assert isinstance(OpenAIEmbedder(None, "m", 8), OpenAIEmbedder)  # type: ignore[arg-type]
 
 
+def test_embed_context_is_on_by_default_and_reaches_the_vector_retriever(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("RETRIEVER", "vector")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
+    on = build_retriever(Settings(_env_file=None))  # the default
+    monkeypatch.setenv("EMBED_CONTEXT", "false")
+    off = build_retriever(Settings(_env_file=None))
+    assert isinstance(off, VectorRetriever) and isinstance(on, VectorRetriever)
+    assert (off.embed_context, on.embed_context) == (False, True)
+
+
 def test_vector_retriever_needs_an_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("RETRIEVER", "vector")
     with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):

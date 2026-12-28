@@ -101,6 +101,7 @@ def run_metadata(
         "postgres_table_name": settings.vector_table,
         "hybrid": {"candidates": settings.hybrid_candidates, "rrf_k": settings.hybrid_rrf_k},
         "embedding_model": settings.embedding_model,
+        "embed_context": settings.embed_context,
         "qa_sha256": file_sha256(settings.dataset_dir / "qa.yaml"),
         "live_chunks": live_chunks,
         "expected_chunks": expected_chunks,

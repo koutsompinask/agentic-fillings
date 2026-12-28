@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     vector_table: str = Field(default="chunks", pattern=r"^[a-z_][a-z0-9_]{0,62}$")
     embedding_model: str = "text-embedding-3-small"
     embedding_dimensions: int = Field(default=1536, ge=1, le=3072)
+    # Embed "<document title> | <section>" in front of each chunk (kept 2026-12-28: +19 points of
+    # hit@5 for vector on development, see docs/evaluation.md). False gives the plain index;
+    # use its own VECTOR_TABLE for an ablation, and `rag index` again after changing it.
+    embed_context: bool = True
 
     chunk_max_words: int = Field(default=250, ge=20)
     chunk_overlap_words: int = Field(default=40, ge=0)
