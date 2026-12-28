@@ -38,6 +38,9 @@ class Settings(BaseSettings):
         default=10, ge=1, le=200
     )  # asked from each retriever; 10 not 20 after the 2026-12-28 sweep
     hybrid_rrf_k: int = Field(default=60, ge=1)
+    # One search per company named in the question (retrieval/per_company.py). On by default
+    # since 2026-12-28: `multi_doc` hit 2/12 -> 9/12 on development (docs/evaluation.md).
+    per_company_search: bool = True
     database_url: SecretStr = SecretStr("postgresql://rag:rag@localhost:5433/rag")  # local dev only
     # SQL identifiers cannot be bound as parameters, so restrict them to a safe shape.
     vector_table: str = Field(default="chunks", pattern=r"^[a-z_][a-z0-9_]{0,62}$")

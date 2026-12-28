@@ -109,6 +109,7 @@ def run_metadata(
         "hybrid": {"candidates": settings.hybrid_candidates, "rrf_k": settings.hybrid_rrf_k},
         "embedding_model": settings.embedding_model,
         "embed_context": settings.embed_context,
+        "per_company_search": settings.per_company_search,
         "qa_sha256": file_sha256(settings.dataset_dir / "qa.yaml"),
         "live_chunks": live_chunks,
         "expected_chunks": expected_chunks,

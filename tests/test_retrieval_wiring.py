@@ -8,16 +8,33 @@ from rag import cli
 from rag.chunking import Chunk
 from rag.config import Settings
 from rag.embeddings import OpenAIEmbedder
-from rag.retrieval import build_retriever
+from rag.retrieval import Retriever, build_retriever
 from rag.retrieval.bm25 import Bm25Retriever
 from rag.retrieval.hybrid import HybridRetriever
+from rag.retrieval.per_company import PerCompanyRetriever
 from rag.retrieval.vector import VectorRetriever
 from tests.fakes import FakeRetriever
 from tests.markers import requires_dataset
 
 
-def test_factory_builds_bm25_by_default_without_connecting() -> None:
+def built(settings: Settings) -> Retriever:
+    """The configured retriever, without the per-company wrapper that is on by default."""
+    retriever = build_retriever(settings)
+    assert isinstance(retriever, PerCompanyRetriever)
+    return retriever.inner
+
+
+def test_factory_wraps_the_retriever_in_per_company_search_by_default() -> None:
+    assert isinstance(build_retriever(Settings(_env_file=None)), PerCompanyRetriever)
+
+
+def test_per_company_search_can_be_turned_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PER_COMPANY_SEARCH", "false")
     assert isinstance(build_retriever(Settings(_env_file=None)), Bm25Retriever)
+
+
+def test_factory_builds_bm25_by_default_without_connecting() -> None:
+    assert isinstance(built(Settings(_env_file=None)), Bm25Retriever)
 
 
 def test_factory_builds_the_vector_retriever_when_configured(
@@ -25,7 +42,7 @@ def test_factory_builds_the_vector_retriever_when_configured(
 ) -> None:
     monkeypatch.setenv("RETRIEVER", "vector")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
-    retriever = build_retriever(Settings(_env_file=None))
+    retriever = built(Settings(_env_file=None))
     assert isinstance(retriever, VectorRetriever)  # constructing must not touch the network
     assert isinstance(OpenAIEmbedder(None, "m", 8), OpenAIEmbedder)  # type: ignore[arg-type]
 
@@ -35,9 +52,9 @@ def test_embed_context_is_on_by_default_and_reaches_the_vector_retriever(
 ) -> None:
     monkeypatch.setenv("RETRIEVER", "vector")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
-    on = build_retriever(Settings(_env_file=None))  # the default
+    on = built(Settings(_env_file=None))  # the default
     monkeypatch.setenv("EMBED_CONTEXT", "false")
-    off = build_retriever(Settings(_env_file=None))
+    off = built(Settings(_env_file=None))
     assert isinstance(off, VectorRetriever) and isinstance(on, VectorRetriever)
     assert (off.embed_context, on.embed_context) == (False, True)
 
@@ -101,4 +118,4 @@ def test_factory_builds_a_hybrid_of_both_when_configured(
 ) -> None:
     monkeypatch.setenv("RETRIEVER", "hybrid")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
-    assert isinstance(build_retriever(Settings(_env_file=None)), HybridRetriever)
+    assert isinstance(built(Settings(_env_file=None)), HybridRetriever)

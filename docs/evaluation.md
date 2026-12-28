@@ -201,6 +201,25 @@ Held-out, once, the same comparison (91 questions, hybrid, about $0.075 for both
 
 **Decision (2026-12-28): both options are now the default** (`CHUNK_CARRY_HEADERS=true`, `CHUNK_CARRY_UNITS=true`); the main Elasticsearch index and `chunks` table hold the carried version (4,580 chunks; development hit@5 BM25 117, vector 165, hybrid 167; held-out hybrid 75/91). The gain is small and not significant overall (269 vs 265 of 312 answers correct, 3 vs 7 generation errors), so the reason is consistency across both parts and no harm seen, not a proven improvement. Carried lines are added on top of the 250-word limit, so a table chunk can be longer by up to about 40 words. The plain chunks are `CHUNK_CARRY_HEADERS=false CHUNK_CARRY_UNITS=false` with their own `ES_INDEX` and `VECTOR_TABLE`.
 
+### Experiment 5: one search per company for multi-company questions (2026-12-28, kept as option)
+
+`PER_COMPANY_SEARCH` (`src/rag/retrieval/per_company.py`, plain code, no model call, no re-index): companies named in the question are found from the document titles ("Coca-Cola", "ExxonMobil", "JPMorgan Chase" ...); the question is searched once per company with the other names removed; each company gets the usual k chunks and the lists are interleaved (up to 2k chunks for two companies, at most four companies). A question naming fewer than two companies is untouched.
+
+First attempt, same total of 5 chunks split between the companies: hybrid `multi_doc` 2/12 -> 4/12 on development. Budget check (plain search with the same total number of chunks): at 10 chunks plain search finds 4/12, per-company 9/12, so the gain is not just more chunks. Chosen design: k per company.
+
+| hit@5 per company (`multi_doc`, whole split) | Plain | Per company |
+|---|---|---|
+| Hybrid, development | 2/12 (167/206) | **9/12 (174/206)** |
+| Vector, development | 2/12 (165/206) | 6/12 (169/206) |
+| Hybrid, held-out (once) | 0/5 (75/91) | 1/5 (76/91) |
+| Vector, held-out | 0/5 (74/91) | 2/5 (76/91) |
+
+Every gain in the totals is a `multi_doc` question; no other type changed. The remaining development misses (s097, s099, s100 need four or two facts each from the income statement and the right year; s284 two different phrasings of net zero) are single-company retrieval misses, not a multi-company problem. Held-out has only 5 such questions, so it confirms the direction, not the size. The cost is a longer prompt for multi-company questions only (two companies: 10 passages).
+
+Answers and judge on the 12 development `multi_doc` questions (hybrid, $0.015 for both runs): plain search **4/12 correct, 6 refused** ("the documents do not say"); per-company search **9/12 correct, 12/12 grounded, none refused**. The three wrong answers: s100 (retrieval: the model used a rounded JPMorgan figure and got 28.156 instead of 28.204 billion), s099 (27.4% against the expected 27.3%, because the model used consolidated net income, not the figure attributable to shareowners) and s285 (the model said "neither" where the expected answer counts Walmart's $6.6 billion of short-term borrowings). All three are reading and arithmetic errors, not a multi-company failure; the 10 passages did not confuse the model.
+
+**Decision (2026-12-28): `PER_COMPANY_SEARCH` is now the default.** Held-out evidence is thin (5 questions), so the reason is the development result, the answer check, and no cost for other questions, not a proven size. `PER_COMPANY_SEARCH=false` gives plain search.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

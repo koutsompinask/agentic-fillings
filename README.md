@@ -82,8 +82,9 @@ see [docs/evaluation.md](docs/evaluation.md).
   with each chunk, vector and hybrid are tied (hybrid does not beat vector). Table headers
   and units are now carried into table chunks: a small, not significant gain (269 vs 265 of
   312 answers correct), no harm seen. Finding the right filing is solved (99-100%); finding
-  the right passage inside it is not, and questions that need several companies
-  (`multi_doc`) are the weakest group.
+  the right passage inside it is not. Questions naming several companies are searched once
+  per company (k chunks each): `multi_doc` retrieval went from 2/12 to 9/12 on development
+  (held-out has only 5 such questions: 0 to 1), and 4/12 to 9/12 correct answers.
 - Smaller chunks made things **worse**, mainly for table questions. The gap is partly
   confounded (half the text in the top 5, three questions that cannot fit in a small
   chunk).
