@@ -34,7 +34,9 @@ class Settings(BaseSettings):
     top_k: int = Field(default=5, ge=1, le=50)
 
     retriever: RetrieverName = "bm25"
-    hybrid_candidates: int = Field(default=20, ge=1, le=200)  # asked from each retriever
+    hybrid_candidates: int = Field(
+        default=10, ge=1, le=200
+    )  # asked from each retriever; 10 not 20 after the 2026-12-28 sweep
     hybrid_rrf_k: int = Field(default=60, ge=1)
     database_url: SecretStr = SecretStr("postgresql://rag:rag@localhost:5433/rag")  # local dev only
     # SQL identifiers cannot be bound as parameters, so restrict them to a safe shape.

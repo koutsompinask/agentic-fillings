@@ -128,6 +128,22 @@ keep the change. `multi_doc` is unchanged (1/12 and 0/5). Kept as the default; t
 `EMBED_CONTEXT=false` with its own `VECTOR_TABLE`. Next: re-test hybrid against vector and tune
 RRF on development only, then table-aware chunking on top of this.
 
+### Experiment 2: rank fusion settings (2026-12-28, small change kept, gain not shown to transfer)
+
+After experiment 1, hybrid (80% / 84%) did not beat vector alone (82% / 84%). A sweep of 125
+fusion settings on development (`uv run python -m evals.fusion_sweep`; candidate depth 5-50, RRF
+`k` 5-200, vector weight 1-5, from cached rankings) found two plateaus: equal weights with
+fewer candidates (depth 5-10: 160-162 of 192; the old depth 20 gives 154) and a vector weight
+of 1.5-2 with `k`=5 (164-165). Two choices were fixed before looking at held-out: A = depth 10,
+equal weights, and B = weight 2, `k` 5, depth 30, with the rule "B only if it beats A by 4 or
+more there". Held-out (87): vector alone 73, old hybrid 73, **A 72**, B 74. A vs old hybrid 1 vs
+2; B vs A 3 vs 1. So B did not clear the bar, and **the development gain of A over the old
+hybrid (162 vs 154) did not appear on held-out**. Applied: `HYBRID_CANDIDATES` default 10
+(a config change, no new parameter), because it is simpler and no worse. Not shown: that
+hybrid beats vector alone; on both parts it ties. Fusion is a dead end for now; the remaining
+misses are mostly `multi_doc` (2/12 and 0/5) and prose. Weighted fusion is only in the sweep
+tool, not in the app.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),
