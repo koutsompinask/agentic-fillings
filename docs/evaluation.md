@@ -241,6 +241,22 @@ Answers and judge, development, hybrid with the re-ranker (215 questions; judge 
 
 `uv run python -m evals.regression` runs BM25 over the held-out questions (91 retrievable; free, no API key, deterministic for an index) and compares the hit@5 with `data/sec-10k/regression.yaml`: recorded 47/91 under the final chunk settings, per-company search, top 5 and the current golden-set, split and document hashes. Exit 0 same or better, 1 worse (names the newly missed questions), 2 when the baseline was recorded under other conditions or the index is stale. It sees chunking, dataset, golden-set and index changes; it does **not** see the vector side, the re-ranker or answers, so a change there still needs the full eval. `--update` records a new baseline and is committed with the change that caused it.
 
+### v0.3.0 full re-baseline (2026-12-28)
+
+One run on all 312 questions with the shipped defaults (hybrid, one search per company, LLM re-ranker, carried headers and units, 250-word chunks, top 5): answers $0.072, re-ranking $0.227 (330 calls, 12 fell back), judge $0.060.
+
+| Retriever (all 297 answerable) | Hit@5 | MRR | multi_doc |
+|---|---|---|---|
+| BM25 | 164 = 55% | 0.43 | 1/17 |
+| Vector | 239 = 80% | 0.68 | 1/17 |
+| Hybrid | 242 = 81% | 0.65 | 2/17 |
+| Hybrid + per-company | 250 = 84% | 0.66 | 10/17 |
+| **+ re-ranker (default)** | **275 = 93% (89-95)** | **0.86** | 13/17 |
+
+Document-level hit is 100% for everything but BM25 (285/297). By type with the default: lookup 179/186, table 60/67, reasoning 23/27, multi_doc 13/17.
+
+Answers and judge: **292/312 correct (94%, 90-96)**, 289/294 of the answered grounded. Lookup 176/186, table 64/67, multi_doc 15/17, reasoning 23/27, unanswerable 14/15 refused (s101 was answered), 18 refusals in all (14 correct, 4 of answerable questions). Wrong because of retrieval 10 (s040, s085, s117, s121, s130, s131, s136, s166, s270, s303); because of generation 10 (s055, s056, s101, s128, s181, s213, s215, s236, s253, s285). Not grounded: s077, s087, s101, s127, s254. These figures include the development questions that were used to choose the settings, so they are optimistic for new questions; the held-out parts alone (hit@5 83/91 with the re-ranker) are the cleaner estimate of retrieval, and the 187 questions written by Claude have not been read by a human.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),

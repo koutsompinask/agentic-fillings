@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentic-fillings"
-version = "0.2.0"
+version = "0.3.0"
 description = "Question answering over SEC 10-K filings: retrieval, evaluation, and (planned) agentic workflows"
 license = "MIT"
 license-files = ["LICENSE"]
