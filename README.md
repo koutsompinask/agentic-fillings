@@ -68,11 +68,12 @@ model, not a human; the judge prompt was written after seeing them; and the same
 answers and judges. Read the agreement as a check that the judge can spot planted errors,
 not as human validation.
 
-**What these numbers are not.** 205 of the 312 questions were written by Claude after the
-retrieval problems were known and have not been read by a human; nobody with finance
-expertise has reviewed the set; the 107 oldest questions were used while the system was built,
-and the rest were split into development and held-out parts only on 2026-12-28. Treat the
-figures as a measured state of this system on this set, not as a general accuracy.
+**Scope of these numbers.** The test data is AI-written on purpose: this project exists to
+practise building and evaluating a retrieval system, not typing demo data. 205 of the 312
+questions were written by Claude after the retrieval problems were known and go unread by a
+human, and no finance expert has reviewed the set. The 107 oldest questions were used while the
+system was built, and the rest were split into development and held-out parts only on
+2026-12-28. The figures are a measured state of this system on this set, not a general accuracy.
 
 ### Retrieval
 
@@ -107,13 +108,12 @@ It is a heuristic: the nearest unit above is not always the right one, and a sen
 prose that holds a bare number (`s077`) gets no unit. Check the scale of a figure against
 the filing before relying on it.
 
-**Other limits of this evidence.** The golden set was drafted by a language model and a
-language model reviewed it; no finance expert has. 205 of its 312 questions were written
-after the retrieval problems were known and have not been read by a human. The held-out part
-is small (91 answerable questions, only 5 about several companies), and the headline figures
-above include the development questions used to choose the settings. Method and caveats are
-in [docs/evaluation.md](docs/evaluation.md); how the questions were made is in
-[data/sec-10k/README.md](data/sec-10k/README.md).
+**Scope of the evidence.** By design, a language model drafted the golden set and a language
+model reviewed it; no finance expert has. 205 of its 312 questions were written after the
+retrieval problems were known. The held-out part is small (91 answerable questions, only 5
+about several companies), and the headline figures above include the development questions used
+to choose the settings. Method and caveats are in [docs/evaluation.md](docs/evaluation.md); how
+the questions were made is in [data/sec-10k/README.md](data/sec-10k/README.md).
 
 ## Setup
 
@@ -228,10 +228,9 @@ the filings skip themselves in CI, because the documents are not redistributed.
 
 ## Design and limitations
 
-[docs/design.md](docs/design.md) covers the chunking and prompting choices, and the known
-limitations: heuristic heading detection, table headers lost in extraction, a golden set
-made by language models and not expert-reviewed, no held-out split, hand-graded answers, no
-LLM judge, untuned fusion weights.
+[docs/design.md](docs/design.md) covers the chunking and prompting choices and their
+limits, such as heuristic heading detection and unit carrying. How the system is measured is in
+[docs/evaluation.md](docs/evaluation.md).
 
 ## License
 
