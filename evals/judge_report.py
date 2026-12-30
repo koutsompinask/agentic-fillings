@@ -36,6 +36,7 @@ from evals.compare import load_metadata
 from evals.judge import JudgeError, Verdict, judge, load_chunks
 from evals.label_passages import load_passages
 from evals.metadata import file_sha256, git_state
+from rag.budget import Budget, BudgetExceeded
 from rag.chunking import Chunk
 from rag.config import PROJECT_DIR, Settings, load_settings_or_exit
 from rag.logging_config import configure_logging
@@ -81,12 +82,16 @@ def run_metadata(settings: Settings) -> dict[str, Any]:
 
 
 def try_judge(
-    client: OpenAI, settings: Settings, row: Mapping[str, Any], chunks: Mapping[str, Chunk]
+    client: OpenAI,
+    settings: Settings,
+    row: Mapping[str, Any],
+    chunks: Mapping[str, Chunk],
+    budget: Budget | None = None,
 ) -> dict[str, Any]:
     """The judge's verdict and usage, or `error`. A failed call is recorded, not raised: the
     verdicts already paid for must not be lost."""
     try:
-        done = judge(client, settings, row, chunks)
+        done = judge(client, settings, row, chunks, budget)
     except (JudgeError, OpenAIError) as error:
         log.error("%s: not judged: %s", row["id"], error)
         return {"error": f"{type(error).__name__}: {error}"}
@@ -118,7 +123,11 @@ def judge_labels(client: OpenAI, settings: Settings) -> list[dict[str, Any]]:
 
 
 def judge_answer_row(
-    client: OpenAI, settings: Settings, row: Mapping[str, Any], chunks: Mapping[str, Chunk]
+    client: OpenAI,
+    settings: Settings,
+    row: Mapping[str, Any],
+    chunks: Mapping[str, Chunk],
+    budget: Budget | None = None,
 ) -> dict[str, Any]:
     """The final verdict for one row of an answer run."""
     result: dict[str, Any] = {
@@ -150,6 +159,7 @@ def judge_answer_row(
             "cited_chunks": [p["id"] for p in cited],
         },
         chunks,
+        budget,
     )
     if "error" in judged:
         return result | judged
@@ -338,7 +348,15 @@ def report_run(client: OpenAI, settings: Settings, answers: Path) -> Path:
         # a report on a run against a stale index is as mislabelled as the run itself
         metadata["index_matches_settings"] = answered.get("index_matches_settings", True)
     chunks = load_chunks(settings)
-    results = [judge_answer_row(client, settings, row, chunks) for row in rows]
+    budget = Budget.from_settings(settings)
+    results: list[dict[str, Any]] = []
+    for row in rows:
+        try:
+            results.append(judge_answer_row(client, settings, row, chunks, budget))
+        except BudgetExceeded as error:  # stop cleanly: keep the verdicts already paid for
+            log.error("stopping: %s", error)
+            metadata["stopped_early"] = str(error)
+            break
     return write_report("judge-run", metadata, results, chunks, summarize_run(results))
 
 

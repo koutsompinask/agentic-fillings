@@ -70,7 +70,7 @@ def test_an_answer_run_records_checks_passages_and_the_prompt(
     fake = FakeRetriever()
     index_fully(fake, settings)
     client = FakeResponsesClient("w5 is there.", citations=[1])
-    monkeypatch.setattr(runner, "build_retriever", lambda s: fake)
+    monkeypatch.setattr(runner, "build_retriever", lambda s, b=None: fake)
     monkeypatch.setattr(runner, "make_client", lambda s: client)
     monkeypatch.setattr(runner, "PROJECT_DIR", tmp_path)
 
@@ -101,7 +101,7 @@ def test_a_failed_call_is_recorded_and_the_run_carries_on(
     settings = Settings(_env_file=None)
     fake = FakeRetriever()
     index_fully(fake, settings)
-    monkeypatch.setattr(runner, "build_retriever", lambda s: fake)
+    monkeypatch.setattr(runner, "build_retriever", lambda s, b=None: fake)
     monkeypatch.setattr(runner, "make_client", lambda s: FakeResponsesClient(parsed=False))
     monkeypatch.setattr(runner, "PROJECT_DIR", tmp_path)
 

@@ -41,6 +41,8 @@ def config_folder(metadata: dict[str, Any]) -> Path:
     generation = metadata.get("generation")
     if generation:  # paid answer runs are their own configuration: a free run never hides them
         name += f"-answers-{generation['model']}-{generation['prompt_version']}"
+        if generation.get("calculator"):  # a different tool set gives different answers
+            name += "-calc"
     return Path(str(metadata["retriever"])) / name
 
 

@@ -13,6 +13,7 @@ class Embedder(Protocol):
     """Maps texts to vectors of a fixed length. Similar meaning, similar vectors."""
 
     dimensions: int
+    model: str
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         """One vector per text, in the same order as the input."""
@@ -34,6 +35,7 @@ class OpenAIEmbedder:
     def __init__(self, client: OpenAI, model: str, dimensions: int) -> None:
         self._client = client
         self._model = model
+        self.model = model
         self.dimensions = dimensions
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:

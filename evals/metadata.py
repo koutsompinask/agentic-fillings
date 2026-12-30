@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from rag import chunking, generate
+from rag import calculator, chunking, generate
 from rag.config import PROJECT_DIR, Settings
 from rag.prompts import load_prompt
 
@@ -76,6 +76,9 @@ def generation_metadata(settings: Settings) -> dict[str, Any]:
         "prompt_version": prompt.version,
         "prompt_sha256": prompt.sha256,
         "schema_sha256": generate.SCHEMA_SHA256,
+        "calculator": settings.calculator,
+        "tool_sha256": calculator.TOOL_SHA256 if settings.calculator else None,
+        "max_run_cost_usd": settings.max_run_cost_usd,
     }
 
 

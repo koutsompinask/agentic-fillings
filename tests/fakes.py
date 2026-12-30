@@ -21,8 +21,9 @@ class FakeEmbedder:
     "the closest chunk comes first" without calling any API.
     """
 
-    def __init__(self, dimensions: int = 64) -> None:
+    def __init__(self, dimensions: int = 64, model: str = "fake-embedder") -> None:
         self.dimensions = dimensions
+        self.model = model
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         return [self._one(t) for t in texts]
@@ -98,5 +99,68 @@ class FakeResponsesClient:
     def _parse(self, **kwargs: Any) -> Any:
         self.calls.append(kwargs)
         return SimpleNamespace(
-            output_parsed=self._reply, usage=self._usage if self._has_usage else None
+            output=[], output_parsed=self._reply, usage=self._usage if self._has_usage else None
         )
+
+
+class FakeFunctionCall:
+    """An output item asking for a tool call, as `client.responses.parse` returns it."""
+
+    type = "function_call"
+
+    def __init__(self, arguments: str, name: str = "calculate", call_id: str = "call_1") -> None:
+        self.name = name
+        self.arguments = arguments
+        self.call_id = call_id
+
+    def model_dump(self, **_: Any) -> dict[str, Any]:
+        return {
+            "type": self.type,
+            "name": self.name,
+            "arguments": self.arguments,
+            "call_id": self.call_id,
+            # added by the SDK's parser and rejected by the API when sent back (a real 400)
+            "parsed_arguments": None,
+            "id": "fc_123",
+            "status": "completed",
+        }
+
+
+def reply(
+    answer: str = "x",
+    *,
+    answerable: bool = True,
+    citations: list[int] | None = None,
+    tool_calls: Sequence[FakeFunctionCall] = (),
+    input_tokens: int = 100,
+    output_tokens: int = 20,
+) -> Any:
+    """A response as `client.responses.parse` returns it: a parsed reply, or tool calls."""
+    parsed = None
+    if not tool_calls:
+        parsed = CitedAnswer(answerable=answerable, answer=answer, citations=citations or [])
+    return SimpleNamespace(
+        output=list(tool_calls),
+        output_parsed=parsed,
+        usage=SimpleNamespace(input_tokens=input_tokens, output_tokens=output_tokens),
+    )
+
+
+class ScriptedClient:
+    """Answers each `responses.parse` call with the next item of a script: an exception
+    instance is raised, anything else is returned. Records the arguments of every call, and
+    fails the test loudly if the code calls more often than the script allows."""
+
+    def __init__(self, *script: Any) -> None:
+        self._script = list(script)
+        self.calls: list[dict[str, Any]] = []
+        self.responses = SimpleNamespace(parse=self._parse)
+
+    def _parse(self, **kwargs: Any) -> Any:
+        self.calls.append(kwargs)
+        if not self._script:
+            raise AssertionError("more model calls than the script allows")
+        item = self._script.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item

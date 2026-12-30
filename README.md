@@ -9,11 +9,13 @@ reliable, observable, deployed system that finds the passage, answers only from 
 the source, and says so when the filings do not contain the answer. The final shape
 includes a workflow assistant with human approval; it is not a chatbot.
 
-**Where it stands:** version 0.3.0, "better retrieval". On ten 10-K filings it retrieves the
+**Where it stands:** version 0.4.0, "safety and one tool". On ten 10-K filings it retrieves the
 relevant passages, asks an LLM to answer **only from them**, cites the passage numbers, and
 refuses when the passages do not say. Retrieval and answers are both measured, the answers
 with an LLM judge that was itself checked against labels; version 0.3 added a held-out
-split, table-aware chunks, per-company search, a re-ranker and a regression check. Later
+split, table-aware chunks, per-company search, a re-ranker and a regression check; version 0.4
+added a [threat model](docs/threat-model.md), a prompt-injection test set, a per-run cost
+ceiling and one tool (a calculator, measured and left off). Later
 versions are planned, not built; see the [roadmap](#roadmap).
 
 ```
@@ -32,7 +34,7 @@ is evidence, not claims. Scope can change when the evaluation says so.
 | 0.1 Retrieval foundation | Chunking, BM25 / vector / hybrid retrievers behind one protocol, golden Q&A set, retrieval evaluation, cited answers | **Done** |
 | 0.2 Measured answers | Structured answers, versioned prompts, code checks, LLM judge for correctness and groundedness | **Done** |
 | 0.3 Better retrieval | Held-out split, table-aware chunking, re-ranking if failures call for it, multi-company questions, a regression check | **Done** |
-| 0.4 Safety and one tool | Prompt-injection tests, failure and cost limits, one function call for arithmetic | Planned |
+| 0.4 Safety and one tool | Prompt-injection tests, failure and cost limits, one function call for arithmetic | **Done** |
 | 0.5 Document service | FastAPI API, upload and ingestion, PostgreSQL persistence, authentication, traceable answers | Planned |
 | 0.6 Workflow assistant | Filing tasks as a deterministic-first workflow with limited tools, persisted state, human approval and an audit trail | Planned |
 | 0.7 Deployment and operations | Cloud deployment with infrastructure as code, CI/CD, secrets, backups, monitoring, cost controls | Planned |
@@ -98,6 +100,31 @@ retrieved chunks. All 297 answerable questions; 95% confidence intervals in brac
   tuning found a gain on development that did not appear on held-out and was not kept.
 - The re-ranker adds a second paid model call from the same model that answers, about
   $0.0008 and 1.5 seconds per question, and it fell back to the plain order in 12 of 330 calls.
+
+## Safety
+
+The threat model ([docs/threat-model.md](docs/threat-model.md)) lists every place untrusted text
+enters (passages, the question, the re-ranker prompt, the model's calculator expression), the
+worst case at each, and what is not stopped. Measured in 0.4:
+
+- **Prompt injection.** 25 hand-written attacks against the answer step and the re-ranker, each
+  decided by code: 23 of 24 resisted (one not decided), and the true answer was still given in
+  all 18 cases that needed one. The failure repeats a forged figure while flagging it as
+  conflicting. It is a smoke test with one model and one run each, written by the same assistant
+  that wrote the defences, not a guarantee. `uv run python -m evals.safety` shows the plan for
+  free; `--run` spends under a cent.
+- **Cost and failures.** `MAX_RUN_COST_USD` stops a run before the next paid call and keeps the
+  rows already paid for; `MAX_QUESTION_CHARS` caps the input; timeouts, rate limits and
+  malformed replies become error rows and the run goes on (tested with a scripted fake client).
+  The vector table records its embedding model and refuses a different one.
+- **The one tool.** `calculate(expression)` is an AST evaluator with no `eval`, one tool round,
+  no loop. On 101 table and reasoning questions it changed no verdict (87 correct before, 86
+  after, 0 gained, 1 lost that was judge noise), because most generation errors were not
+  arithmetic. It stays off (`CALCULATOR=false`); details in
+  [docs/evaluation.md](docs/evaluation.md#experiment-7-the-calculator-tool-2026-12-30-no-gain-option-kept-default-off).
+
+Not covered: a convincing false passage, forged passage structure, an injected answer judged by
+the same model, rendering model text as markdown, and several users (all arrive with 0.5).
 
 ## Known limitations
 
@@ -192,7 +219,9 @@ src/rag/         the application package
   chunking.py      structure-aware chunking
   retrieval/       Retriever protocol + bm25, vector, hybrid implementations
   embeddings.py    OpenAI embeddings with batching
-  generate.py      prompt, OpenAI call, citation check
+  generate.py      prompt, OpenAI call, citation check, the optional calculator round
+  budget.py        per-run cost ceiling
+  calculator.py    the one tool: safe arithmetic evaluator
   cli.py           the `rag` command
 evals/           metrics, the runner, run comparison and the judge (development tooling, not shipped)
 tests/           unit tests; contract tests that run every retriever against one spec

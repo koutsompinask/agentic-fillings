@@ -11,6 +11,7 @@ from openai import OpenAI
 from pydantic import BaseModel, Field, ValidationError
 
 from rag import chunking, generate
+from rag.budget import Budget
 from rag.chunking import Chunk
 from rag.config import Settings
 from rag.prompts import load_prompt
@@ -79,7 +80,11 @@ def build_input(
 
 
 def judge(
-    client: OpenAI, settings: Settings, row: Mapping[str, Any], chunks: Mapping[str, Chunk]
+    client: OpenAI,
+    settings: Settings,
+    row: Mapping[str, Any],
+    chunks: Mapping[str, Chunk],
+    budget: Budget | None = None,
 ) -> Judgement:
     """Judge one answered row, shaped like those in labels.yaml.
 
@@ -91,6 +96,8 @@ def judge(
     missing = [i for i in row["cited_chunks"] if i not in chunks]
     if missing:
         raise ValueError(f"{row['id']}: cited chunks not in the dataset: {', '.join(missing)}")
+    if budget is not None:
+        budget.check()
     try:
         response = client.responses.parse(
             model=settings.judge_model,
@@ -111,6 +118,8 @@ def judge(
         raise JudgeError("the judge returned no structured reply")
     if usage is None:
         raise JudgeError("OpenAI response contained no usage data")
+    if budget is not None:
+        budget.charge(usage.input_tokens, usage.output_tokens)
     # The configured prices are the answer model's, so another model's cost is unknown.
     priced = settings.judge_model == settings.openai_model
     return Judgement(

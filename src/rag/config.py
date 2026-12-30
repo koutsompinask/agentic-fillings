@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     es_url: str = Field(default="http://localhost:9200", pattern=r"^https?://")
     es_index: str = Field(default="chunks", min_length=1)
     top_k: int = Field(default=5, ge=1, le=50)
+    # Longest question accepted (characters). Without a limit one request can carry a book and be
+    # billed for it (OWASP LLM10); the longest golden question is about 250 characters.
+    max_question_chars: int = Field(default=2000, ge=1)
 
     retriever: RetrieverName = "bm25"
     hybrid_candidates: int = Field(
@@ -74,6 +77,12 @@ class Settings(BaseSettings):
     rerank_candidates: int = Field(default=20, ge=5, le=50)
     rerank_prompt_version: str = Field(default="v1", pattern=r"^v\d+$")
     judge_prompt_version: str = Field(default="v1", pattern=r"^v\d+$")
+    # One tool, `calculate` (rag/calculator.py): the model may ask for arithmetic on figures
+    # from the passages, once per question. Off until measured (docs/evaluation.md).
+    calculator: bool = False
+    # Stop a run (answers, re-ranking, judging) once this much has been spent; needs the prices
+    # below, because tokens are converted to dollars with them. None = no ceiling.
+    max_run_cost_usd: float | None = Field(default=None, gt=0)
     openai_price_input: float | None = Field(default=None, ge=0)  # USD per 1M input tokens
     openai_price_output: float | None = Field(default=None, ge=0)  # USD per 1M output tokens
 
@@ -119,6 +128,8 @@ class Settings(BaseSettings):
     def _prices_come_in_pairs(self) -> Self:
         if (self.openai_price_input is None) != (self.openai_price_output is None):
             raise ValueError("set both OPENAI_PRICE_INPUT and OPENAI_PRICE_OUTPUT, or neither")
+        if self.max_run_cost_usd is not None and self.openai_price_input is None:
+            raise ValueError("MAX_RUN_COST_USD needs OPENAI_PRICE_INPUT and OPENAI_PRICE_OUTPUT")
         return self
 
 

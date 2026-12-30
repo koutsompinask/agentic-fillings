@@ -29,6 +29,9 @@ def embedding_text(chunk: Chunk, with_context: bool) -> str:
     return f"{heading}\n{chunk.text}"
 
 
+MODEL_TAG = "embedding_model="
+
+
 class VectorRetriever:
     """Nearest-neighbour search by cosine distance over OpenAI embeddings.
 
@@ -82,10 +85,17 @@ class VectorRetriever:
                     """
                 ).format(self._table, sql.Literal(self._dimensions))
             )
+            # Vectors of different models cannot be compared; record which one filled the table.
+            conn.execute(
+                sql.SQL("COMMENT ON TABLE {} IS {}").format(
+                    self._table, sql.Literal(f"{MODEL_TAG}{self._embedder.model}")
+                )
+            )
 
     def add(self, chunks: Sequence[Chunk]) -> int:
         if not chunks:
             return 0
+        self.check_model()
         # Embed first: if the API fails, nothing has been written.
         vectors = self._embedder.embed([embedding_text(c, self.embed_context) for c in chunks])
         rows = [
@@ -117,7 +127,27 @@ class VectorRetriever:
             row = conn.execute(query).fetchone()
         return int(row[0]) if row else 0
 
+    def check_model(self) -> None:
+        """Refuse to mix embedding models: raise if the table was built with another one.
+
+        A table indexed before this check existed has no recorded model and is accepted.
+        """
+        query = sql.SQL("SELECT obj_description(to_regclass({}), 'pg_class')").format(
+            sql.Literal(self._table.as_string())
+        )
+        with self._connect() as conn:
+            row = conn.execute(query).fetchone()
+        comment = row[0] if row else None
+        if isinstance(comment, str) and comment.startswith(MODEL_TAG):
+            built_with = comment.removeprefix(MODEL_TAG)
+            if built_with != self._embedder.model:
+                raise RuntimeError(
+                    f"the index was built with {built_with} but queries use "
+                    f"{self._embedder.model}: run `rag index` again or change EMBEDDING_MODEL"
+                )
+
     def search(self, question: str, k: int) -> list[SearchHit]:
+        self.check_model()
         query_vector = Vector(self._embedder.embed([question])[0])
         # `<=>` is cosine distance (0 = same direction, 2 = opposite): smaller is closer.
         query = sql.SQL(

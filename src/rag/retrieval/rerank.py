@@ -14,6 +14,7 @@ from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, Field, ValidationError
 
 from rag import generate
+from rag.budget import Budget
 from rag.chunking import Chunk
 from rag.config import Settings
 from rag.prompts import load_prompt
@@ -43,8 +44,15 @@ def valid_choice(numbers: Sequence[int], available: int, k: int) -> list[int]:
 class RerankingRetriever:
     """Wraps a retriever; see the module docstring."""
 
-    def __init__(self, inner: Retriever, client: OpenAI, settings: Settings) -> None:
+    def __init__(
+        self,
+        inner: Retriever,
+        client: OpenAI,
+        settings: Settings,
+        budget: Budget | None = None,
+    ) -> None:
         self._inner = inner
+        self._budget = budget
         self._client = client
         self._model = settings.rerank_model
         self._prompt = load_prompt("rerank", settings.rerank_prompt_version)
@@ -80,6 +88,8 @@ class RerankingRetriever:
 
     def _choose(self, question: str, hits: Sequence[SearchHit], k: int) -> list[int]:
         passages = generate.format_passages([h.chunk for h in hits])
+        if self._budget is not None:
+            self._budget.check()  # BudgetExceeded is not caught below: it must stop the run
         self.calls += 1
         try:
             response = self._client.responses.parse(
@@ -99,6 +109,8 @@ class RerankingRetriever:
         if response.usage is not None:
             self.input_tokens += response.usage.input_tokens
             self.output_tokens += response.usage.output_tokens
+            if self._budget is not None:
+                self._budget.charge(response.usage.input_tokens, response.usage.output_tokens)
         if response.output_parsed is None:
             self.fallbacks += 1
             return []

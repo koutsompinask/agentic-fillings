@@ -22,6 +22,7 @@ from evals import metadata as metadata_
 from evals import split as split_
 from evals.metrics import RETRIEVAL_TYPES, doc_metrics, evidence_metrics, expected_codes
 from rag import generate
+from rag.budget import Budget, BudgetExceeded
 from rag.config import PROJECT_DIR, Settings
 from rag.openai_client import make_client
 from rag.retrieval import Retriever, SearchHit, build_retriever
@@ -51,7 +52,8 @@ def run(
         qa = [q for q in qa if q["id"] in set(ids)]
     client = make_client(settings) if with_answers else None
 
-    retriever = build_retriever(settings)
+    budget = Budget.from_settings(settings)
+    retriever = build_retriever(settings, budget)
     live, expected = retriever.count(), metadata_.expected_chunk_count(settings)
     metadata = metadata_.run_metadata(settings, live, expected, with_answers, split, len(qa), ids)
     warning = metadata_.stale_index_warning(live, expected)
@@ -62,27 +64,14 @@ def run(
         f"{settings.chunk_max_words} words (overlap {settings.chunk_overlap_words}, "
         f"min {settings.chunk_min_words})"
     )
-    rows = []
+    rows: list[dict[str, Any]] = []
     for item in qa:
-        hits = retriever.search(item["question"], settings.top_k)
-        row: dict[str, Any] = {
-            "id": item["id"],
-            "type": item["type"],
-            "question": item["question"],
-            "expected_answer": item["answer"].strip(),
-            "retrieved": [f"{h.chunk.id} ({h.score:.4f}) {h.chunk.section[:40]}" for h in hits],
-        }
-        if item["type"] in RETRIEVAL_TYPES:
-            row |= doc_metrics(expected_codes(item["sources"]), [h.chunk.doc_code for h in hits])
-            row |= evidence_metrics(
-                item["evidence"],
-                [h.chunk.text for h in hits],
-                [h.chunk.doc_code for h in hits],
-                expected_codes(item["sources"]),
-            )
-        if client is not None:
-            row |= answer_row(client, settings, item, hits)
-        rows.append(row)
+        try:
+            rows.append(question_row(retriever, client, settings, item, budget))
+        except BudgetExceeded as error:  # stop cleanly: keep the rows already paid for
+            log.error("stopping after %d of %d questions: %s", len(rows), len(qa), error)
+            metadata["stopped_early"] = f"{error}; {len(rows)} of {len(qa)} questions done"
+            break
         log.info("%s done", item["id"])
 
     reranker = find_reranker(retriever)
@@ -103,9 +92,40 @@ def run(
     jsonl.write_text("\n".join(lines) + "\n", encoding="utf-8")
     (out_dir / f"eval-{stamp}.md").write_text(markdown(rows, label), encoding="utf-8")
     print(summary(rows, label))
+    if "stopped_early" in metadata:
+        print(f"STOPPED EARLY: {metadata['stopped_early']}")
     if reranker is not None:
         print(f"Re-ranking: {metadata['rerank_usage']}")
     return archive.archive_previous(out_dir, jsonl)
+
+
+def question_row(
+    retriever: Retriever,
+    client: OpenAI | None,
+    settings: Settings,
+    item: dict[str, Any],
+    budget: Budget,
+) -> dict[str, Any]:
+    """Retrieval scores for one question, plus its answer when a client is given."""
+    hits = retriever.search(item["question"], settings.top_k)
+    row: dict[str, Any] = {
+        "id": item["id"],
+        "type": item["type"],
+        "question": item["question"],
+        "expected_answer": item["answer"].strip(),
+        "retrieved": [f"{h.chunk.id} ({h.score:.4f}) {h.chunk.section[:40]}" for h in hits],
+    }
+    if item["type"] in RETRIEVAL_TYPES:
+        row |= doc_metrics(expected_codes(item["sources"]), [h.chunk.doc_code for h in hits])
+        row |= evidence_metrics(
+            item["evidence"],
+            [h.chunk.text for h in hits],
+            [h.chunk.doc_code for h in hits],
+            expected_codes(item["sources"]),
+        )
+    if client is not None:
+        row |= answer_row(client, settings, item, hits, budget)
+    return row
 
 
 def find_reranker(retriever: Retriever) -> RerankingRetriever | None:
@@ -120,13 +140,17 @@ def find_reranker(retriever: Retriever) -> RerankingRetriever | None:
 
 
 def answer_row(
-    client: OpenAI, settings: Settings, item: dict[str, Any], hits: list[SearchHit]
+    client: OpenAI,
+    settings: Settings,
+    item: dict[str, Any],
+    hits: list[SearchHit],
+    budget: Budget | None = None,
 ) -> dict[str, Any]:
     """Generate and check one answer. A failed call is recorded, not raised: the answers
     already paid for must not be lost because question 90 failed."""
     started = time.perf_counter()
     try:
-        ans = generate.answer(client, settings, item["question"], hits)
+        ans = generate.answer(client, settings, item["question"], hits, budget)
     except (generate.AnswerError, OpenAIError) as error:
         log.error("%s: no answer: %s", item["id"], error)
         return {"error": f"{type(error).__name__}: {error}"}
@@ -142,6 +166,7 @@ def answer_row(
         "input_tokens": ans.input_tokens,
         "output_tokens": ans.output_tokens,
         "cost_usd": ans.cost_usd,
+        "tool_calls": [{"expression": t.expression, "result": t.result} for t in ans.tool_calls],
         "latency_s": round(latency, 3),
         # the text the model saw, so groundedness can be judged without re-running
         "passages": [{"id": h.chunk.id, "text": h.chunk.text} for h in hits],

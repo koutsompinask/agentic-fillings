@@ -2,6 +2,7 @@
 
 import logging
 
+from rag.budget import Budget
 from rag.chunking import load_documents
 from rag.config import Settings
 from rag.embeddings import OpenAIEmbedder
@@ -33,13 +34,13 @@ def _vector(settings: Settings) -> VectorRetriever:
     )
 
 
-def build_retriever(settings: Settings) -> Retriever:
+def build_retriever(settings: Settings, budget: Budget | None = None) -> Retriever:
     """Construction never contacts a service; connections happen on first use."""
     retriever = _build(settings)
     if settings.rerank and not settings.reranking:
         log.warning("RERANK is on but OPENAI_API_KEY is not set: searching without re-ranking")
     if settings.reranking:
-        retriever = RerankingRetriever(retriever, make_client(settings), settings)
+        retriever = RerankingRetriever(retriever, make_client(settings), settings, budget)
     if settings.per_company_search:
         # A re-ranker already picks the best k of its candidates, so no overfetching here.
         return PerCompanyRetriever(

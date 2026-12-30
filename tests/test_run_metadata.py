@@ -102,7 +102,7 @@ def run_with(
     tmp_path: Path,
     split: str = "all",
 ) -> Path:
-    monkeypatch.setattr(runner, "build_retriever", lambda s: fake)
+    monkeypatch.setattr(runner, "build_retriever", lambda s, b=None: fake)
     monkeypatch.setattr(runner, "PROJECT_DIR", tmp_path)  # results/ goes to the temp dir
     return runner.run(settings, with_answers=False, split=split)
 

@@ -257,6 +257,48 @@ Document-level hit is 100% for everything but BM25 (285/297). By type with the d
 
 Answers and judge: **292/312 correct (94%, 90-96)**, 289/294 of the answered grounded. Lookup 176/186, table 64/67, multi_doc 15/17, reasoning 23/27, unanswerable 14/15 refused (s101 was answered), 18 refusals in all (14 correct, 4 of answerable questions). Wrong because of retrieval 10 (s040, s085, s117, s121, s130, s131, s136, s166, s270, s303); because of generation 10 (s055, s056, s101, s128, s181, s213, s215, s236, s253, s285). Not grounded: s077, s087, s101, s127, s254. These figures include the development questions that were used to choose the settings, so they are optimistic for new questions; the held-out parts alone (hit@5 83/91 with the re-ranker) are the cleaner estimate of retrieval, and the 187 questions written by Claude have not been read by a human.
 
+### Experiment 7: the calculator tool (2026-12-30, no gain, option kept, default off)
+
+**Question.** Do the arithmetic and figure-choice slips among the 10 generation errors of the
+full run disappear when the model may call `calculate` (one tool round, `rag/calculator.py`)?
+
+**Setup.** 101 questions: all 94 `table` and `reasoning` questions plus the 9 generation-error
+questions (`s101` is the unanswerable one). Shipped defaults plus `CALCULATOR=true`: hybrid,
+per-company search, re-ranker, `gpt-6-luna`. Compared by question id with the full re-baseline
+of 2026-12-28. About $0.13 in total (answers $0.03, re-ranking $0.09, judge $0.02).
+
+**Result.**
+
+| | Baseline | With calculator | Gained / lost | p |
+|---|---|---|---|---|
+| Correct, all 101 | 87 | 86 | 0 / 1 | 1.0 |
+| Correct, the 19 where the model called the tool | 14 | 14 | 0 / 0 | 1.0 |
+| Correct, the 82 where it did not | 73 | 72 | 0 / 1 | 1.0 |
+| Grounded (of 100 judged in both) | 99 | 97 | | |
+
+- The model used the tool on 19 of 101 questions, nearly all growth rates and differences, and
+  computed them correctly. It had already been getting those right: all 19 kept their verdict.
+- Of the 9 generation errors, 2 (`s128`, `s181`) called the tool and were still judged wrong
+  with correct arithmetic, so the cause is elsewhere (which figures were used, or how the
+  question was read; not diagnosed). The other 7 never called it. **The generation errors
+  were not mainly arithmetic**, which is what the plan assumed.
+- The one loss (`s268`) and one grounding change (`s010`) are not the calculator: the answer
+  text is essentially identical in both runs and only the judge's verdict differs. The judge
+  is not deterministic, which sets a noise floor of about 1 to 2 per 100 questions: as large
+  as any effect measured here.
+
+**Bug found by the real run.** The first 19 tool rounds all failed with a 400:
+`Unknown parameter: 'input[2].parsed_arguments'`. The SDK adds that field to a parsed function
+call and the API rejects it when the item is sent back. The fake client had not reproduced it,
+so 355 tests passed. Fixed by rebuilding the item from its documented fields; the fake now
+carries the SDK-only fields and a test asserts they are dropped. The 19 were re-run (the
+numbers above include them).
+
+**Decision.** `CALCULATOR` stays `false`: no measured gain, an extra paid call on 19% of
+questions, and a tool round that is one more place for injected text to act. The code, the
+evaluator tests and the metadata stay as an option. A question is worth asking again only if a
+set of arithmetic-heavy questions where the model fails without it exists; this set has none.
+
 ## 2. Answers and the judge (2026-12-21)
 
 One answer run over all 107 questions (hybrid, 250-word chunks, `gpt-6-luna`, `answer_v1`),
